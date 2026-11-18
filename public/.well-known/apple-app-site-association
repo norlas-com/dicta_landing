@@ -8,6 +8,7 @@
           { "/": "/dm/*", "comment": "Roundtable meeting -> iOS distributed join" },
           { "/": "/meetings/*", "comment": "Meeting summary -> iOS Detail sheet" },
           { "/": "/promo/*", "comment": "Promo code -> iOS promo redeem screen" },
+          { "/": "/r/*", "comment": "Referral invite -> iOS invite flow (iOS 1.4.8+)" },
           { "/": "/???-????-???", "caseSensitive": false, "comment": "Online code xxx-xxxx-xxx -> iOS PreJoin sheet" },
           { "/": "/????-????", "caseSensitive": false, "comment": "Roundtable code xxxx-xxxx -> iOS distributed join" }
         ]
