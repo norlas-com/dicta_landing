@@ -23,6 +23,12 @@ const ROUNDTABLE_CODE = /^\/([a-z]{4}-[a-z]{4})\/?$/;
 export async function onRequest(context) {
   const url = new URL(context.request.url);
 
+  // www.dicta.uz is attached to this Pages project only so that typed or linked
+  // www addresses work. One canonical host: send it to the apex, keeping the path.
+  if (url.hostname === "www.dicta.uz") {
+    return Response.redirect("https://dicta.uz" + url.pathname + url.search, 301);
+  }
+
   if (ONLINE_CODE.test(url.pathname)) {
     return Response.redirect(
       "https://meet.dicta.uz" + url.pathname + url.search,
