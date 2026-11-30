@@ -84,7 +84,7 @@ const uz: HomeV2 = {
     eyebrow: "Uchrashuvlar uchun AI kotib",
     title: "Siz gapiring.",
     titleAccent: "Dicta yozadi.",
-    sub: "Majlis, qoʻngʻiroq yoki maʼruza: Dicta yozib oladi, kim nima deganini ajratadi va qarorlar bilan vazifalarni bir necha daqiqada tayyorlab beradi.",
+    sub: "Majlis, qoʻngʻiroq yoki maʼruza: Dicta uchrashuvni yozib oladi, ovozni matnga aylantiradi (transkripsiya), kim nima deganini ajratadi va qarorlar bilan vazifalarni bir necha daqiqada tayyorlab beradi.",
     download: "Ilovani yuklab olish",
     platforms: "Veb, iOS, Android, macOS va Windows",
   },
@@ -110,7 +110,7 @@ const uz: HomeV2 = {
   },
   payoff: {
     title: "Uchrashuv tugadi.",
-    titleAccent: "Xulosa tayyor.",
+    titleAccent: "Xulosa va transkripsiya tayyor.",
     steps: [
       { label: "Xulosa", body: "Bir soatlik suhbat bir sahifada: asosiy mavzular va natija." },
       { label: "Qarorlar", body: "Nima kelishilgani, aniq roʻyxat koʻrinishida." },
@@ -135,7 +135,7 @@ const uz: HomeV2 = {
     link: "AI xulosa haqida",
   },
   languages: {
-    title: "Oʻzbekcha, ruscha, inglizcha.",
+    title: "Oʻzbekcha, ruscha, inglizcha transkripsiya.",
     titleAccent: "Aralash boʻlsa ham.",
     body: "Suhbatdoshlar gap orasida tilni almashtirsa ham Dicta toʻgʻri yozadi. Xulosani esa oʻzingizga qulay tilda olasiz.",
     samples: SAMPLES,
@@ -164,7 +164,7 @@ const ru: HomeV2 = {
     eyebrow: "ИИ-секретарь для встреч",
     title: "Вы говорите.",
     titleAccent: "Dicta пишет.",
-    sub: "Совещание, созвон или лекция: Dicta записывает, различает, кто что сказал, и через несколько минут выдаёт решения и задачи.",
+    sub: "Совещание, созвон или лекция: Dicta записывает встречу, расшифровывает речь в текст, различает, кто что сказал, и через несколько минут выдаёт решения и задачи.",
     download: "Скачать приложение",
     platforms: "Веб, iOS, Android, macOS и Windows",
   },
@@ -215,7 +215,7 @@ const ru: HomeV2 = {
     link: "Подробнее об ИИ-итогах",
   },
   languages: {
-    title: "Узбекский, русский, английский.",
+    title: "Расшифровка: узбекский, русский, английский.",
     titleAccent: "Даже вперемешку.",
     body: "Dicta пишет правильно, даже когда собеседники переходят с языка на язык посреди фразы. А итоги вы получаете на удобном вам языке.",
     samples: SAMPLES,
@@ -244,7 +244,7 @@ const en: HomeV2 = {
     eyebrow: "The AI secretary for meetings",
     title: "You talk.",
     titleAccent: "Dicta writes.",
-    sub: "A board meeting, a call or a lecture: Dicta records it, tells the speakers apart and hands you the decisions and tasks within minutes.",
+    sub: "A board meeting, a call or a lecture: Dicta records it, transcribes the speech to text, tells the speakers apart and hands you AI meeting notes with decisions and tasks within minutes.",
     download: "Get the app",
     platforms: "Web, iOS, Android, macOS and Windows",
   },
@@ -295,7 +295,7 @@ const en: HomeV2 = {
     link: "More on AI summaries",
   },
   languages: {
-    title: "Uzbek, Russian, English.",
+    title: "Uzbek, Russian, English transcription.",
     titleAccent: "Even mixed together.",
     body: "Dicta gets it right even when people switch languages mid-sentence, and you read the summary in the language you prefer.",
     samples: SAMPLES,

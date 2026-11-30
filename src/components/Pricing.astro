@@ -162,7 +162,7 @@ const packsUSD = packsLineFor("USD");
       class="absolute end-0 top-1/2 z-[2] -me-8 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-md transition-colors hover:bg-surface-2 lg:[&:not([hidden])]:inline-flex">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180"><path d="m9 18 6-6-6-6"></path></svg>
     </button>
-    <div data-plans-row class="-mx-2 flex scroll-px-2 snap-x snap-mandatory items-stretch gap-5 overflow-x-auto overscroll-x-contain px-2 pb-4 pt-2">
+    <div data-plans-row class="-mx-6 flex scroll-px-6 snap-x snap-mandatory items-stretch gap-5 overflow-x-auto overscroll-x-contain px-6 pb-4 pt-2 sm:-mx-2 sm:scroll-px-2 sm:px-2">
       {
         [...plans.map((plan) => ({ kind: "plan" as const, plan })), { kind: "enterprise" as const, plan: null }].map((card, i) => {
           const plan = card.plan;

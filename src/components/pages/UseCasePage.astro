@@ -17,6 +17,9 @@ import NotesSection from "../meeting/NotesSection.astro";
 import TaskLine from "../meeting/TaskLine.astro";
 import TimedSteps from "../meeting/TimedSteps.astro";
 import ClosingRoom from "../meeting/ClosingRoom.astro";
+import RelatedReading from "../RelatedReading.astro";
+import { USE_CASE_READING } from "../../lib/related-reading";
+import { breadcrumbJsonLd } from "../../lib/jsonld";
 
 interface Props {
   locale: Locale;
@@ -35,18 +38,16 @@ const dark = img(meta.dark);
 
 const faqItems = c.faq.map((f) => ({ q: f.q, a: f.a })) as FaqItem[];
 const others = USE_CASE_SLUGS.filter((s) => s !== slug);
-const abs = (p: string) => new URL(localePath(p, locale), "https://dicta.uz").toString();
 
 const jsonLd = [
   faqJsonLd(faqItems),
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: u.crumb, item: abs("/use-cases") },
-      { "@type": "ListItem", position: 2, name: c.name, item: abs(path) },
+  breadcrumbJsonLd(
+    [
+      { name: u.crumb, path: "/use-cases" },
+      { name: c.name, path },
     ],
-  },
+    locale,
+  ),
 ];
 const m = meetingUi(locale);
 const ART = {
@@ -71,7 +72,7 @@ const h2 = "font-display text-[1.8rem] sm:text-[2.3rem] font-semibold tracking-[
   <div class="relative flex-1">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 pt-8 lg:pt-12">
       <p class="mb-5 px-3 sm:px-1">
-        <a href={localePath("/use-cases", locale)} class="text-sm font-medium text-accent hover:text-accent-strong">{u.crumb}</a>
+        <a href={localePath("/use-cases", locale)} class="inline-block py-2 -my-2 text-sm font-medium text-accent hover:text-accent-strong">{u.crumb}</a>
       </p>
       <CompactHero eyebrow={c.name} h1={c.h1} sub={c.sub} art={art}>
         <p class="mt-7">
@@ -140,6 +141,8 @@ const h2 = "font-display text-[1.8rem] sm:text-[2.3rem] font-semibold tracking-[
         <Faq locale={locale} items={faqItems} />
       </div>
     </section>
+
+    <RelatedReading locale={locale} keys={USE_CASE_READING[slug]} class="pt-20 lg:pt-28" />
 
     <ClosingRoom
       locale={locale}

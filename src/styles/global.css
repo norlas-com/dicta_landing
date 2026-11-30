@@ -790,3 +790,24 @@ html.js .notes-in:focus-within {
   color: oklch(0.985 0.005 85);
 }
 .btn-solid-on-ink:hover { background: oklch(0.44 0.17 278); }
+
+/* A sideways-scrolling box (the plan comparison table on a phone) shows a soft
+ * shadow on the edge that still has content behind it. The shadow is fixed to
+ * the box; the cover is `local`, so it scrolls with the content and hides the
+ * shadow once that edge is reached (or when nothing overflows). The cover
+ * colour must match the box background (bg-surface). */
+.scroll-cue-x {
+  background-image:
+    linear-gradient(to left, var(--color-surface) 35%, transparent),
+    linear-gradient(to left, oklch(0.2 0.02 278 / 0.16), transparent);
+  background-position: right center, right center;
+  background-size: 2.25rem 100%, 0.9rem 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, scroll;
+}
+[dir="rtl"] .scroll-cue-x {
+  background-image:
+    linear-gradient(to right, var(--color-surface) 35%, transparent),
+    linear-gradient(to right, oklch(0.2 0.02 278 / 0.16), transparent);
+  background-position: left center, left center;
+}

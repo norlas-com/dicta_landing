@@ -1,0 +1,43 @@
+---
+// "Related reading" block on feature and use-case pages: internal links to the
+// blog posts that cover the same topic, in the page's own language. Renders
+// nothing when the language has none of them (ar has no posts).
+import type { Locale } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+import { postsFor, postPath } from "../lib/blog";
+import { READING_COPY, type ReadingKey } from "../lib/related-reading";
+
+interface Props {
+  locale: Locale;
+  keys: ReadingKey[];
+  class?: string;
+}
+const { locale, keys, class: className } = Astro.props;
+const all = await postsFor(locale);
+const posts = keys.map((k) => all.find((p) => p.data.translationKey === k)).filter((p): p is NonNullable<typeof p> => !!p);
+const c = READING_COPY[locale];
+---
+
+{
+  posts.length > 0 && (
+    <section aria-labelledby="reading-title" data-fp-block="related_reading" class:list={["max-w-6xl mx-auto px-6 lg:px-10", className]}>
+      <h2 id="reading-title" class="font-display text-[1.8rem] sm:text-[2.2rem] font-semibold tracking-[-0.02em] leading-[1.15] text-foreground text-balance">{c.title}</h2>
+      <ul class="mt-8 grid md:grid-cols-3 gap-5">
+        {posts.map((p) => (
+          <li class="flex">
+            <a
+              href={postPath(p)}
+              class="group flex w-full flex-col rounded-card border border-border bg-surface p-6 hover:border-border-strong hover:shadow-card transition-[border-color,box-shadow]"
+            >
+              <h3 class="font-display text-lg font-semibold leading-snug text-foreground group-hover:text-accent transition-colors text-balance">{p.data.title}</h3>
+              <p class="mt-2 text-muted leading-relaxed line-clamp-3">{p.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-base font-medium">
+        <a href={localePath("/blog", locale)} class="text-foreground hover:text-accent transition-colors">{c.all}</a>
+      </p>
+    </section>
+  )
+}

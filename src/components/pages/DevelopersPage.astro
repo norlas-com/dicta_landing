@@ -1,4 +1,5 @@
 ---
+import { SITE } from "../../../site.config.mjs";
 import type { Locale } from "../../i18n/ui";
 import { localePath, appUrl } from "../../i18n/utils";
 import { developersPage } from "../../i18n/pages/developers";
@@ -19,7 +20,7 @@ const c = developersPage[locale];
 const m = meetingUi(locale);
 const home = localePath("/", locale);
 const homeBase = home === "/" ? "" : home;
-const origin = "https://dicta.uz";
+const origin = SITE.url;
 const crumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",

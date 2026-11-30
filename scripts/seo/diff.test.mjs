@@ -101,3 +101,32 @@ test("diffSnapshots reports which allow entries were used", () => {
   assert.deepEqual(diffSnapshots(snap(`<p>Gone</p>`), snap(``), allow, used), []);
   assert.deepEqual([...used.removedText], ["Gone"]);
 });
+
+const titled = (title, body = "<h1>A</h1>") => ({
+  pages: { "index.html": extractPage(html(body).replace("<title>T</title>", `<title>${title}</title>`), "index.html") },
+  files: {},
+});
+
+test("allow.intentional pins one title change exactly → []", () => {
+  const allow = { ...NO_ALLOW, intentional: [{ path: "index.html", field: "title", detail: '"Old" → "New"' }] };
+  const used = {};
+  assert.deepEqual(diffSnapshots(titled("Old"), titled("New"), allow, used), []);
+  assert.equal(used.intentional.size, 1);
+});
+
+test("allow.intentional does not excuse a different new title", () => {
+  const allow = { ...NO_ALLOW, intentional: [{ path: "index.html", field: "title", detail: '"Old" → "New"' }] };
+  const findings = diffSnapshots(titled("Old"), titled("New!"), allow);
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].field, "title");
+});
+
+test("allow.intentional never excuses canonical, hreflang or sitemap changes", () => {
+  const base = snap("<p>x</p>");
+  const next = { pages: { "index.html": { ...base.pages["index.html"], canonical: "https://dicta.uz/other/" } }, files: {} };
+  const detail = '"https://dicta.uz/" → "https://dicta.uz/other/"';
+  const allow = { ...NO_ALLOW, intentional: [{ path: "index.html", field: "canonical", detail }] };
+  const findings = diffSnapshots(base, next, allow);
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].field, "canonical");
+});

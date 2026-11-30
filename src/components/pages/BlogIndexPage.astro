@@ -17,6 +17,8 @@ import Header from "../Header.astro";
 import Footer from "../Footer.astro";
 import BlogCover from "./BlogCover.astro";
 import VisitRecap from "../meeting/VisitRecap.astro";
+import { SITE } from "../../../site.config.mjs";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/jsonld";
 
 interface Props {
   locale: Locale;
@@ -34,8 +36,27 @@ const featured = topic ? undefined : posts[0];
 const rest = featured ? posts.slice(1) : posts;
 
 const path = topic ? `/blog/topic/${topic}` : "/blog";
-const title = topic ? c.topicTitle(c.topics[topic]) : c.indexTitle;
-const description = topic ? c.topicDescription(c.topics[topic]) : c.indexDescription;
+const title = topic ? c.topicMeta[topic].title : c.indexTitle;
+const description = topic ? c.topicMeta[topic].description : c.indexDescription;
+
+const jsonLd = posts.length === 0 ? [] : [
+  breadcrumbJsonLd(
+    [
+      { name: c.home, path: "/" },
+      { name: c.navLabel, path: "/blog" },
+      ...(topic ? [{ name: c.topics[topic], path: `/blog/topic/${topic}` }] : []),
+    ],
+    locale,
+  ),
+  collectionPageJsonLd({
+    name: topic ? `${c.topics[topic]} — ${c.rssTitle}` : c.h1,
+    description,
+    path,
+    locale,
+    inLanguage: locale,
+    items: posts.map((p) => ({ name: p.data.title, url: new URL(postPath(p), SITE.url).toString() })),
+  }),
+];
 
 // A topic page exists only in languages that have posts in it, so hreflang
 // must list just those (the default "every locale" set would point at 404s).
@@ -50,7 +71,7 @@ if (topic) {
 }
 ---
 
-<Layout title={title} description={description} locale={locale} path={path} alternates={alternates} noindex={posts.length === 0} visitTopic="blog">
+<Layout title={title} description={description} locale={locale} path={path} alternates={alternates} jsonLd={jsonLd} noindex={posts.length === 0} visitTopic="blog">
   <Header locale={locale} path={path} switchPaths={switchPaths} />
   <div class="relative flex-1">
     <div class="max-w-6xl mx-auto px-6 lg:px-10 pt-14 sm:pt-16 pb-8">

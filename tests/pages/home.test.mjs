@@ -28,6 +28,16 @@ const heading = (doc, level, text) => {
   return hits[0];
 };
 
+// Home H2s the 2026-11-30 keyword pass reworded on purpose (old baseline text ->
+// text now rendered). The baseline snapshot itself is never regenerated.
+const RENAMED = new Map([
+  ["Uchrashuv tugadi. Xulosa tayyor.", "Uchrashuv tugadi. Xulosa va transkripsiya tayyor."],
+  ["Oʻzbekcha, ruscha, inglizcha. Aralash boʻlsa ham.", "Oʻzbekcha, ruscha, inglizcha transkripsiya. Aralash boʻlsa ham."],
+  ["Uzbek, Russian, English. Even mixed together.", "Uzbek, Russian, English transcription. Even mixed together."],
+  ["Узбекский, русский, английский. Даже вперемешку.", "Расшифровка: узбекский, русский, английский. Даже вперемешку."],
+]);
+const renamed = (t) => RENAMED.get(t) ?? t;
+
 // R14: locate headings by TEXT taken from the baseline snapshot of the same page.
 // payoff H2 = the H2 immediately preceding the first H3 (the meeting title H3);
 // languages H2 = the H2 immediately following that H3.
@@ -41,7 +51,7 @@ function anchorsFor(site, rel) {
   let n = h3 + 1;
   while (n < hs.length && hs[n].level !== 2) n++;
   assert.ok(n < hs.length, `baseline ${rel}: no H2 after the first H3`);
-  return { payoff: hs[p].text, title: hs[h3].text, languages: hs[n].text };
+  return { payoff: renamed(hs[p].text), title: hs[h3].text, languages: renamed(hs[n].text) };
 }
 
 for (const { site, rel } of PAGES) {

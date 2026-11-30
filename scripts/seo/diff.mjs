@@ -8,10 +8,15 @@
 //   - hiddenText entries that are gone in `next`: copy that stops being hidden
 //     is fine, and copy that vanishes altogether is caught by `text`. Only
 //     newly hidden copy is a finding.
+//   - findings pinned one-for-one in allow.intentional: a deliberate change to
+//     one page, named by its exact path, field and detail (for a title that is
+//     the old and the new text). Nothing is tolerated by pattern; a change that
+//     differs by one character from what was signed off is still a finding.
 // Everything else — including pages added or removed — is a finding.
 
 /** @typedef {{ path: string, field: string, detail: string }} Finding */
-/** @typedef {{ removedText: string[], removedAlts: string[], removedOutbound: string[], removedAnalytics: string[] }} Allow */
+/** @typedef {{ path: string, field: string, detail: string }} Intentional */
+/** @typedef {{ removedText: string[], removedAlts: string[], removedOutbound: string[], removedAnalytics: string[], intentional?: Intentional[] }} Allow */
 
 const SCALARS = ["htmlLang", "htmlDir", "title", "description", "canonical", "robots"];
 
@@ -114,6 +119,23 @@ function diffPage(base, next, allow, used) {
   return out;
 }
 
+/** Fields no allow entry can excuse: where pages live and which URL is canonical. */
+const NEVER_ALLOWED = new Set(["page", "file", "sitemap", "canonical", "hreflang", "robots", "htmlLang", "htmlDir"]);
+
+/** Drop the findings that allow.intentional pins exactly; record which entries were used. */
+function applyIntentional(findings, allow, used) {
+  const entries = (allow.intentional ?? []).filter((e) => !NEVER_ALLOWED.has(e.field));
+  if (entries.length === 0) return findings;
+  const key = (f) => JSON.stringify([f.path, f.field, f.detail]);
+  const pinned = new Map(entries.map((e) => [key(e), e]));
+  return findings.filter((f) => {
+    const e = pinned.get(key(f));
+    if (!e) return true;
+    (used.intentional ??= new Set()).add(e);
+    return false;
+  });
+}
+
 const isSitemap = (name) => /^sitemap[^/]*\.xml$/.test(name);
 
 /**
@@ -155,5 +177,5 @@ export function diffSnapshots(base, next, allow, used = {}) {
     }
   }
 
-  return out;
+  return applyIntentional(out, allow, used);
 }

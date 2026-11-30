@@ -15,14 +15,19 @@ if (!baseFile || !nextFile || !allowFile) {
 const read = async (f) => JSON.parse(await readFile(f, "utf8"));
 const [base, next, allow] = await Promise.all([read(baseFile), read(nextFile), read(allowFile)]);
 
+// An intentional entry may be tied to one build ("site": "uz" | "global"): the
+// two sites share this file but not their pages' URLs or copy.
+const site = /global/.test(nextFile) ? "global" : "uz";
+const scoped = { ...allow, intentional: (allow.intentional ?? []).filter((e) => !e.site || e.site === site) };
+
 const used = {};
-const findings = diffSnapshots(base, next, allow, used);
+const findings = diffSnapshots(base, next, scoped, used);
 
 // An allow entry that excused nothing is stale or mistyped. Warn, don't fail:
 // allow.json is shared by both sites, and an entry may only exist on one.
-for (const [list, entries] of Object.entries(allow)) {
+for (const [list, entries] of Object.entries(scoped)) {
   for (const entry of entries ?? []) {
-    if (!used[list]?.has(entry)) console.warn(`WARNING: allow.json ${list} entry matched no removal in ${nextFile}: ${JSON.stringify(entry)}`);
+    if (!used[list]?.has(entry)) console.warn(`WARNING: allow.json ${list} entry matched no ${list === "intentional" ? "difference" : "removal"} in ${nextFile}: ${JSON.stringify(entry).slice(0, 200)}`);
   }
 }
 if (findings.length) {

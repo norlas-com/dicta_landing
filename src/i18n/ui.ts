@@ -278,6 +278,9 @@ const en = {
   download: {
     title: "Get Dicta",
     sub: "Dicta runs everywhere your meetings do — on your phone, on your computer, and in the browser.",
+    metaTitle: "Download Dicta for iPhone, Android, Mac & Windows",
+    metaDesc:
+      "Download Dicta for iPhone, Android, macOS and Windows, or use it in the browser. Record meetings and get a transcript and AI summary. Free to start.",
     desktopHeading: "For your computer",
     desktopSub:
       "Runs in the background, auto-detects your meetings, and captures them locally — no bot joins the call.",
@@ -989,6 +992,9 @@ const ru: typeof en = {
   download: {
     title: "Установите Dicta",
     sub: "Dicta работает везде, где проходят ваши встречи — на телефоне, на компьютере и в браузере.",
+    metaTitle: "Скачать Dicta для iPhone, Android, Mac и Windows",
+    metaDesc:
+      "Скачайте Dicta для iPhone, Android, macOS и Windows или работайте в браузере. Записывайте встречи, получайте расшифровку и ИИ-резюме. Начать можно бесплатно.",
     desktopHeading: "Для компьютера",
     desktopSub:
       "В фоновом режиме автоматически определяет ваши встречи и записывает их — бот не подключается к звонку.",
@@ -1701,6 +1707,9 @@ const uz: typeof en = {
   download: {
     title: "Dictani oʻrnating",
     sub: "Dicta uchrashuvlaringiz qayerda boʻlsa — telefoningizda, kompyuteringizda va brauzerda ishlaydi.",
+    metaTitle: "Dicta yuklab olish: iPhone, Android, Mac va Windows",
+    metaDesc:
+      "Dicta ilovasini iPhone, Android, macOS va Windows uchun yuklab oling yoki brauzerda ishlating. Uchrashuvni yozib oling, transkripsiya va AI xulosa oling.",
     desktopHeading: "Kompyuter uchun",
     desktopSub:
       "Fon rejimida uchrashuvlaringizni avtomatik aniqlaydi va yozib oladi — qoʻngʻiroqqa hech qanday bot qoʻshilmaydi.",
@@ -2421,6 +2430,9 @@ const ar: typeof en = {
   download: {
     title: "احصل على Dicta",
     sub: "يعمل Dicta في كل مكان تُعقد فيه اجتماعاتك: على هاتفك، وعلى حاسوبك، وفي المتصفح.",
+    metaTitle: "حمّل Dicta لـ iPhone وAndroid وMac وWindows",
+    metaDesc:
+      "حمّل Dicta لأجهزة iPhone وAndroid وmacOS وWindows أو استخدمه في المتصفح. سجّل اجتماعاتك واحصل على نص وملخص بالذكاء الاصطناعي. البدء مجاني.",
     desktopHeading: "لحاسوبك",
     desktopSub:
       "يعمل في الخلفية ويكتشف اجتماعاتك تلقائيًا ويسجّلها محليًا، دون انضمام أي روبوت إلى المكالمة.",

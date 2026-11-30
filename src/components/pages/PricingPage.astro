@@ -1,4 +1,5 @@
 ---
+import { SITE } from "../../../site.config.mjs";
 import type { Locale } from "../../i18n/ui";
 import { t, localePath, appUrl } from "../../i18n/utils";
 import { pricingPage } from "../../i18n/pages/pricing";
@@ -58,7 +59,7 @@ const packs = (catalog?.packs ?? []).map((pk) =>
     .replace("{usd}", usd(pk.prices.USD)),
 );
 
-const origin = "https://dicta.uz";
+const origin = SITE.url;
 const productLd = plans.map((x) => ({
   "@context": "https://schema.org",
   "@type": "Product",
@@ -125,7 +126,7 @@ const crumbLd = {
         {
           catalog ? (
             <>
-              <div class="mt-8 overflow-x-auto rounded-card border border-border bg-surface shadow-card">
+              <div class="scroll-cue-x mt-8 overflow-x-auto rounded-card border border-border bg-surface shadow-card">
                 <table class="w-full min-w-[36rem] sm:min-w-[40rem] text-sm text-start border-collapse">
                   <caption class="sr-only">{k.caption}</caption>
                   <thead>

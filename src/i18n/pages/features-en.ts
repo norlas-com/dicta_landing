@@ -29,11 +29,11 @@ export const en: FeaturesLocale = {
   features: {
     transcription: {
       name: "Transcription",
-      metaTitle: "Meeting transcription in Uzbek, Russian, English and Arabic",
+      metaTitle: "Meeting transcription in Uzbek, Russian and English",
       metaDesc:
-        "Turn speech into text with speakers labelled. Dicta transcribes meetings in Uzbek, Russian, English and Arabic and lets you search the text and jump to the moment in the recording.",
+        "Speech to text for meetings in Uzbek, Russian, English and Arabic. Dicta transcribes with speakers labelled; search the text and jump to the moment in the recording.",
       h1: "Speech to text with every speaker labelled",
-      sub: "Dicta transcribes your meetings in Uzbek, Russian, English and Arabic, so you can search what was said instead of replaying it.",
+      sub: "Dicta transcribes your meetings in Uzbek, Russian, English and Arabic: voice to text with speakers labelled, so you can search what was said instead of replaying it.",
       card: "Speech to text in four languages, with speakers.",
       benefits: [
         { t: "Four languages", d: "Uzbek, Russian, English and Arabic, including meetings where people switch between them." },
@@ -53,7 +53,7 @@ export const en: FeaturesLocale = {
     },
     "ai-summary": {
       name: "AI summary",
-      metaTitle: "AI meeting summary: decisions, topics and action items",
+      metaTitle: "AI meeting notes: summary, decisions, action items",
       metaDesc:
         "After every meeting Dicta writes a short AI summary with the main topics, key decisions and action items with owners. A two-minute read instead of an hour of recording.",
       h1: "An AI summary you can read in about two minutes",
@@ -77,7 +77,7 @@ export const en: FeaturesLocale = {
     },
     "notetaker-bot": {
       name: "Notetaker bot",
-      metaTitle: "Notetaker bot for Zoom, Google Meet and Microsoft Teams",
+      metaTitle: "AI notetaker bot for Zoom, Google Meet and Teams",
       metaDesc:
         "Send the Dicta bot into a Zoom, Google Meet or Microsoft Teams call. It records the meeting and gives you a transcript with speakers and an AI summary afterwards.",
       h1: "A notetaker bot for Zoom, Google Meet and Teams",
@@ -101,7 +101,7 @@ export const en: FeaturesLocale = {
     },
     "meeting-room": {
       name: "Meeting room",
-      metaTitle: "Online meetings in Uzbekistan: browser and app, with AI notes",
+      metaTitle: "Online meetings in Uzbekistan with AI notes",
       metaDesc:
         "Run online meetings in Dicta's own room: instant or scheduled, join by code from the browser or the apps. Every meeting is recorded, transcribed and summarised.",
       h1: "Online meetings with the notes built in",
@@ -125,9 +125,9 @@ export const en: FeaturesLocale = {
     },
     "offline-recording": {
       name: "Offline recording",
-      metaTitle: "Record an in-person meeting on your phone: transcript with speakers",
+      metaTitle: "Phone meeting recorder: record in-person meetings",
       metaDesc:
-        "Record a real-world meeting, lecture or interview on your phone. Dicta separates the voices, writes a transcript and an AI summary. Round table mode merges several phones.",
+        "Record a meeting, lecture or interview on your phone. Dicta separates the voices and writes a transcript and an AI summary. Round table mode merges several phones.",
       h1: "Record in-person meetings on your phone",
       sub: "Put the phone on the table. Dicta tells the voices apart and gives you a transcript and a summary of the meeting, lecture or interview.",
       card: "Phone recorder with speaker separation. Round table mode.",
@@ -149,7 +149,7 @@ export const en: FeaturesLocale = {
     },
     upload: {
       name: "Upload recordings",
-      metaTitle: "Audio to text: upload a recording, get a transcript and summary",
+      metaTitle: "Audio to text: upload a recording, get a transcript",
       metaDesc:
         "Upload an audio or video file to Dicta and get a transcript with speakers and an AI summary. Works with Uzbek, Russian, English and Arabic recordings.",
       h1: "Upload a recording, get the text back",
@@ -173,7 +173,7 @@ export const en: FeaturesLocale = {
     },
     "desktop-app": {
       name: "Desktop app",
-      metaTitle: "Dicta desktop app for macOS and Windows: auto-record meetings",
+      metaTitle: "Desktop meeting recorder for macOS and Windows",
       metaDesc:
         "The Dicta desktop app for macOS and Windows records the meetings on your computer, then gives you a transcript with speakers and an AI summary.",
       h1: "Record meetings from your computer automatically",
@@ -197,7 +197,7 @@ export const en: FeaturesLocale = {
     },
     webinars: {
       name: "Webinars",
-      metaTitle: "Webinars for up to about 600 participants, with AI summary",
+      metaTitle: "Webinars up to 600 participants, with AI summary",
       metaDesc:
         "Host webinars in Dicta for up to about 600 participants. Get a recording, a transcript and an AI summary of every session.",
       h1: "Webinars for large audiences",
@@ -245,7 +245,7 @@ export const en: FeaturesLocale = {
     },
     "tasks-integrations": {
       name: "Tasks and integrations",
-      metaTitle: "Action items from meetings: tasks, Trello export and Telegram recaps",
+      metaTitle: "Meeting action items: Trello export, Telegram recaps",
       metaDesc:
         "Dicta pulls action items out of every meeting, assigns them to people and exports to Trello and other task trackers. Get meeting recaps in Telegram.",
       h1: "Action items that don't get lost",

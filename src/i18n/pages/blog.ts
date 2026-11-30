@@ -24,9 +24,8 @@ export interface BlogCopy {
   allTopics: string;
   topicsLabel: string;
   topics: Record<Topic, string>;
-  /** <title> and meta description of /blog/topic/<topic>. */
-  topicTitle: (topic: string) => string;
-  topicDescription: (topic: string) => string;
+  /** <title> (50-60 chars, with search keywords) and meta description of /blog/topic/<topic>. */
+  topicMeta: Record<Topic, { title: string; description: string }>;
 }
 
 export const blogCopy: Record<Locale, BlogCopy> = {
@@ -53,8 +52,20 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     allTopics: "Barchasi",
     topicsLabel: "Mavzular",
     topics: { comparisons: "Taqqoslashlar", guides: "Qo'llanmalar", education: "Ta'lim" },
-    topicTitle: (t) => `${t} — Dicta blogi`,
-    topicDescription: (t) => `Dicta blogidagi «${t}» mavzusidagi maqolalar: uchrashuvlarni yozib olish, transkripsiya va AI xulosa.`,
+    topicMeta: {
+      comparisons: {
+        title: "Taqqoslash: Zoom analogi va AI transkripsiya — Dicta",
+        description: "Dicta va boshqa vositalarni taqqoslash: Zoom analogi, Aisha AI, Evernote, Copy AI. Oʻzbek tilida uchrashuvni yozib olish va transkripsiya.",
+      },
+      guides: {
+        title: "Qo'llanmalar: uchrashuvni yozib olish va xulosa — Dicta",
+        description: "Amaliy qoʻllanmalar: Zoom va Meet uchrashuvini yozib olish, ovozni matnga aylantirish, majlis xulosasini avtomatik yozish va AI yordamchi.",
+      },
+      education: {
+        title: "Ma'ruzani yozib olish va konspekt: ta'lim maqolalari — Dicta",
+        description: "Talabalar uchun: ma'ruzani yozib olish, ovozni matnga aylantirish va AI yordamida konspekt tuzish boʻyicha maqolalar.",
+      },
+    },
   },
   ru: {
     navLabel: "Блог",
@@ -79,8 +90,20 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     allTopics: "Все",
     topicsLabel: "Темы",
     topics: { comparisons: "Сравнения", guides: "Руководства", education: "Обучение" },
-    topicTitle: (t) => `${t} — блог Dicta`,
-    topicDescription: (t) => `Статьи блога Dicta в разделе «${t}»: запись встреч, расшифровка и ИИ-резюме.`,
+    topicMeta: {
+      comparisons: {
+        title: "Сравнения: аналоги Zoom и ИИ-расшифровка встреч — Dicta",
+        description: "Сравнение Dicta с Zoom, Aisha AI, Evernote и Copy AI: запись встреч и расшифровка аудио в текст, в том числе на узбекском.",
+      },
+      guides: {
+        title: "Руководства: запись встреч и протокол совещания — Dicta",
+        description: "Практические руководства: запись Zoom и Google Meet, расшифровка аудио в текст, автоматический протокол совещания и ИИ-ассистент.",
+      },
+      education: {
+        title: "Обучение: запись лекций и конспект из аудио — Dicta",
+        description: "Статьи для студентов: как записать лекцию, расшифровать аудио в текст и составить конспект с помощью ИИ.",
+      },
+    },
   },
   en: {
     navLabel: "Blog",
@@ -105,8 +128,20 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     allTopics: "All",
     topicsLabel: "Topics",
     topics: { comparisons: "Comparisons", guides: "Guides", education: "Education" },
-    topicTitle: (t) => `${t} — the Dicta blog`,
-    topicDescription: (t) => `${t} from the Dicta blog: recording meetings, transcription and AI meeting summaries.`,
+    topicMeta: {
+      comparisons: {
+        title: "Zoom alternative and AI transcription comparisons — Dicta",
+        description: "Dicta compared with Zoom, Aisha AI, Evernote and Copy AI: meeting recording, speech-to-text and AI meeting notes, including in Uzbek.",
+      },
+      guides: {
+        title: "Guides: record meetings and write AI meeting notes — Dicta",
+        description: "Practical guides: record Zoom and Google Meet calls, convert audio to text, write meeting minutes automatically and use an AI notetaker.",
+      },
+      education: {
+        title: "Education: record lectures, turn them into notes — Dicta",
+        description: "For students: how to record a lecture, transcribe the audio to text and build study notes with AI.",
+      },
+    },
   },
   ar: {
     navLabel: "المدونة",
@@ -131,7 +166,19 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     allTopics: "الكل",
     topicsLabel: "المواضيع",
     topics: { comparisons: "مقارنات", guides: "أدلة", education: "التعليم" },
-    topicTitle: (t) => `${t} — مدونة Dicta`,
-    topicDescription: (t) => `مقالات مدونة Dicta في قسم «${t}»: تسجيل الاجتماعات والتفريغ النصي وملخصات الذكاء الاصطناعي.`,
+    topicMeta: {
+      comparisons: {
+        title: "مقارنات: بدائل Zoom وأدوات التفريغ النصي بالذكاء الاصطناعي — Dicta",
+        description: "مقارنة Dicta مع Zoom وAisha AI وEvernote وCopy AI: تسجيل الاجتماعات وتحويل الصوت إلى نص وملاحظات الاجتماعات بالذكاء الاصطناعي.",
+      },
+      guides: {
+        title: "أدلة: تسجيل الاجتماعات ومحضر الاجتماع بالذكاء الاصطناعي — Dicta",
+        description: "أدلة عملية: تسجيل اجتماعات Zoom وGoogle Meet وتحويل الصوت إلى نص وكتابة محضر الاجتماع تلقائيًا.",
+      },
+      education: {
+        title: "التعليم: تسجيل المحاضرات وتحويلها إلى ملاحظات دراسية — Dicta",
+        description: "للطلاب: كيف تسجّل محاضرة وتحوّل الصوت إلى نص وتعدّ ملاحظات دراسية بمساعدة الذكاء الاصطناعي.",
+      },
+    },
   },
 };

@@ -29,11 +29,11 @@ export const uz: FeaturesLocale = {
   features: {
     transcription: {
       name: "Transkripsiya",
-      metaTitle: "Oʻzbek tilida transkripsiya: ovozni matnga aylantirish",
+      metaTitle: "Oʻzbekcha transkripsiya: ovozni matnga aylantirish",
       metaDesc:
-        "Nutqni spikerlar belgilangan matnga aylantiring. Dicta uchrashuvlarni oʻzbek, rus, ingliz va arab tillarida transkripsiya qiladi; matndan qidirib, yozuvning kerakli joyiga oʻtish mumkin.",
+        "Ovozni matnga aylantirish va transkripsiya oʻzbek, rus, ingliz va arab tillarida. Dicta spikerlarni ajratadi; matndan qidirib, yozuvning kerakli joyiga oʻting.",
       h1: "Ovozni matnga aylantirish, har bir spiker belgilangan",
-      sub: "Dicta uchrashuvlarni oʻzbek, rus, ingliz va arab tillarida matnga aylantiradi: yozuvni qayta eshitish oʻrniga matndan qidiring.",
+      sub: "Dicta uchrashuv va suhbatlarni oʻzbek, rus, ingliz va arab tillarida avtomatik transkripsiya qiladi: yozuvni qayta eshitish oʻrniga matndan qidiring.",
       card: "Toʻrt tilda ovozdan matnga, spikerlar bilan.",
       benefits: [
         { t: "Toʻrt til", d: "Oʻzbek, rus, ingliz va arab tillari, ishtirokchilar tilni almashtirgan uchrashuvlar ham." },
@@ -53,11 +53,11 @@ export const uz: FeaturesLocale = {
     },
     "ai-summary": {
       name: "AI xulosa",
-      metaTitle: "AI xulosa: uchrashuv qarorlari, mavzulari va vazifalari",
+      metaTitle: "AI xulosa: uchrashuv qarorlari va vazifalari",
       metaDesc:
-        "Har bir uchrashuvdan keyin Dicta qisqa AI xulosa yozadi: asosiy mavzular, qarorlar va masʼul belgilangan vazifalar. Bir soatlik yozuv oʻrniga ikki daqiqalik oʻqish.",
+        "Uchrashuvdan keyin Dicta majlis xulosasini avtomatik yozadi: asosiy mavzular, qarorlar va masʼul belgilangan vazifalar. Bir soatlik yozuv oʻrniga ikki daqiqa.",
       h1: "Taxminan ikki daqiqada oʻqiladigan AI xulosa",
-      sub: "Mavzular, asosiy qarorlar va masʼul belgilangan vazifalar: har bir uchrashuvdan keyin avtomatik.",
+      sub: "Majlis xulosasi: mavzular, asosiy qarorlar va masʼul belgilangan vazifalar, har bir uchrashuvdan keyin avtomatik.",
       card: "Har bir uchrashuvdan keyin mavzu, qaror va vazifalar.",
       benefits: [
         { t: "Qarorlar bir joyda", d: "Butun transkripsiyani qayta oʻqimasdan nima kelishilganini koʻring." },
@@ -77,9 +77,9 @@ export const uz: FeaturesLocale = {
     },
     "notetaker-bot": {
       name: "Yozuv boti",
-      metaTitle: "Zoom, Google Meet va Teams uchun uchrashuvni yozib olish boti",
+      metaTitle: "Zoom va Google Meet uchrashuvini yozib olish boti",
       metaDesc:
-        "Dicta botini Zoom, Google Meet yoki Microsoft Teams qoʻngʻirogʻiga yuboring. U uchrashuvni yozib oladi va keyin spikerlar bilan transkripsiya hamda AI xulosa beradi.",
+        "Dicta botini Zoom, Google Meet yoki Teams qoʻngʻirogʻiga yuboring: u uchrashuvni yozib oladi, spikerlar bilan transkripsiya va AI xulosa beradi.",
       h1: "Zoom, Google Meet va Teams uchun yozuv boti",
       sub: "Uchrashuv havolasini qoʻying: Dicta qoʻngʻiroqqa kiradi, yozib oladi va transkripsiya bilan xulosani yuboradi.",
       card: "Zoom, Google Meet va Teams qoʻngʻiroqlarini bot bilan yozib olish.",
@@ -101,9 +101,9 @@ export const uz: FeaturesLocale = {
     },
     "meeting-room": {
       name: "Uchrashuv xonasi",
-      metaTitle: "Onlayn uchrashuv: brauzer va ilovada, AI xulosa bilan",
+      metaTitle: "Onlayn uchrashuv: yozib olish va AI xulosa bilan",
       metaDesc:
-        "Onlayn uchrashuvlarni Dicta xonasida oʻtkazing: darhol yoki rejalashtirilgan, kod orqali brauzer va ilovalardan kiring. Har bir uchrashuv yozib olinadi, matnga aylantiriladi va xulosa qilinadi.",
+        "Onlayn uchrashuvni Dicta xonasida oʻtkazing: brauzer va ilovalardan kod bilan kiring. Uchrashuv yozib olinadi, transkripsiya qilinadi va AI xulosa tayyorlanadi.",
       h1: "Xulosasi ichiga qurilgan onlayn uchrashuvlar",
       sub: "Uchrashuvni darhol boshlang, rejalashtiring yoki brauzer, iOS, Android va kompyuter ilovasidan kod bilan kiring. Yozuv va xulosani Dicta oʻzi qiladi.",
       card: "Brauzer va ilovalarda onlayn uchrashuv, yozuv va xulosa bilan.",
@@ -125,9 +125,9 @@ export const uz: FeaturesLocale = {
     },
     "offline-recording": {
       name: "Oflayn yozuv",
-      metaTitle: "Telefonda yigʻilishni yozib olish: spikerlar bilan transkripsiya",
+      metaTitle: "Uchrashuvni telefonda yozib olish va transkripsiya",
       metaDesc:
-        "Jonli yigʻilish, maʼruza yoki intervyuni telefonda yozib oling. Dicta ovozlarni ajratadi, transkripsiya va AI xulosa tayyorlaydi. “Davra suhbati” rejimi bir nechta telefonni birlashtiradi.",
+        "Yigʻilish, maʼruza yoki intervyuni telefonda yozib oling: Dicta ovozlarni ajratadi, transkripsiya va AI xulosa tayyorlaydi. “Davra suhbati” telefonlarni birlashtiradi.",
       h1: "Jonli yigʻilishlarni telefonda yozib oling",
       sub: "Telefonni stolga qoʻying. Dicta ovozlarni ajratadi va yigʻilish, maʼruza yoki intervyu transkripsiyasi hamda xulosasini beradi.",
       card: "Spikerlarni ajratadigan telefon yozuvi. Davra suhbati rejimi.",
@@ -149,7 +149,7 @@ export const uz: FeaturesLocale = {
     },
     upload: {
       name: "Yozuv yuklash",
-      metaTitle: "Audioni matnga aylantirish: yozuvni yuklang, transkripsiya oling",
+      metaTitle: "Audioni matnga aylantirish: yozuvni yuklang",
       metaDesc:
         "Dicta’ga audio yoki video fayl yuklang va spikerlar bilan transkripsiya hamda AI xulosa oling. Oʻzbek, rus, ingliz va arab tilidagi yozuvlar bilan ishlaydi.",
       h1: "Yozuvni yuklang, matnni oling",
@@ -173,7 +173,7 @@ export const uz: FeaturesLocale = {
     },
     "desktop-app": {
       name: "Kompyuter ilovasi",
-      metaTitle: "macOS va Windows uchun Dicta ilovasi: uchrashuvni avtomatik yozish",
+      metaTitle: "Kompyuter uchun Dicta: uchrashuvni avtomatik yozish",
       metaDesc:
         "macOS va Windows uchun Dicta ilovasi kompyuteringizdagi uchrashuvlarni yozib oladi, keyin spikerlar bilan transkripsiya va AI xulosa beradi.",
       h1: "Uchrashuvlarni kompyuterda avtomatik yozib oling",
@@ -197,7 +197,7 @@ export const uz: FeaturesLocale = {
     },
     webinars: {
       name: "Vebinarlar",
-      metaTitle: "600 tagacha ishtirokchili vebinarlar, AI xulosa bilan",
+      metaTitle: "Vebinar oʻtkazish: 600 ishtirokchigacha, AI xulosa",
       metaDesc:
         "Dicta’da taxminan 600 ishtirokchigacha vebinar oʻtkazing. Har bir sessiyaning yozuvi, transkripsiyasi va AI xulosasi.",
       h1: "Katta auditoriya uchun vebinarlar",
@@ -245,9 +245,9 @@ export const uz: FeaturesLocale = {
     },
     "tasks-integrations": {
       name: "Vazifalar va integratsiyalar",
-      metaTitle: "Uchrashuvdan vazifalar: Trello’ga eksport va Telegram’da xulosa",
+      metaTitle: "Uchrashuvdan vazifalar: Trello va Telegram",
       metaDesc:
-        "Dicta har bir uchrashuvdan vazifalarni ajratadi, masʼullarni belgilaydi va Trello hamda boshqa vazifa menejerlariga eksport qiladi. Uchrashuv xulosalarini Telegram’da olish mumkin.",
+        "Dicta har bir uchrashuvdan vazifalarni ajratadi, masʼullarni belgilaydi va Trello hamda boshqa menejerlarga eksport qiladi. Xulosalarni Telegram’da oling.",
       h1: "Yoʻqolmaydigan vazifalar",
       sub: "Vazifalar har bir uchrashuvdan masʼul bilan ajratiladi, vazifa menejeringizga eksport qilinadi, xulosalar esa Telegram’ga keladi.",
       card: "Vazifalar, menejerlarga eksport va Telegram’da xulosa.",
