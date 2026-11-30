@@ -307,7 +307,7 @@ function onClick(e: MouseEvent): void {
     if (!target || typeof target.closest !== "function") return;
     // Block analytics first: it emits landing_cta_clicked and returns the block the
     // click came from, which signup_cta_tapped carries too.
-    const blockParams = onBlockClick(target);
+    const { params: blockParams, leaving } = onBlockClick(target);
     const tagged = target.closest<HTMLElement>("[data-analytics-event]");
     let signup = false;
     let signupLocation = "";
@@ -337,6 +337,13 @@ function onClick(e: MouseEvent): void {
       }
     }
     if (signup) emit("signup_cta_tapped", { location: signupLocation, ...blockParams });
+    // A sign-up / store / download click navigates away at once, often to another
+    // site. Send the queue (the click and the exit) now, from the live page, rather
+    // than trusting the unload flush alone.
+    if (leaving || signup) {
+      flushBlocks();
+      flushKeepalive();
+    }
   } catch {
     /* never break a click */
   }

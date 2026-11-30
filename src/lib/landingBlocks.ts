@@ -268,10 +268,18 @@ export function ctaKind(ev: string, href: URL | null, here: URL): string | null 
   return ev ? "other" : null;
 }
 
-/** Called by firstParty's click handler. Returns block params to merge into signup_cta_tapped. */
-export function onBlockClick(target: HTMLElement): Params {
+/** Clicks that usually take the visitor off the landing at once. */
+const LEAVING_KINDS = new Set(["signup", "login", "store", "download", "app"]);
+
+/**
+ * Called by firstParty's click handler. Returns the block params to merge into
+ * signup_cta_tapped, and whether the click is about to take the visitor away,
+ * so the caller can send the queue while the page is still alive.
+ */
+export function onBlockClick(target: HTMLElement): { params: Params; leaving: boolean } {
+  const none = { params: {}, leaving: false };
   try {
-    if (!emit) return {};
+    if (!emit) return none;
     const b = blockOf(target);
     const tagged = target.closest<HTMLElement>("[data-analytics-event]");
     const a = target.closest<HTMLAnchorElement>("a[href]");
@@ -286,13 +294,13 @@ export function onBlockClick(target: HTMLElement): Params {
     }
     const kind = ctaKind(ev, href, new URL(location.href));
     const extra: Params = b ? { block: b.id, pv } : { pv };
-    if (!kind) return extra;
+    if (!kind) return { params: extra, leaving: false };
     const where = tagged?.dataset.analyticsLocation || tagged?.dataset.analyticsItem || "";
     const cta = slug(where || (href ? (href.hostname === location.hostname ? pagePath(href.pathname) : href.hostname + href.pathname) : ev)) || kind;
     emit("landing_cta_clicked", { ...base(b || undefined), block: b?.id || "none", cta, kind });
-    return extra;
+    return { params: extra, leaving: LEAVING_KINDS.has(kind) };
   } catch {
-    return {};
+    return none;
   }
 }
 
