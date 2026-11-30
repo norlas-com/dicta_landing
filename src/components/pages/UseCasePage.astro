@@ -112,13 +112,13 @@ const h2 = "font-display text-[1.8rem] sm:text-[2.3rem] font-semibold tracking-[
       />
     </div>
 
-    <section class="max-w-4xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28">
+    <section class="max-w-4xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28" data-fp-block="steps">
       <p class={kicker}>{u.howKicker}</p>
       <h2 class={h2}>{c.stepsTitle}</h2>
       <TimedSteps class="mt-10" steps={c.steps} stamps={stamps} numbers={c.steps.map((_, i) => String(i + 1))} titleTag="h3" />
     </section>
 
-    <section class="max-w-6xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28">
+    <section class="max-w-6xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28" data-fp-block="features">
       <h2 class={h2}>{u.featuresTitle}</h2>
       <ul class="mt-10 grid sm:grid-cols-2 gap-4">
         {
@@ -132,7 +132,7 @@ const h2 = "font-display text-[1.8rem] sm:text-[2.3rem] font-semibold tracking-[
       </ul>
     </section>
 
-    <section class="pt-20 lg:pt-28">
+    <section class="pt-20 lg:pt-28" data-fp-block="faq">
       <div class="max-w-3xl mx-auto px-6 lg:px-10">
         <h2 class={h2}>{u.faqTitle}</h2>
       </div>

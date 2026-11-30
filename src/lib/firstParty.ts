@@ -8,6 +8,8 @@
 // Shares the anon id with the app through a cookie on the parent domain.
 // Everything is swallowed on failure; nothing here may break the page.
 
+import { flushBlocks, initBlocks, onBlockClick } from "./landingBlocks";
+
 const API = "https://api.dicta.uz/v1/analytics/events";
 const QUEUE_KEY = "dicta_ev_q";
 const ANON_KEY = "dicta_aid";
@@ -303,6 +305,9 @@ function onClick(e: MouseEvent): void {
   try {
     const target = e.target as HTMLElement | null;
     if (!target || typeof target.closest !== "function") return;
+    // Block analytics first: it emits landing_cta_clicked and returns the block the
+    // click came from, which signup_cta_tapped carries too.
+    const blockParams = onBlockClick(target);
     const tagged = target.closest<HTMLElement>("[data-analytics-event]");
     let signup = false;
     let signupLocation = "";
@@ -331,7 +336,7 @@ function onClick(e: MouseEvent): void {
         signupLocation = "app_link";
       }
     }
-    if (signup) emit("signup_cta_tapped", { location: signupLocation });
+    if (signup) emit("signup_cta_tapped", { location: signupLocation, ...blockParams });
   } catch {
     /* never break a click */
   }
@@ -345,10 +350,12 @@ export function initFirstParty(): void {
     resolveAnon();
     session(); // session_start when a new session begins
     enterScreen();
+    initBlocks((name, params, extra) => emit(name, params, extra));
     document.addEventListener("click", onClick, true);
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") {
         leaveScreen();
+        flushBlocks();
         flushKeepalive();
       } else {
         session();
@@ -358,6 +365,7 @@ export function initFirstParty(): void {
     });
     window.addEventListener("pagehide", () => {
       leaveScreen();
+      flushBlocks();
       flushKeepalive();
     });
     window.addEventListener("online", () => void flush());
