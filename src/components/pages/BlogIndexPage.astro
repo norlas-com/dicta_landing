@@ -82,7 +82,7 @@ if (topic) {
           </a>
         )
       }
-      <h1 class="font-display text-[clamp(2.5rem,4.6vw,3.75rem)] font-semibold tracking-[-0.02em] leading-[1.05] text-foreground text-balance">
+      <h1 class="font-display text-[clamp(2.5rem,4.6vw,3.75rem)] font-semibold tracking-[-0.01em] leading-[1.05] text-foreground text-balance">
         {topic ? c.topics[topic] : c.h1}
       </h1>
       {!topic && <p class="text-lg sm:text-[1.1875rem] text-muted mt-4 max-w-[40rem] leading-relaxed">{c.sub}</p>}
@@ -137,7 +137,7 @@ if (topic) {
                 </div>
                 <div class="min-w-0 px-6 pb-8 lg:flex-1 lg:py-8 lg:pe-10 lg:ps-0">
                   <p class="text-sm font-semibold text-accent">{c.topics[featured.data.topic]} · {c.latest}</p>
-                  <h2 class="font-display text-[clamp(1.75rem,2.8vw,2.375rem)] font-semibold tracking-[-0.02em] leading-[1.12] text-foreground mt-2.5 text-balance group-hover:text-accent transition-colors">
+                  <h2 class="font-display text-[clamp(1.75rem,2.8vw,2.375rem)] font-semibold leading-[1.12] text-foreground mt-2.5 text-balance group-hover:text-accent transition-colors">
                     {featured.data.title}
                   </h2>
                   <p class="text-[1.0625rem] text-muted mt-3.5 leading-relaxed">{featured.data.description}</p>
@@ -162,7 +162,7 @@ if (topic) {
                       <BlogCover image={p.data.cover} alt={p.data.coverAlt} />
                     </div>
                     <p class="text-[0.8125rem] font-semibold text-accent mt-4">{c.topics[p.data.topic]}</p>
-                    <h2 class="font-display text-xl font-semibold tracking-[-0.01em] leading-[1.3] text-foreground mt-1.5 text-balance group-hover:text-accent transition-colors">
+                    <h2 class="font-display text-xl font-semibold leading-[1.3] text-foreground mt-1.5 text-balance group-hover:text-accent transition-colors">
                       {p.data.title}
                     </h2>
                     <p class="text-[0.9375rem] text-muted mt-2 leading-normal line-clamp-3 flex-1">{p.data.description}</p>

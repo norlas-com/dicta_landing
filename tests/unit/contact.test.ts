@@ -91,3 +91,46 @@ test("no-JS post from the sales page redirects back to its thank-you anchor", as
     globalThis.fetch = realFetch;
   }
 });
+
+test("contact field: an @ is an email, anything else a phone", async () => {
+  const e = await submit({ contact: "name@x.com", interest: "other" });
+  assert.equal(e.status, 200);
+  assert.match(e.text!, /\nPhone: -\nEmail: name@x\.com\n/);
+  assert.match(e.text!, /Interest: other\n/);
+  const p = await submit({ contact: " +998 90 123 45 67 " });
+  assert.equal(p.status, 200);
+  assert.match(p.text!, /\nPhone: \+998 90 123 45 67\nEmail: -\n/);
+});
+
+test("contact field is validated like phone/email; one way to reach is required", async () => {
+  assert.equal((await submit({ contact: "abc" })).status, 400);
+  assert.equal((await submit({ contact: "123" })).status, 400);
+  assert.equal((await submit({ contact: "a@b" })).status, 400);
+  assert.equal((await submit({ name: "Ali" })).status, 400);
+  assert.equal((await submit({ contact: "   " })).status, 400);
+});
+
+test("no-JS form post with the contact field delivers and redirects", async () => {
+  const realFetch = globalThis.fetch;
+  let text = "";
+  globalThis.fetch = (async (_u: unknown, init: { body: string }) => {
+    text = JSON.parse(init.body).text;
+    return new Response("{}", { status: 200 });
+  }) as typeof fetch;
+  try {
+    const res = await onRequestPost({
+      request: new Request("https://dicta.live/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ site: "global", locale: "ar", form: "sales", contact: "+971 50 123 4567", interest: "webinars", company_size: "11-50" }).toString(),
+      }),
+      env,
+    });
+    assert.equal(res.status, 303);
+    assert.equal(res.headers.get("location"), "/ar/contact-sales/#contact-sent");
+    assert.match(text, /Phone: \+971 50 123 4567/);
+    assert.match(text, /Company size: 11-50\nInterest: webinars/);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

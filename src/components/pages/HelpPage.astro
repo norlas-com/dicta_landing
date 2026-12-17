@@ -84,7 +84,7 @@ const jsonLd = [breadcrumbJsonLd(crumbs, locale), faqJsonLd(all)];
       groups.map((g) => (
         <section id={g.id} aria-labelledby={`${g.id}-title`} class="scroll-mt-24 px-6 lg:px-10 py-8 sm:py-10">
           <div class="mx-auto max-w-3xl">
-            <h2 id={`${g.id}-title`} class="font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+            <h2 id={`${g.id}-title`} class="font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold leading-tight text-foreground text-balance">
               {c.groups[g.id].title}
             </h2>
             <p class="mt-2 text-muted">{c.groups[g.id].intro}</p>

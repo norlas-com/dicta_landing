@@ -54,7 +54,7 @@ const icons = [
       <div class="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16 items-start">
         <div class="max-w-xl">
           <p class="text-sm font-medium text-accent mb-4">{c.eyebrow}</p>
-          <h1 class="font-display text-[clamp(2.2rem,4.6vw,3.4rem)] font-semibold tracking-[-0.02em] leading-[1.06] text-foreground text-balance">
+          <h1 class="font-display text-[clamp(2.2rem,4.6vw,3.4rem)] font-semibold tracking-[-0.01em] leading-[1.06] text-foreground text-balance">
             {c.h1}
           </h1>
           <p class="text-base sm:text-lg text-muted mt-5 leading-relaxed max-w-[48ch]">{c.intro}</p>
@@ -66,7 +66,7 @@ const icons = [
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={icons[i]} /></svg>
                   </span>
                   <div>
-                    <h2 class="font-display text-lg font-semibold tracking-[-0.02em] text-foreground">{reason.title}</h2>
+                    <h2 class="font-display text-lg font-semibold text-foreground">{reason.title}</h2>
                     <p class="text-muted mt-1 leading-relaxed">{reason.body}</p>
                   </div>
                 </li>
@@ -83,13 +83,13 @@ const icons = [
               dir="ltr">info@dicta.uz</a>
           </p>
         </div>
-        <Contact locale={locale} variant="sales" />
+        <Contact locale={locale} />
       </div>
     </div>
 
     <section class="relative" aria-labelledby="steps-title">
       <div class="max-w-6xl mx-auto px-6 lg:px-10 pb-14 lg:pb-20">
-        <h2 id="steps-title" class="font-display text-[1.7rem] sm:text-[2.2rem] font-semibold tracking-[-0.02em] leading-[1.1] text-foreground text-balance">
+        <h2 id="steps-title" class="font-display text-[1.7rem] sm:text-[2.2rem] font-semibold leading-[1.1] text-foreground text-balance">
           {c.steps.title}
         </h2>
         <ol class="mt-8 grid gap-4 md:grid-cols-3">
@@ -107,7 +107,7 @@ const icons = [
 
     <section class="relative" aria-labelledby="faq-title">
       <div class="max-w-3xl mx-auto px-6 lg:px-10 pb-16 lg:pb-24">
-        <h2 id="faq-title" class="font-display text-[1.7rem] sm:text-[2.2rem] font-semibold tracking-[-0.02em] leading-[1.1] text-foreground text-balance">
+        <h2 id="faq-title" class="font-display text-[1.7rem] sm:text-[2.2rem] font-semibold leading-[1.1] text-foreground text-balance">
           {c.faq.title}
         </h2>
         <div class="mt-8 rounded-card border border-border bg-surface px-5 sm:px-7">

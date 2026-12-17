@@ -9,7 +9,7 @@ const cols = ["", "", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-2 lg:gri
 
 <section class="px-6 lg:px-10 py-10 sm:py-14">
   <div class="mx-auto max-w-6xl">
-    <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{title}</h2>
+    <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">{title}</h2>
     <ol class:list={["mt-8 grid gap-4", cols]}>
       {
         steps.map((s, i) => (
@@ -17,7 +17,7 @@ const cols = ["", "", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-2 lg:gri
             <span aria-hidden="true" class="grid h-8 w-8 place-items-center rounded-lg bg-accent text-sm font-semibold text-accent-fg">
               {i + 1}
             </span>
-            <h3 class="mt-4 font-display text-lg font-semibold tracking-[-0.02em] text-foreground">{s.t}</h3>
+            <h3 class="mt-4 font-display text-lg font-semibold text-foreground">{s.t}</h3>
             <p class="mt-2 leading-relaxed text-muted">{s.d}</p>
           </li>
         ))

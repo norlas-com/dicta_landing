@@ -1,13 +1,11 @@
-/* Self-hosted faces (no external Google Fonts roundtrip): Inter Tight =
- * headings, Inter = body/UI, Literata = the "Dicta" wordmark only. All carry
+/* Self-hosted faces (no external Google Fonts roundtrip): Inter = headings,
+ * body and UI, Literata = the "Dicta" wordmark only. All carry
  * Latin + Cyrillic so Uzbek and Russian share one voice. Exposed as the CSS
  * variables the Tailwind font families resolve to. */
 @import "@fontsource-variable/literata/opsz.css";
 /* The italic cut carries the accent half of every home-page headline. */
 @import "@fontsource-variable/literata/opsz-italic.css";
 @import "@fontsource-variable/inter";
-/* Headings: Inter Tight (Latin + Cyrillic), the tighter cut of the UI face. */
-@import "@fontsource-variable/inter-tight/wght.css";
 /* Arabic script. Neither Literata nor Inter carries Arabic glyphs, so without
  * this an Arabic page falls back to whatever the OS supplies, usually a much
  * heavier face. Appended AFTER the Latin faces in the Tailwind stacks, so the
@@ -80,7 +78,7 @@
 
 :root {
   --font-sans: "Inter Variable", "Inter";
-  --font-display: "Inter Tight Variable", "Inter Tight", "Inter Variable", "Inter";
+  --font-display: "Inter Variable", "Inter";
   --font-serif: "Literata Variable", "Literata", "Literata Fallback";
   --font-arabic: "Noto Sans Arabic Variable", "Noto Sans Arabic";
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono";
@@ -205,11 +203,16 @@ html {
 }
 
 .font-display {
-  letter-spacing: -0.02em;
+  /* Normal spacing reads best; only the biggest headlines tighten a touch. */
+  letter-spacing: 0;
   font-feature-settings: "calt", "liga";
 }
+h1.font-display {
+  letter-spacing: -0.01em;
+}
 /* Arabic has no tracking to tighten: negative letter-spacing breaks joins. */
-.font-display:lang(ar) {
+.font-display:lang(ar),
+h1.font-display:lang(ar) {
   letter-spacing: 0;
 }
 
@@ -444,7 +447,7 @@ html.js .live-line {
   font-weight: 500;
   font-size: clamp(2rem, 4.2vw, 3rem);
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: var(--color-foreground);
   text-wrap: balance;
 }
@@ -453,7 +456,7 @@ html.js .live-line {
   font-weight: 600;
   font-size: 1.5rem;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: var(--color-foreground);
   margin-block: 2.25rem 0.5rem;
   padding-block-start: 1.5rem;

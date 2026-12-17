@@ -21,7 +21,7 @@ const c = READING_COPY[locale];
 {
   posts.length > 0 && (
     <section aria-labelledby="reading-title" data-fp-block="related_reading" class:list={["max-w-6xl mx-auto px-6 lg:px-10", className]}>
-      <h2 id="reading-title" class="font-display text-[1.8rem] sm:text-[2.2rem] font-semibold tracking-[-0.02em] leading-[1.15] text-foreground text-balance">{c.title}</h2>
+      <h2 id="reading-title" class="font-display text-[1.8rem] sm:text-[2.2rem] font-semibold leading-[1.15] text-foreground text-balance">{c.title}</h2>
       <ul class="mt-8 grid md:grid-cols-3 gap-5">
         {posts.map((p) => (
           <li class="flex">

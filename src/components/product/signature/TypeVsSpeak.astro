@@ -9,7 +9,7 @@ interface Props {
 }
 const { copy } = Astro.props;
 const ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
-const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance";
 const typed = Array.from(copy.message).slice(0, Math.ceil(Array.from(copy.message).length * 0.55)).join("");
 ---
 

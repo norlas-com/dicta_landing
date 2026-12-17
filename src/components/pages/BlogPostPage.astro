@@ -117,7 +117,7 @@ const jsonLd = [
         <span aria-hidden="true" class="mx-1.5 inline-block rtl:-scale-x-100">/</span>
         <a href={topicPath(post.data.topic, locale)} class="font-semibold text-accent hover:underline">{c.topics[post.data.topic]}</a>
       </nav>
-      <h1 class="font-display text-[clamp(2.125rem,4vw,3.125rem)] font-semibold tracking-[-0.02em] leading-[1.08] text-foreground text-balance mt-2">
+      <h1 class="font-display text-[clamp(2.125rem,4vw,3.125rem)] font-semibold tracking-[-0.01em] leading-[1.08] text-foreground text-balance mt-2">
         {post.data.title}
       </h1>
       <p class="text-[1.1875rem] sm:text-xl leading-relaxed text-muted mt-5">{post.data.description}</p>
@@ -241,7 +241,7 @@ const jsonLd = [
       related.length > 0 && (
         <section aria-labelledby="blog-related" class="max-w-[1280px] mx-auto px-6 pt-20 sm:pt-24">
           <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="blog-related" class="font-display text-[1.625rem] font-semibold tracking-[-0.02em] text-foreground">{c.related}</h2>
+            <h2 id="blog-related" class="font-display text-[1.625rem] font-semibold text-foreground">{c.related}</h2>
             <a href={localePath("/blog", locale)} class="inline-flex min-h-[44px] items-center font-semibold text-accent hover:underline">
               {c.allPosts} <span aria-hidden="true" class="ms-1 rtl:-scale-x-100">→</span>
             </a>
@@ -265,7 +265,7 @@ const jsonLd = [
 
     <section aria-labelledby="blog-cta" class="px-6 py-16 sm:py-20">
       <div class="mx-auto max-w-[1280px] rounded-[24px] bg-accent px-6 py-14 text-center sm:px-8">
-        <h2 id="blog-cta" class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.02em] leading-[1.1] text-accent-fg text-balance">{c.ctaTitle}</h2>
+        <h2 id="blog-cta" class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.1] text-accent-fg text-balance">{c.ctaTitle}</h2>
         <p class="mx-auto mt-4 max-w-[52ch] leading-relaxed text-accent-fg">{c.ctaSub}</p>
         <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
           <a

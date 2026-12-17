@@ -18,7 +18,7 @@ const { locale, title, body, points, shot, shotAlt, flip = false } = Astro.props
 <section class="px-6 lg:px-10 py-10 sm:py-14">
   <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
     <div class:list={[flip && "lg:order-2"]}>
-      <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{title}</h2>
+      <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">{title}</h2>
       <p class="mt-4 max-w-[56ch] leading-relaxed text-muted">{body}</p>
       {
         points && points.length > 0 && (

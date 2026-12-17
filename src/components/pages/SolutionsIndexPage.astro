@@ -57,7 +57,7 @@ const jsonLd = [
                 data-analytics-target={slug}
                 class="group flex h-full min-h-[44px] flex-col gap-2 rounded-card border border-border bg-surface p-6 hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                <h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-foreground group-hover:text-accent">{USE_CASES[slug][locale].name}</h2>
+                <h2 class="font-display text-xl font-semibold text-foreground group-hover:text-accent">{USE_CASES[slug][locale].name}</h2>
                 <p class="flex-1 leading-relaxed text-muted">{USE_CASES[slug][locale].card}</p>
                 <span class="mt-2 text-sm font-semibold text-accent group-hover:text-accent-strong">{u.learnMore}</span>
               </a>
@@ -72,7 +72,7 @@ const jsonLd = [
 
     <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="help-title">
       <div class="mx-auto max-w-3xl">
-        <h2 id="help-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{s.helpTitle}</h2>
+        <h2 id="help-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">{s.helpTitle}</h2>
         <p class="mt-4 max-w-[62ch] leading-relaxed text-muted">{s.helpBody}</p>
         <p class="mt-5">
           <ActionLink href={localePath("/contact-sales", locale)} variant="secondary" attrs={{ "data-analytics-event": "cta_clicked", "data-analytics-location": "solutions_help" }}>{s.helpCta}</ActionLink>

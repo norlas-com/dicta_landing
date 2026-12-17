@@ -14,7 +14,7 @@ interface Props {
 }
 const { copy, locale } = Astro.props;
 const names = NAV[locale].items;
-const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance";
 ---
 
 <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="ai-cards-title">
@@ -33,7 +33,7 @@ const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-
               class="flex h-full min-h-[44px] flex-col gap-3 rounded-card border border-border bg-surface p-6 hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <ProductIcon name={PRODUCTS.find((p) => p.key === c.key)!.icon} size={24} class="text-accent" />
-              <span class="font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{names[c.key].name}</span>
+              <span class="font-display text-xl font-semibold text-foreground">{names[c.key].name}</span>
               <span class="flex-1 leading-relaxed text-muted">{c.text}</span>
               <span class="text-sm font-semibold text-accent">
                 {c.cta} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">→</span>

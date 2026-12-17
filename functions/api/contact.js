@@ -26,6 +26,8 @@ const LIMITS = { name: 100, phone: 32, email: 160, company: 120, message: 2000, 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Company size buckets offered by the contact-sales form; anything else is dropped.
 const COMPANY_SIZES = new Set(["1-10", "11-50", "51-200", "201-1000", "1000+"]);
+// Product keys from the form (meetings, notetaker, recorder, webinars, other)
+// are short; the cap only guards against junk.
 const MAX_INTEREST = 60;
 const SITES = new Set(["uz", "global"]);
 const LOCALES = new Set(["uz", "ru", "en", "ar"]);
@@ -114,8 +116,16 @@ export async function onRequestPost({ request, env }) {
   // Name, company and message are optional. A lead needs one way to reach
   // them back: a phone number, an email, or both.
   const name = clean(data.name);
-  const phone = clean(data.phone);
-  const email = clean(data.email);
+  let phone = clean(data.phone);
+  let email = clean(data.email);
+  // The sales form sends one "phone or email" field: "@" means email, anything
+  // else is a phone. It goes through the same checks as the separate fields,
+  // and never overrides them when both are sent.
+  const reach = clean(data.contact);
+  if (reach) {
+    if (reach.includes("@")) email = email || reach;
+    else phone = phone || reach;
+  }
   const company = clean(data.company);
   const message = clean(data.message);
   const companySize = COMPANY_SIZES.has(clean(data.company_size)) ? clean(data.company_size) : "";

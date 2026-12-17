@@ -33,7 +33,7 @@ const link =
 
     <section class="px-6 lg:px-10 py-8 sm:py-12" aria-labelledby="integrations-title">
       <div class="mx-auto max-w-6xl">
-        <h2 id="integrations-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+        <h2 id="integrations-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">
           {c.integrations.title}
         </h2>
         <p class="mt-3 max-w-[60ch] leading-relaxed text-muted">{c.integrations.sub}</p>
@@ -41,7 +41,7 @@ const link =
           {
             c.integrations.items.map((it) => (
               <li class="rounded-card border border-border bg-surface p-5">
-                <h3 class="font-display text-lg font-semibold tracking-[-0.02em] text-foreground">{it.name}</h3>
+                <h3 class="font-display text-lg font-semibold text-foreground">{it.name}</h3>
                 <p class="mt-2 leading-relaxed text-muted">{it.body}</p>
               </li>
             ))
@@ -54,7 +54,7 @@ const link =
       <div class="mx-auto grid max-w-6xl gap-8 rounded-card border border-border bg-surface-2 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
         <div>
           <p class="text-sm font-semibold text-accent">{c.api.eyebrow}</p>
-          <h2 id="api-title" class="mt-2 font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+          <h2 id="api-title" class="mt-2 font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">
             {c.api.title}
           </h2>
           <p class="mt-4 max-w-[52ch] leading-relaxed text-muted">{c.api.body}</p>

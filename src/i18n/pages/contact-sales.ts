@@ -13,13 +13,13 @@ export interface ContactSalesCopy {
   emailLead: string;
   form: {
     title: string;
-    workEmail: string;
-    size: string;
-    sizeChoose: string;
-    sizes: Record<"1-10" | "11-50" | "51-200" | "201-1000" | "1000+", string>;
     interest: string;
-    interestChoose: string;
-    interestOther: string;
+    interests: Record<"meetings" | "notetaker" | "recorder" | "webinars" | "other", string>;
+    size: string;
+    contact: string;
+    contactOr: string;
+    contactError: string;
+    name: string;
   };
   steps: { title: string; items: string[] };
   faq: { title: string; items: { q: string; a: string }[] };
@@ -52,14 +52,14 @@ export const contactSalesPage: Record<Locale, ContactSalesCopy> = {
     ],
     emailLead: "Prefer email?",
     form: {
-      title: "Tell us about your team",
-      workEmail: "Work email",
-      size: "Company size",
-      sizeChoose: "Choose a size",
-      sizes: { "1-10": "1 to 10 people", "11-50": "11 to 50 people", "51-200": "51 to 200 people", "201-1000": "201 to 1,000 people", "1000+": "More than 1,000" },
+      title: "Talk to our team",
       interest: "What are you interested in?",
-      interestChoose: "Choose a product",
-      interestOther: "Something else",
+      interests: { meetings: "Meetings", notetaker: "Notetaker", recorder: "Recorder", webinars: "Webinars", other: "Something else" },
+      size: "Team size",
+      contact: "Phone or email",
+      contactOr: "or",
+      contactError: "Enter a phone number or an email",
+      name: "Your name (optional)",
     },
     steps: {
       title: "What happens after you send the form",
@@ -81,8 +81,8 @@ export const contactSalesPage: Record<Locale, ContactSalesCopy> = {
           a: "Yes. The free plan needs no card, so you can hold a meeting, record and read the transcript first. Your impressions make the conversation with us more useful.",
         },
         {
-          q: "What should I put in the message?",
-          a: "The number of people, the kind of meetings you hold, the languages spoken in them and what you want at the end, for example a summary or a list of tasks. Two or three lines are enough.",
+          q: "What will you ask me when you get in touch?",
+          a: "The number of people, the kind of meetings you hold, the languages spoken in them and what you want at the end, for example a summary or a list of tasks. Having that in mind makes the first call short.",
         },
         {
           q: "Which languages does Dicta handle?",
@@ -125,14 +125,14 @@ export const contactSalesPage: Record<Locale, ContactSalesCopy> = {
     ],
     emailLead: "Удобнее почта?",
     form: {
-      title: "Расскажите о вашей команде",
-      workEmail: "Рабочая почта",
-      size: "Размер компании",
-      sizeChoose: "Выберите размер",
-      sizes: { "1-10": "От 1 до 10 человек", "11-50": "От 11 до 50 человек", "51-200": "От 51 до 200 человек", "201-1000": "От 201 до 1000 человек", "1000+": "Более 1000" },
+      title: "Поговорите с нашей командой",
       interest: "Что вас интересует?",
-      interestChoose: "Выберите продукт",
-      interestOther: "Другое",
+      interests: { meetings: "Встречи", notetaker: "Бот для встреч", recorder: "Диктофон", webinars: "Вебинары", other: "Другое" },
+      size: "Размер команды",
+      contact: "Телефон или почта",
+      contactOr: "или",
+      contactError: "Введите телефон или почту",
+      name: "Ваше имя (необязательно)",
     },
     steps: {
       title: "Что происходит после отправки формы",
@@ -154,8 +154,8 @@ export const contactSalesPage: Record<Locale, ContactSalesCopy> = {
           a: "Да. Бесплатный тариф не требует карты: можно провести встречу, записать её и прочитать расшифровку. С этими впечатлениями разговор с нами будет полезнее.",
         },
         {
-          q: "Что написать в сообщении?",
-          a: "Число участников, какие встречи вы проводите, на каких языках говорите и что хотите получить в конце, например краткое содержание или список задач. Достаточно двух-трёх строк.",
+          q: "О чём вы спросите, когда свяжетесь со мной?",
+          a: "Число участников, какие встречи вы проводите, на каких языках говорите и что хотите получить в конце, например краткое содержание или список задач. Если продумать это заранее, первый разговор будет коротким.",
         },
         {
           q: "С какими языками работает Dicta?",
@@ -198,14 +198,14 @@ export const contactSalesPage: Record<Locale, ContactSalesCopy> = {
     ],
     emailLead: "Pochta qulaymi?",
     form: {
-      title: "Jamoangiz haqida yozing",
-      workEmail: "Ish pochtasi",
-      size: "Kompaniya hajmi",
-      sizeChoose: "Hajmni tanlang",
-      sizes: { "1-10": "1 dan 10 kishigacha", "11-50": "11 dan 50 kishigacha", "51-200": "51 dan 200 kishigacha", "201-1000": "201 dan 1000 kishigacha", "1000+": "1000 dan koʻp" },
+      title: "Jamoamiz bilan gaplashing",
       interest: "Nima qiziqtiradi?",
-      interestChoose: "Mahsulotni tanlang",
-      interestOther: "Boshqa narsa",
+      interests: { meetings: "Uchrashuvlar", notetaker: "Uchrashuv boti", recorder: "Diktofon", webinars: "Vebinarlar", other: "Boshqa narsa" },
+      size: "Jamoa hajmi",
+      contact: "Telefon yoki pochta",
+      contactOr: "yoki",
+      contactError: "Telefon raqam yoki pochtani kiriting",
+      name: "Ismingiz (ixtiyoriy)",
     },
     steps: {
       title: "Forma yuborilgach nima boʻladi",
@@ -227,8 +227,8 @@ export const contactSalesPage: Record<Locale, ContactSalesCopy> = {
           a: "Ha. Bepul reja karta talab qilmaydi: uchrashuv oʻtkazib, yozib olib, transkripsiyani oʻqishingiz mumkin. Shu taassurot bilan biz bilan suhbat foydaliroq boʻladi.",
         },
         {
-          q: "Xabarga nima yozish kerak?",
-          a: "Qatnashchilar soni, qanday uchrashuvlar oʻtkazishingiz, qaysi tillarda gaplashishingiz va oxirida nima olmoqchi ekanligingiz, masalan xulosa yoki vazifalar roʻyxati. Ikki-uch qator yetarli.",
+          q: "Siz bogʻlanganingizda nimalarni soʻraysiz?",
+          a: "Qatnashchilar soni, qanday uchrashuvlar oʻtkazishingiz, qaysi tillarda gaplashishingiz va oxirida nima olmoqchi ekanligingiz, masalan xulosa yoki vazifalar roʻyxati. Buni oldindan oʻylab qoʻysangiz, birinchi suhbat qisqa boʻladi.",
         },
         {
           q: "Dicta qaysi tillar bilan ishlaydi?",
@@ -271,14 +271,14 @@ export const contactSalesPage: Record<Locale, ContactSalesCopy> = {
     ],
     emailLead: "تفضل البريد الإلكتروني؟",
     form: {
-      title: "حدثنا عن فريقك",
-      workEmail: "البريد الإلكتروني للعمل",
-      size: "حجم الشركة",
-      sizeChoose: "اختر الحجم",
-      sizes: { "1-10": "من 1 إلى 10 أشخاص", "11-50": "من 11 إلى 50 شخصًا", "51-200": "من 51 إلى 200 شخص", "201-1000": "من 201 إلى 1000 شخص", "1000+": "أكثر من 1000" },
+      title: "تحدث إلى فريقنا",
       interest: "ما الذي يهمك؟",
-      interestChoose: "اختر منتجًا",
-      interestOther: "شيء آخر",
+      interests: { meetings: "الاجتماعات", notetaker: "بوت الاجتماعات", recorder: "المسجّل", webinars: "الندوات", other: "شيء آخر" },
+      size: "حجم الفريق",
+      contact: "الهاتف أو البريد الإلكتروني",
+      contactOr: "أو",
+      contactError: "أدخل رقم هاتف أو بريدًا إلكترونيًا",
+      name: "اسمك (اختياري)",
     },
     steps: {
       title: "ماذا يحدث بعد إرسال النموذج",
@@ -300,8 +300,8 @@ export const contactSalesPage: Record<Locale, ContactSalesCopy> = {
           a: "نعم. الخطة المجانية لا تتطلب بطاقة، فيمكنك عقد اجتماع وتسجيله وقراءة النص. انطباعاتك تجعل حديثنا معك أكثر فائدة.",
         },
         {
-          q: "ماذا أكتب في الرسالة؟",
-          a: "عدد الأشخاص ونوع الاجتماعات واللغات المستخدمة فيها وما تريد الحصول عليه في النهاية، مثل ملخص أو قائمة مهام. يكفي سطران أو ثلاثة.",
+          q: "ماذا ستسألونني عندما تتواصلون معي؟",
+          a: "عدد الأشخاص ونوع الاجتماعات واللغات المستخدمة فيها وما تريد الحصول عليه في النهاية، مثل ملخص أو قائمة مهام. التفكير في ذلك مسبقًا يجعل المكالمة الأولى قصيرة.",
         },
         {
           q: "ما اللغات التي يدعمها Dicta؟",

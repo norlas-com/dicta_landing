@@ -86,7 +86,7 @@ const cardsEntries = COMPARE_SLUGS.map((s) => ({ slug: s, ...all[s] }));
 
           <section class="px-6 lg:px-10 py-8 sm:py-12" aria-labelledby="table-title">
             <div class="mx-auto max-w-6xl">
-              <h2 id="table-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+              <h2 id="table-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">
                 {detail.tableTitle}
               </h2>
               <div class="scroll-cue-x mt-6 overflow-x-auto rounded-card border border-border bg-surface">
@@ -115,13 +115,13 @@ const cardsEntries = COMPARE_SLUGS.map((s) => ({ slug: s, ...all[s] }));
 
           <section class="px-6 lg:px-10 py-8 sm:py-12" aria-labelledby="choose-title">
             <div class="mx-auto max-w-6xl">
-              <h2 id="choose-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+              <h2 id="choose-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">
                 {detail.chooseTitle}
               </h2>
               <div class="mt-6 grid gap-4 md:grid-cols-2">
                 {[detail.chooseDicta, detail.chooseOther].map((col) => (
                   <div class="rounded-card border border-border bg-surface p-6">
-                    <h3 class="font-display text-lg font-semibold tracking-[-0.02em] text-foreground">{col.title}</h3>
+                    <h3 class="font-display text-lg font-semibold text-foreground">{col.title}</h3>
                     <ul class="mt-4 grid gap-3">
                       {col.items.map((it) => (
                         <li class="flex gap-2.5 leading-relaxed text-muted">
@@ -138,7 +138,7 @@ const cardsEntries = COMPARE_SLUGS.map((s) => ({ slug: s, ...all[s] }));
 
           <section class="px-6 lg:px-10 py-8 sm:py-12">
             <div class="mx-auto max-w-3xl">
-              <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{detail.nextTitle}</h2>
+              <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">{detail.nextTitle}</h2>
               <p class="mt-4 max-w-[62ch] text-base leading-relaxed text-muted">{detail.nextBody}</p>
               {post && (
                 <p class="mt-4">
@@ -162,7 +162,7 @@ const cardsEntries = COMPARE_SLUGS.map((s) => ({ slug: s, ...all[s] }));
 
           <section class="px-6 lg:px-10 py-6 sm:py-10" aria-labelledby="cards-title">
             <div class="mx-auto max-w-6xl">
-              <h2 id="cards-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground">{index.cardsTitle}</h2>
+              <h2 id="cards-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground">{index.cardsTitle}</h2>
               <ul class="mt-6 grid gap-4 md:grid-cols-2">
                 {cardsEntries.map((c) => (
                   <li>
@@ -170,7 +170,7 @@ const cardsEntries = COMPARE_SLUGS.map((s) => ({ slug: s, ...all[s] }));
                       href={localePath(`/compare/${c.slug}`, locale)}
                       class="group flex h-full min-h-[44px] flex-col gap-2 rounded-card border border-border bg-surface p-6 hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      <span class="font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{c.crumb}</span>
+                      <span class="font-display text-xl font-semibold text-foreground">{c.crumb}</span>
                       <span class="leading-relaxed text-muted">{c.card}</span>
                       <span class="mt-2 text-sm font-semibold text-accent group-hover:text-accent-strong">{index.read}</span>
                     </a>
@@ -182,7 +182,7 @@ const cardsEntries = COMPARE_SLUGS.map((s) => ({ slug: s, ...all[s] }));
 
           <section class="px-6 lg:px-10 py-8 sm:py-12" aria-labelledby="method-title">
             <div class="mx-auto max-w-3xl">
-              <h2 id="method-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{index.methodTitle}</h2>
+              <h2 id="method-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">{index.methodTitle}</h2>
               <ul class="mt-6 grid gap-3">
                 {index.method.map((m) => (
                   <li class="flex gap-2.5 leading-relaxed text-muted">

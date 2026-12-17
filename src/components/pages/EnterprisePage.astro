@@ -33,7 +33,7 @@ const jsonLd = [breadcrumbJsonLd(crumbs, locale), faqJsonLd(c.faq)];
 const contact = localePath("/contact-sales", locale);
 const where = (w: string) => ({ "data-analytics-event": "cta_clicked", "data-analytics-location": w, "data-analytics-target": "contact_sales" });
 const solutions = ["government", "education", "sales-calls", "hr-interviews", "online-meetings"] as const;
-const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance";
 ---
 
 <Layout title={`${c.metaTitle} | Dicta`} description={c.metaDescription} locale={locale} path={path} jsonLd={jsonLd}>

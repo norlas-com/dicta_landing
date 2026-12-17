@@ -42,7 +42,7 @@ const crumbs = [
 const jsonLd = [faqJsonLd(faqItems), breadcrumbJsonLd(crumbs, locale)];
 const others = USE_CASE_SLUGS.filter((x) => x !== slug);
 const signup = (where: string) => ({ "data-analytics-event": "signup_start_click", "data-analytics-location": `use_case_${slug}_${where}` });
-const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance";
 ---
 
 <Layout title={`${c.title} | Dicta`} description={c.meta} locale={locale} path={path} jsonLd={jsonLd}>
@@ -94,7 +94,7 @@ const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-
 
     <nav aria-label={u.othersTitle} class="px-6 lg:px-10 pb-14">
       <div class="mx-auto max-w-6xl">
-        <h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{u.othersTitle}</h2>
+        <h2 class="font-display text-xl font-semibold text-foreground">{u.othersTitle}</h2>
         <ul class="mt-5 flex flex-wrap gap-2">
           {
             others.map((o) => (

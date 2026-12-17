@@ -61,7 +61,7 @@ const jsonLd = [
     <section class="px-6 lg:px-10 pt-8 pb-6 sm:pb-8">
       <div class="mx-auto max-w-6xl">
         <Breadcrumbs locale={locale} crumbs={crumbs} label={d.crumbsLabel} />
-        <h1 class="mt-6 max-w-[22ch] font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold tracking-[-0.02em] leading-[1.08] text-foreground text-balance">{c.h1}</h1>
+        <h1 class="mt-6 max-w-[22ch] font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold tracking-[-0.01em] leading-[1.08] text-foreground text-balance">{c.h1}</h1>
         <p class="mt-5 max-w-[56ch] text-base sm:text-lg leading-relaxed text-muted">{c.sub}</p>
       </div>
     </section>
@@ -69,7 +69,7 @@ const jsonLd = [
       groups.map((g) => (
         <section class="px-6 lg:px-10 py-8 sm:py-10" aria-labelledby={`group-${g.key}`}>
           <div class="mx-auto max-w-6xl">
-            <h2 id={`group-${g.key}`} class="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold tracking-[-0.02em] text-foreground">{g.title}</h2>
+            <h2 id={`group-${g.key}`} class="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold text-foreground">{g.title}</h2>
             <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((p) => (
                 <li>
@@ -85,7 +85,7 @@ const jsonLd = [
                     <div class="flex flex-1 flex-col gap-2 p-5">
                       <div class="flex items-center gap-2.5">
                         <ProductIcon name={p.icon} class="flex-none text-accent" />
-                        <span class="font-display text-lg font-semibold tracking-[-0.02em] text-foreground">{p.name}</span>
+                        <span class="font-display text-lg font-semibold text-foreground">{p.name}</span>
                       </div>
                       <span class="leading-relaxed text-muted">{p.line}</span>
                     </div>

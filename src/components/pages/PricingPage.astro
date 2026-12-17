@@ -149,13 +149,13 @@ const btnBase =
                     ]}
                   >
                     <div class="flex min-h-[28px] items-center justify-between gap-2">
-                      <h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{p.name}</h2>
+                      <h2 class="font-display text-xl font-semibold text-foreground">{p.name}</h2>
                       {p.popular && (
                         <span class="rounded-pill bg-accent px-2.5 py-1 text-xs font-semibold text-accent-fg">{c.mostPopular}</span>
                       )}
                     </div>
                     <p class="mt-4 flex flex-wrap items-baseline gap-x-1.5">
-                      <span dir="ltr" data-price data-uzs={price.UZS.num} data-usd={price.USD.num} class="font-display text-4xl font-semibold tracking-[-0.02em] tabular-nums text-foreground">
+                      <span dir="ltr" data-price data-uzs={price.UZS.num} data-usd={price.USD.num} class="font-display text-4xl font-semibold tracking-[-0.01em] tabular-nums text-foreground">
                         {price[defaultCur].num}
                       </span>
                       <span data-price data-uzs={price.UZS.unit} data-usd={price.USD.unit} class="text-base font-medium text-muted">
@@ -194,7 +194,7 @@ const btnBase =
 
               <div class="mt-4 flex flex-wrap items-center justify-between gap-5 rounded-card bg-ink px-6 py-6 sm:px-8">
                 <div class="min-w-0">
-                  <h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink-fg">{c.enterprise.name}</h2>
+                  <h2 class="font-display text-xl font-semibold text-ink-fg">{c.enterprise.name}</h2>
                   <p class="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-ink-muted">{c.enterprise.body}</p>
                 </div>
                 <a
@@ -212,7 +212,7 @@ const btnBase =
 
           <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="compare-title">
             <div class="mx-auto max-w-5xl">
-              <h2 id="compare-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+              <h2 id="compare-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">
                 {c.compare.title}
               </h2>
               <div class="scroll-cue-x mt-6 overflow-x-auto rounded-card border border-border bg-surface">
@@ -287,7 +287,7 @@ const btnBase =
               <div class="mx-auto max-w-5xl rounded-card border border-border bg-surface-2 p-6 sm:p-9">
                 <div class="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-center">
                   <div>
-                    <h2 id="packs-title" class="font-display text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground">
+                    <h2 id="packs-title" class="font-display text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold leading-tight text-foreground">
                       {c.packs.title}
                     </h2>
                     <p class="mt-2 text-base leading-relaxed text-muted">{c.packs.sub}</p>

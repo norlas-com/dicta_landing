@@ -8,7 +8,7 @@ interface Props {
   copy: RoundTableCopy;
 }
 const { copy } = Astro.props;
-const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance";
 ---
 
 <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="round-table-title">
@@ -41,7 +41,7 @@ const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-
 
       <div class="w-full max-w-sm rounded-card border border-border border-t-4 border-t-accent bg-surface p-6 shadow-card">
         <p class="text-sm text-muted">{copy.mergedLabel}</p>
-        <p class="mt-1.5 font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{copy.mergedTitle}</p>
+        <p class="mt-1.5 font-display text-xl font-semibold text-foreground">{copy.mergedTitle}</p>
         <p class="mt-5 text-sm text-muted">{copy.decisionsLabel}</p>
         <ul class="mt-1.5 space-y-1 leading-relaxed text-foreground-soft">
           {copy.decisions.map((d) => <li>{d}</li>)}

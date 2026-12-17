@@ -72,7 +72,7 @@ const btn =
           `order` rather than moving nodes keeps one cacheable static page. */}
       <div data-platforms class="flex flex-col gap-12">
         <section data-group="mobile" class="order-2 text-start">
-          <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] text-foreground">{dl.mobileHeading}</h2>
+          <h2 class="font-display text-2xl font-semibold text-foreground">{dl.mobileHeading}</h2>
           <div class={`${card} mt-4`}>
             <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
               <div class="min-w-0 flex-1">
@@ -89,7 +89,7 @@ const btn =
         </section>
 
         <section data-group="desktop" class="order-1 text-start">
-          <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] text-foreground">{dl.desktopHeading}</h2>
+          <h2 class="font-display text-2xl font-semibold text-foreground">{dl.desktopHeading}</h2>
           <p class="mb-5 mt-2 max-w-[52ch] text-sm leading-relaxed text-muted">{dl.desktopSub}</p>
 
           <div class="grid gap-5 text-start sm:grid-cols-2" data-download data-arm={rel.arm64Url} data-intel={rel.intelUrl} data-win={rel.winUrl}>

@@ -12,7 +12,7 @@ interface Props {
   locale: Locale;
 }
 const { copy, locale } = Astro.props;
-const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance";
 ---
 
 <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="integration-list-title">
@@ -41,7 +41,7 @@ const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-
 
       <div class="rounded-card border border-border bg-surface-2 p-5 sm:p-6">
         <p class="text-sm font-semibold text-accent">{copy.api.label}</p>
-        <h3 class="mt-1 font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{copy.api.title}</h3>
+        <h3 class="mt-1 font-display text-xl font-semibold text-foreground">{copy.api.title}</h3>
         <p class="mt-3 text-sm leading-relaxed text-muted">{copy.api.body}</p>
         <ul class="mt-4 space-y-2 text-sm text-foreground-soft">
           {

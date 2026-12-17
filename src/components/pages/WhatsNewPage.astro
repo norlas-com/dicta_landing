@@ -45,7 +45,7 @@ const jsonLd = [breadcrumbJsonLd(crumbs, locale), faqJsonLd(c.faq.items)];
                   <span aria-hidden="true">·</span>
                   <span>{r.platforms}</span>
                 </p>
-                <h2 id={`r-${r.version.replace(/\./g, "-")}`} class="mt-4 font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+                <h2 id={`r-${r.version.replace(/\./g, "-")}`} class="mt-4 font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-semibold leading-tight text-foreground text-balance">
                   {r.title}
                 </h2>
                 <ul class="mt-5 grid gap-3">
@@ -65,7 +65,7 @@ const jsonLd = [breadcrumbJsonLd(crumbs, locale), faqJsonLd(c.faq.items)];
 
     <section class="px-6 lg:px-10 py-8 sm:py-10">
       <div class="mx-auto max-w-3xl">
-        <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{c.whereTitle}</h2>
+        <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">{c.whereTitle}</h2>
         <p class="mt-4 max-w-[62ch] leading-relaxed text-muted">{c.whereBody}</p>
       </div>
     </section>

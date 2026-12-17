@@ -22,7 +22,7 @@ const { locale, crumbs, h1, sub, narrow = false, center = false } = Astro.props;
   <div class:list={["mx-auto", narrow ? "max-w-3xl" : "max-w-6xl"]}>
     <Breadcrumbs locale={locale} crumbs={crumbs} label={docCopy[locale].crumbsLabel} />
     <div class:list={["mt-6", center && "text-center"]}>
-      <h1 class:list={["font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold tracking-[-0.02em] leading-[1.08] text-foreground text-balance", center && "mx-auto max-w-[22ch]"]}>{h1}</h1>
+      <h1 class:list={["font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold tracking-[-0.01em] leading-[1.08] text-foreground text-balance", center && "mx-auto max-w-[22ch]"]}>{h1}</h1>
       {sub && <p class:list={["mt-5 max-w-[60ch] text-base sm:text-lg leading-relaxed text-muted", center && "mx-auto"]}>{sub}</p>}
       <slot />
     </div>
