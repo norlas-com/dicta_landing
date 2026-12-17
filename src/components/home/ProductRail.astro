@@ -48,6 +48,7 @@ const watchLabels = locale === "ar" ? { ...HOME.en.crops, lang: "en" } : { ...c.
     </div>
   </div>
 
+  <div class="mx-auto max-w-7xl px-6">
   <ul id="product-rail" data-product-rail class="product-rail flex snap-x snap-mandatory gap-4 overflow-x-auto pt-1 pb-3">
     {
       cards.map((card, i) => {
@@ -55,13 +56,13 @@ const watchLabels = locale === "ar" ? { ...HOME.en.crops, lang: "en" } : { ...c.
         const item = nav.items[card.key];
         const v = card.visual;
         return (
-          <li data-rail-card class="flex-none snap-start">
+          <li data-rail-card class="rail-card flex-none snap-start">
             <a
               href={card.href}
               data-analytics-event="cta_clicked"
               data-analytics-location="product_rail"
               data-analytics-item={card.key}
-              class="group flex h-[26.25rem] w-[18rem] flex-col overflow-hidden rounded-[1.125rem] border border-border bg-surface text-foreground transition-colors duration-150 hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+              class="group flex h-[26.25rem] w-full flex-col overflow-hidden rounded-[1.125rem] border border-border bg-surface text-foreground transition-colors duration-150 hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
             >
               <div class="px-[1.375rem] pt-[1.375rem] pb-4">
                 <p class="text-[0.8125rem] font-semibold text-accent">{nav.groups[e.group]}</p>
@@ -167,16 +168,27 @@ const watchLabels = locale === "ar" ? { ...HOME.en.crops, lang: "en" } : { ...c.
       })
     }
   </ul>
+  </div>
 </section>
 
 <style>
-  /* Cards line up with the page container (max-w-7xl, 1.5rem gutter) and
-     the row still bleeds to the screen edge. */
+  /* The row sits inside the page container, so both edges line up with
+     the header and the headline. Cards are sized so a whole number fit:
+     4 on desktop, 3 on tablets, 2 on small tablets, one and a peek on phones. */
   .product-rail {
-    --rail-pad: max(1.5rem, calc((100% - 80rem) / 2 + 1.5rem));
-    padding-inline: var(--rail-pad);
-    scroll-padding-inline: var(--rail-pad);
     scrollbar-width: none;
+  }
+  .rail-card {
+    width: 82%;
+  }
+  @media (min-width: 640px) {
+    .rail-card { width: calc((100% - 1rem) / 2); }
+  }
+  @media (min-width: 900px) {
+    .rail-card { width: calc((100% - 2rem) / 3); }
+  }
+  @media (min-width: 1200px) {
+    .rail-card { width: calc((100% - 3rem) / 4); }
   }
   .product-rail::-webkit-scrollbar {
     display: none;
@@ -205,7 +217,8 @@ const watchLabels = locale === "ar" ? { ...HOME.en.crops, lang: "en" } : { ...c.
       b.addEventListener("click", () => {
         const card = rail.querySelector("li");
         const step = card ? card.getBoundingClientRect().width + 16 : 304;
-        const page = Math.max(1, Math.floor((rail.clientWidth - 48) / step)) * step;
+        // One full view of whole cards per click.
+        const page = Math.max(1, Math.round((rail.clientWidth + 16) / step)) * step;
         const dir = Number(b.dataset.railDir) * (rtl() ? -1 : 1);
         rail.scrollBy({ left: dir * page, behavior: reduce.matches ? "auto" : "smooth" });
       });

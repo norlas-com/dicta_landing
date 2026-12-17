@@ -15,8 +15,8 @@ Posts are plain text files in GitHub. You can add one from the browser.
 
 ```md
 ---
-title: "Article title (this is the page headline, shown in Google)"
-description: "One or two sentences, up to 200 characters. Shown in search results."
+title: "Article title (the page headline, up to 70 characters)"
+description: "One or two sentences, 70 to 155 characters. Shown in search results."
 date: 2026-11-02
 lang: uz
 slug: zoom-yozuv-qollanma
@@ -39,16 +39,17 @@ Text. **Bold**, [a link](/download), lists:
 
 | Field | Rule |
 |---|---|
-| `title` | Put it in quotes. Do not repeat it as a `#` heading in the body. |
-| `description` | Max 200 characters. |
+| `title` | Put it in quotes. The page headline (H1), at most 70 characters. Do not repeat it as a `#` heading in the body. |
+| `seoTitle` | Optional. The browser-tab and Google title, when `title` plus " \| Dicta" would pass 60 characters. " \| Dicta" is added unless it already says Dicta. |
+| `description` | 70 to 155 characters. |
 | `date` | `YYYY-MM-DD`. Newest posts are listed first. |
 | `lang` | `uz`, `ru`, `en` or `ar`. Must match the folder. |
 | `slug` | The URL: `/blog/<slug>`. Latin, lowercase, dashes. Must be **unique across all languages**, so give each language its own slug (put a keyword in it). |
 | `translationKey` | Any short label. Use the SAME value in every language version of one article; this links them ("also available in", hreflang for Google). |
 | `topic` | Required. One of `comparisons`, `guides`, `education` (list in `src/lib/blog-topics.ts`, labels in `src/i18n/pages/blog.ts`). Files the post under `/blog/topic/<topic>/` and the chips on the blog index. To add a topic, add it in both places. |
 | `tags` | Optional. Related posts prefer the same topic, then shared tags. |
-| `updated` | Optional date, shown when you revise an old post. |
-| `cover` | Optional image path, e.g. `/og/meeting.png` (file must exist in `public/`). |
+| `updated` | Optional date, shown when you revise an old post. Only set it for a real revision: it becomes the post's modified date for Google. |
+| `cover` | Optional image path, e.g. `/blog/covers/<name>.webp` (file must exist in `public/`), with a `.jpg` twin for link previews. After adding one, run `node scripts/blog-covers.mjs`: it writes the AVIF twin the pages serve first and shrinks a `.jpg` over 100 KB. |
 | `draft` | `true` hides the post everywhere. |
 | `faq` | Optional list of `{ q, a }` pairs copied from the post's FAQ section. Adds FAQPage data for Google. Keep the questions visible in the text too. |
 
@@ -62,4 +63,4 @@ Text. **Bold**, [a link](/download), lists:
 
 ## Checking your post
 
-The build fails with a clear message if a field is missing or wrong (for example a description over 200 characters). Check the failed run in the GitHub **Actions** tab or the Cloudflare Pages build log.
+The build fails with a clear message if a field is missing or wrong (for example a description over 155 characters, or a title that is too long without a `seoTitle`). Drafts are not length-checked. Check the failed run in the GitHub **Actions** tab or the Cloudflare Pages build log.
