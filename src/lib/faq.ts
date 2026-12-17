@@ -69,15 +69,12 @@ export function faqItems(
 ): FaqItem[] {
   const d = t(locale);
   const f = d.faq;
-  const home = localePath("/", locale);
-  const homeBase = home === "/" ? "" : home;
-
   const more: Partial<Record<FaqKey, { href: string; label: string }>> = {
     rooms: { href: localePath("/download", locale), label: f.moreLabels.download },
     desktop: { href: localePath("/download", locale), label: f.moreLabels.download },
     apps: { href: localePath("/download", locale), label: f.moreLabels.download },
     privacy: { href: localePath("/privacy", locale), label: f.moreLabels.privacy },
-    sales: { href: `${homeBase}/#contact`, label: f.moreLabels.contact },
+    sales: { href: localePath("/contact-sales", locale), label: f.moreLabels.contact },
   };
 
   // Without a catalog the Pricing section is not rendered, so there is nothing
@@ -95,7 +92,7 @@ export function faqItems(
           "{paid}",
           paid.map((p) => `${p.name} ${d.pricing.minutes.replace("{min}", String(p.minutes))}`).join(", "),
         );
-      more.limits = { href: `${homeBase}/#pricing`, label: f.moreLabels.pricing };
+      more.limits = { href: localePath("/pricing", locale), label: f.moreLabels.pricing };
       more.pay = more.limits;
     }
   }

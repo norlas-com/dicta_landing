@@ -3,11 +3,20 @@ import "../styles/global.css";
 import { LOCALES, DEFAULT_LOCALE, dirFor, type Locale } from "../i18n/ui";
 import { SITE } from "../../site.config.mjs";
 import { localePath, switchLocalePath } from "../i18n/utils";
+import { hreflangCluster, titleWithBrand } from "../lib/seo";
+import { organizationJsonLd } from "../lib/jsonld";
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import interCyr from "@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url";
 import literataLatin from "@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2?url";
 
+/** An LCP image to fetch from <head>: a plain URL, or the responsive set of
+ *  the hero <img>/<source> (imagesrcset + imagesizes must match it exactly, or
+ *  the browser downloads a second file). `type` lets a browser without AVIF
+ *  skip an AVIF preload. */
+export type PreloadImage = string | { href?: string; srcset?: string; sizes?: string; type?: string };
+
 interface Props {
+  /** The page title without the brand; titleWithBrand() adds " | Dicta" when needed. */
   title: string;
   description: string;
   locale: Locale;
@@ -16,19 +25,24 @@ interface Props {
   ogImage?: string;
   /** Extra JSON-LD objects to embed in <head>. */
   jsonLd?: Record<string, unknown>[];
-  noindex?: boolean;
-  /** Pages whose translations live at different slugs (blog posts): the
-   *  absolute path of each existing translation, keyed by locale. Replaces the
-   *  default "same bare path in every locale" hreflang set. */
+  /** true: noindex, nofollow (the 404). "follow": noindex, follow, for pages
+   *  that must stay reachable but should not rank (account deletion, an empty
+   *  listing); their links are still followed and analytics still run. */
+  noindex?: boolean | "follow";
+  /** Pages whose language versions differ (blog posts have a slug per
+   *  language; a listing exists only where it has posts): the BARE route of
+   *  each existing version, keyed by locale, in any language either site
+   *  ships. Replaces the default "same bare path in every locale" set, for
+   *  hreflang and the first-visit redirect. */
   alternates?: Partial<Record<Locale, string>>;
   ogType?: "website" | "article";
-  /** The page's LCP image (a blog cover), fetched from <head> instead of when
-   *  the parser reaches it ~40 KB into the body. */
-  preloadImage?: string;
+  /** The page's LCP image, fetched from <head> instead of when the parser
+   *  reaches it deep into the body. */
+  preloadImage?: PreloadImage;
 }
 
 const {
-  title,
+  title: rawTitle,
   description,
   locale,
   path,
@@ -39,6 +53,12 @@ const {
   ogType = "website",
   preloadImage,
 } = Astro.props;
+
+const title = titleWithBrand(rawTitle);
+// Analytics skip only hard-noindex pages (the 404); a noindex, follow page is
+// a real page people reach, so it keeps its analytics.
+const hardNoindex = noindex === true;
+const preload = typeof preloadImage === "string" ? { href: preloadImage } : preloadImage;
 
 const site = Astro.site ?? new URL("https://dicta.uz");
 // Cloudflare Pages serves every page as a directory and 308s `/pricing` to
@@ -60,7 +80,7 @@ const autoLocaleTargets =
     ? Object.fromEntries(
         LOCALES.filter((l) => l !== DEFAULT_LOCALE && (!alternates || alternates[l])).map((l) => [
           l,
-          new URL(pageUrl(alternates ? alternates[l]! : switchLocalePath(path, l)), site).pathname,
+          new URL(pageUrl(alternates ? localePath(alternates[l]!, l) : switchLocalePath(path, l)), site).pathname,
         ]),
       )
     : null;
@@ -115,14 +135,7 @@ const preloadFonts =
 const siteJsonLd =
   path === "/" && !noindex
     ? [
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "@id": `${SITE.url}/#organization`,
-          name: "Dicta",
-          url: SITE.url,
-          logo: new URL("/apple-touch-icon.png", site).toString(),
-        },
+        organizationJsonLd(locale),
         {
           "@context": "https://schema.org",
           "@type": "WebSite",
@@ -201,23 +214,35 @@ const siteJsonLd =
       )
     }
 
-    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+    {
+      preload && (
+        <link
+          rel="preload"
+          as="image"
+          href={preload.href}
+          imagesrcset={preload.srcset}
+          imagesizes={preload.sizes}
+          type={preload.type}
+          fetchpriority="high"
+        />
+      )
+    }
     {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <title>{title}</title>
     <meta name="description" content={description} />
-    {/* A noindex page (the 404) has no canonical address and no translations. */}
+    {/* A noindex page has no canonical address and no hreflang. */}
     {!noindex && <link rel="canonical" href={canonical} />}
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content={noindex === "follow" ? "noindex, follow" : "noindex, nofollow"} />}
 
     <link rel="alternate" type="application/rss+xml" title="Dicta blog" href="/blog/rss.xml" />
 
-    {ymNum > 0 && !noindex && <script is:inline set:html={ymScript} />}
+    {ymNum > 0 && !hardNoindex && <script is:inline set:html={ymScript} />}
 
     {/* GA4 (gtag.js). Consent Mode v2 defaults granted now so a later cookie
         banner just flips consent. Cross-domain linker stitches the
         dicta.uz → meet.dicta.uz handoff. MPA → automatic page_view per load. */}
     {
-      gaId && !noindex && (
+      gaId && !hardNoindex && (
         <Fragment>
           <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
           <script is:inline define:vars={{ gaId, contentLanguage: htmlLangMap[locale], linkerDomains: SITE.gaLinkerDomains }}>
@@ -251,7 +276,7 @@ const siteJsonLd =
     {/* Meta (Facebook) Pixel: standard base code, automatic PageView per load
         (the site is an MPA). Async loader, so it never blocks first paint. */}
     {
-      metaPixelId && !noindex && (
+      metaPixelId && !hardNoindex && (
         <Fragment>
           <script is:inline define:vars={{ metaPixelId }}>
             !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -262,32 +287,14 @@ const siteJsonLd =
             fbq("init", metaPixelId);
             fbq("track", "PageView");
           </script>
-          <noscript>
-            <img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`} />
-          </noscript>
         </Fragment>
       )
     }
 
-    <!-- hreflang alternates -->
+    <!-- hreflang: one cluster over dicta.uz and dicta.live (see lib/seo.ts) -->
     {
       !noindex &&
-        LOCALES.filter((l) => !alternates || alternates[l]).map((l) => (
-          <link
-            rel="alternate"
-            hreflang={htmlLangMap[l]}
-            href={pageUrl(alternates ? alternates[l]! : switchLocalePath(path, l))}
-          />
-        ))
-    }
-    {
-      !noindex && (!alternates || alternates[DEFAULT_LOCALE]) && (
-        <link
-          rel="alternate"
-          hreflang="x-default"
-          href={pageUrl(alternates ? alternates[DEFAULT_LOCALE]! : switchLocalePath(path, DEFAULT_LOCALE))}
-        />
-      )
+        hreflangCluster(path, alternates).map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)
     }
 
     <!-- Open Graph / Twitter -->
@@ -321,7 +328,17 @@ const siteJsonLd =
       ))
     }
   </head>
-  <body class="font-sans" data-fp={noindex ? "0" : "1"}>
+  <body class="font-sans" data-fp={hardNoindex ? "0" : "1"}>
+    {/* The Meta Pixel's no-JS fallback. In <body>, not <head>: with scripting
+        off, an <img> in <head> ends the head, and every tag after it (hreflang,
+        og:*, JSON-LD) would land in <body> for crawlers that do not run JS. */}
+    {
+      metaPixelId && !hardNoindex && (
+        <noscript>
+          <img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`} />
+        </noscript>
+      )
+    }
     <main class="min-h-screen bg-background text-foreground flex flex-col">
       <slot />
     </main>
@@ -393,7 +410,7 @@ const siteJsonLd =
         cookie sits on the parent domain, so a visitor keeps one device id from
         dicta.uz into meet.dicta.uz (same for dicta.live). */}
     {
-      amplitudeKey && !noindex && (
+      amplitudeKey && !hardNoindex && (
         <Fragment>
           <script is:inline src={`https://cdn.eu.amplitude.com/script/${amplitudeKey}.js`} />
           <script is:inline define:vars={{ amplitudeKey }}>

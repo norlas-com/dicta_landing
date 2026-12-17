@@ -326,7 +326,7 @@ const en = {
         },
         location: {
           label: "Location (optional).",
-          text: "If you allow it, an offline recording is tagged once, at the moment it starts, with the place you made it. Declining leaves recordings unlabelled and changes nothing else.",
+          text: "If you allow it, an offline recording is tagged once, at the moment it starts, with the place you made it. Declining leaves recordings unlabeled and changes nothing else.",
         },
         logs: {
           label: "Operational logs and diagnostics.",
@@ -644,7 +644,7 @@ const en = {
         manual:
           "Renewal is manual. Dicta does not store the Customer's card and never charges it automatically. There is no auto-renewal.",
         expiry:
-          "When the paid period ends, the plan simply stops and the account returns to the free plan. Nothing has to be cancelled and no notice of cancellation has to be given. To continue on a paid plan, the Customer pays for the next period themselves, whenever they choose to.",
+          "When the paid period ends, the plan simply stops and the account returns to the free plan. Nothing has to be canceled and no notice of cancellation has to be given. To continue on a paid plan, the Customer pays for the next period themselves, whenever they choose to.",
         reminder:
           "Before the paid period ends we send a reminder to the email address on the account, so that the expiry does not come as a surprise.",
       },

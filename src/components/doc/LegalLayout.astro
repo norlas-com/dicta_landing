@@ -17,8 +17,11 @@ interface Props {
   title: string;
   updated: string;
   description: string;
+  /** "follow" for a page that must stay public but should not rank (account
+   *  deletion): noindex, follow and out of the sitemap. */
+  noindex?: false | "follow";
 }
-const { locale, path, title, updated, description } = Astro.props;
+const { locale, path, title, updated, description, noindex = false } = Astro.props;
 // Meta descriptions stay within 155 characters: cut at the last whole word.
 const clip = (text: string, max = 155) => {
   if (text.length <= max) return text;
@@ -31,7 +34,7 @@ const crumbs = [
 ];
 ---
 
-<Layout title={`${title} | Dicta`} description={clip(description)} locale={locale} path={path} jsonLd={[breadcrumbJsonLd(crumbs, locale)]} noindex={false}>
+<Layout title={title} description={clip(description)} locale={locale} path={path} jsonLd={[breadcrumbJsonLd(crumbs, locale)]} noindex={noindex}>
   <Header locale={locale} path={path} />
   <div class="flex-1" data-doc>
     <DocHero locale={locale} crumbs={crumbs} h1={title} narrow>

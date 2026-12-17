@@ -1,5 +1,4 @@
 ---
-import { SITE } from "../../../site.config.mjs";
 import type { Locale } from "../../i18n/ui";
 import { localePath, appUrl } from "../../i18n/utils";
 import { contactSalesPage } from "../../i18n/pages/contact-sales";
@@ -8,14 +7,15 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../shell/Header.astro";
 import Footer from "../shell/Footer.astro";
 import Contact from "../Contact.astro";
+import Breadcrumbs from "../kit/Breadcrumbs.astro";
+import { breadcrumbJsonLd } from "../../lib/jsonld";
+import { docCopy } from "../../i18n/pages/doc";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const c = contactSalesPage[locale];
-const origin = SITE.url;
-const home = localePath("/", locale);
 
 const faqLd = {
   "@context": "https://schema.org",
@@ -26,14 +26,12 @@ const faqLd = {
     acceptedAnswer: { "@type": "Answer", text: i.a },
   })),
 };
-const crumbLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: c.breadcrumbHome, item: `${origin}${home}` },
-    { "@type": "ListItem", position: 2, name: NAV[locale].contactSales, item: `${origin}${localePath("/contact-sales", locale)}` },
-  ],
-};
+// One crumb array for the visible trail and the BreadcrumbList.
+const crumbs = [
+  { name: c.breadcrumbHome, path: "/" },
+  { name: NAV[locale].contactSales, path: "/contact-sales" },
+];
+const crumbLd = breadcrumbJsonLd(crumbs, locale);
 const icons = [
   "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
   "M3 4h18v12H3zM8 20h8M12 16v4",
@@ -53,7 +51,8 @@ const icons = [
     <div class="max-w-6xl mx-auto px-6 lg:px-10 pt-10 lg:pt-16 pb-14 lg:pb-20">
       <div class="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16 items-start">
         <div class="max-w-xl">
-          <p class="text-sm font-medium text-accent mb-4">{c.eyebrow}</p>
+          <Breadcrumbs locale={locale} crumbs={crumbs} label={docCopy[locale].crumbsLabel} />
+          <p class="text-sm font-medium text-accent mb-4 mt-2">{c.eyebrow}</p>
           <h1 class="font-display text-[clamp(2.2rem,4.6vw,3.4rem)] font-semibold tracking-[-0.01em] leading-[1.06] text-foreground text-balance">
             {c.h1}
           </h1>

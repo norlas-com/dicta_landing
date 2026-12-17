@@ -7,6 +7,7 @@ import { WEBINAR_OFFER, WEBINAR_LAUNCH_DISCOUNT_PERCENT } from "../../i18n/pages
 import { appUrl } from "../../i18n/utils";
 import Breadcrumbs from "../kit/Breadcrumbs.astro";
 import LocalShot from "../kit/LocalShot.astro";
+import { HERO_SIZES } from "./hero-shots";
 
 type Props = HeroProps;
 const { locale, copy, crumbs, crumbsLabel, cta, secondary } = Astro.props;
@@ -55,7 +56,7 @@ const offer = WEBINAR_OFFER[locale];
       }
     </div>
     <div class="mt-10 rounded-card border border-border bg-surface-2 p-3 sm:p-5">
-      <LocalShot name={copy.heroShot!} locale={locale} alt={copy.heroShotAlt} sizes="(min-width: 1152px) 1100px, 100vw" eager class="w-full" />
+      <LocalShot name={copy.heroShot!} locale={locale} alt={copy.heroShotAlt} sizes={HERO_SIZES.wide} eager class="w-full" />
     </div>
   </div>
 </section>

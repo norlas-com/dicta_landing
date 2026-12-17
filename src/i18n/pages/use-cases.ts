@@ -270,7 +270,7 @@ export const USE_CASES: Table = {
     uz: {
       name: "Davra suhbati",
       card: "Katta xona, ko'p telefon. Har kim o'z telefonida yozadi, Dicta hammasini birlashtiradi.",
-      title: "Davra suhbati: ko'p telefonda yig'ilishni yozib olish",
+      title: "Davra suhbati: yig'ilishni ko'p telefonda yozish",
       meta: "Katta yig'ilishlar uchun: har kim o'z telefonida yozadi, Dicta yozuvlarni birlashtirib, aniq transkripsiya va yig'ilish protokolini tayyorlaydi.",
       h1: "Katta xona, ko'p telefon, bitta aniq protokol",
       sub: "Davra suhbati rejimida har bir ishtirokchi o'z telefonida yozadi, Dicta esa yozuvlarni birlashtirib, uchrashuvni yozib olish va protokolni bir butun qiladi.",
@@ -295,7 +295,7 @@ export const USE_CASES: Table = {
     ru: {
       name: "Круглый стол",
       card: "Большая комната, много телефонов. Каждый пишет на свой, Dicta собирает всё вместе.",
-      title: "Круглый стол: запись совещания на несколько телефонов",
+      title: "Круглый стол: совещание на нескольких телефонах",
       meta: "Для больших совещаний: каждый участник записывает на свой телефон, Dicta объединяет дорожки и готовит точную расшифровку и протокол совещания.",
       h1: "Большая комната, много телефонов, один точный протокол",
       sub: "В режиме «Круглый стол» каждый участник записывает на свой телефон, а Dicta склеивает дорожки в одну встречу с расшифровкой и ИИ-протоколом.",
@@ -347,7 +347,7 @@ export const USE_CASES: Table = {
       card: "قاعة كبيرة وهواتف كثيرة. يسجّل كل شخص على هاتفه ويدمج Dicta كل شيء.",
       title: "الطاولة المستديرة: تسجيل اجتماع كبير على عدة هواتف",
       meta: "للاجتماعات الكبيرة داخل القاعة: يسجّل كل مشارك على هاتفه ويدمج Dicta المسارات في نص دقيق ومحضر اجتماع واحد.",
-      h1: "قاعة كبيرة وهواتف كثيرة وسجل دقيق واحد",
+      h1: "الطاولة المستديرة: قاعة كبيرة وهواتف كثيرة وسجل واحد دقيق",
       sub: "في وضع الطاولة المستديرة يسجّل كل شخص على هاتفه، ويدمج Dicta المسارات في اجتماع واحد مع نص ومحضر بالذكاء الاصطناعي.",
       problemTitle: "هاتف واحد لا يسمع قاعة كاملة",
       problem: [
@@ -424,7 +424,7 @@ export const USE_CASES: Table = {
     en: {
       name: "Online meetings",
       card: "Host calls in Dicta's own meeting room: recording, transcript and summary happen automatically.",
-      title: "Online meetings in Uzbekistan with recording and AI notes",
+      title: "Online meetings in Uzbekistan with AI notes",
       meta: "Online meetings in Uzbekistan: host video calls in the Dicta room, record them and get an Uzbek, Russian or English transcript with AI notes.",
       h1: "An online meeting that takes its own notes",
       sub: "Host calls in Dicta's own meeting room: meeting recording, a transcript by speaker and a summary come built in, with no extra tools.",
@@ -450,7 +450,7 @@ export const USE_CASES: Table = {
     ar: {
       name: "الاجتماعات عبر الإنترنت",
       card: "أجرِ مكالماتك في غرفة Dicta نفسها: التسجيل والنص والملخص تلقائيًا.",
-      title: "اجتماعات عبر الإنترنت في أوزبكستان مع تسجيل وملاحظات ذكية",
+      title: "اجتماعات عبر الإنترنت مع تسجيل وملاحظات ذكية",
       meta: "اجتماعات عبر الإنترنت في أوزبكستان: أجرِ مكالمات الفيديو في غرفة Dicta وسجّلها واحصل على نص بالأوزبكية أو الروسية أو الإنجليزية مع ملاحظات ذكية.",
       h1: "اجتماع عبر الإنترنت يدوّن ملاحظاته بنفسه",
       sub: "أجرِ مكالماتك في غرفة اجتماعات Dicta نفسها: تسجيل الاجتماع ونص حسب المتحدث وملخص جاهز دون أدوات إضافية.",
@@ -478,7 +478,7 @@ export const USE_CASES: Table = {
     uz: {
       name: "Zoom, Meet, Teams boti",
       card: "Bot qo'ng'iroqqa siz o'rningizga kiradi, yozib oladi va xulosa yuboradi.",
-      title: "Zoom uchrashuvni yozib olish: Meet va Teams uchun bot",
+      title: "Zoom uchrashuvni yozib olish: Meet va Teams boti",
       meta: "Zoom uchrashuvni yozib olish uchun AI notetaker: Dicta boti Zoom, Google Meet va Microsoft Teams qo'ng'irog'iga kirib, transkripsiya va xulosa tayyorlaydi.",
       h1: "Zoom, Google Meet va Teams uchun AI notetaker",
       sub: "Qo'ng'iroq havolasini Dicta'ga bering: bot uchrashuvga kiradi, uni yozib oladi va tugagach o'zbek yoki boshqa tilda transkripsiya va xulosani tayyorlaydi.",
@@ -753,7 +753,7 @@ export const USE_CASES: Table = {
         { t: "Search and compare", d: "Find a word and replay that moment of the recording." },
       ],
       faq: [
-        { q: "What if the interview mixes Uzbek and Russian?", a: "Dicta recognises Uzbek, Russian and English, including conversations that switch languages." },
+        { q: "What if the interview mixes Uzbek and Russian?", a: "Dicta recognizes Uzbek, Russian and English, including conversations that switch languages." },
         { q: "Do I need the candidate's consent?", a: "Tell the candidate about the recording beforehand. Check the legal requirements yourself." },
         { q: "Can I delete the recordings?", a: "Yes. You delete recordings yourself, and your account too, provided no workspace you own still has other members." },
       ],
@@ -788,7 +788,7 @@ export const USE_CASES: Table = {
     uz: {
       name: "Ta'lim",
       card: "Talabalar ma'ruzani yozib oladi, o'qituvchilar dars va yig'ilishlarni hujjatlaydi.",
-      title: "Ma'ruzani yozib olish va matnga aylantirish talabalar uchun",
+      title: "Ma'ruzani yozib olish va matnga aylantirish",
       meta: "Ma'ruzani yozib olish: talaba darsni telefonda yozadi, Dicta ovozni matnga aylantiradi va qisqa konspekt tuzadi. O'zbek, rus va ingliz tillarida.",
       h1: "Ma'ruzani yozib oling, konspektni Dicta tuzadi",
       sub: "Talabalar uchun: ma'ruzani telefonda yozib olish, audio matnga aylantirish va imtihon oldidan tez ko'rib chiqish uchun qisqa xulosa.",
@@ -945,7 +945,7 @@ export const USE_CASES: Table = {
       name: "Government",
       card: "Minutes for sessions, councils and working meetings: speakers, decisions, assignments.",
       title: "Automatic meeting minutes for government bodies",
-      meta: "For state organisations: automatic meeting minutes and protocols, speech-to-text in Uzbek and Russian, decisions and assignments with named owners.",
+      meta: "For state organizations: automatic meeting minutes and protocols, speech-to-text in Uzbek and Russian, decisions and assignments with named owners.",
       h1: "Automatic minutes for sessions and official meetings",
       sub: "Record sessions, council meetings and working meetings: a transcript by speaker, plus decisions and assignments, in Uzbek and Russian.",
       problemTitle: "Minutes take a dedicated staff member",
@@ -962,7 +962,7 @@ export const USE_CASES: Table = {
       ],
       faq: [
         { q: "Does Dicta replace the official minutes?", a: "Dicta drafts the minutes quickly. A responsible staff member should still review and approve the final document." },
-        { q: "Does it work for sessions that mix Uzbek and Russian?", a: "Yes. Dicta recognises Uzbek, Russian and English, including when speakers switch." },
+        { q: "Does it work for sessions that mix Uzbek and Russian?", a: "Yes. Dicta recognizes Uzbek, Russian and English, including when speakers switch." },
         { q: "How is the data handled?", a: "We do not sell your data or train AI models on your meetings. Recordings sit in private storage and you can delete them yourself." },
       ],
     },

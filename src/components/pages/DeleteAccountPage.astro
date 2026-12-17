@@ -3,9 +3,10 @@ import type { Locale } from "../../i18n/ui";
 import { t } from "../../i18n/utils";
 import LegalLayout from "../doc/LegalLayout.astro";
 
-// Public, indexable description of the account-deletion route. Google Play's
-// Data Safety form requires a web-accessible page like this, and Apple review
-// looks for one too — so it must stay reachable and in sync with the apps.
+// Public description of the account-deletion route. Google Play's Data Safety
+// form requires a web-accessible page like this, and Apple review looks for one
+// too — so it must stay reachable (footer link) and in sync with the apps. It
+// is not a page to rank for: noindex, follow, and out of the sitemap.
 // Route is /delete-account, NOT /account/delete: public/_redirects 301s
 // /account/* to meet.dicta.uz, which would make the latter unreachable.
 interface Props {
@@ -17,7 +18,7 @@ const d = L.deleteAccount;
 const email = "info@dicta.uz";
 ---
 
-<LegalLayout locale={locale} path="/delete-account" title={L.deleteAccountTitle} updated={L.deleteAccountUpdated} description={d.intro}>
+<LegalLayout locale={locale} path="/delete-account" title={L.deleteAccountTitle} updated={L.deleteAccountUpdated} description={d.intro} noindex="follow">
 
     <p>{d.intro}</p>
 

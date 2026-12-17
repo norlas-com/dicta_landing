@@ -114,7 +114,7 @@ const btnBase =
   "inline-flex min-h-[44px] w-full items-center justify-center rounded-lg px-5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 ---
 
-<Layout title={`${c.metaTitle} | Dicta`} description={c.metaDescription} locale={locale} path="/pricing" jsonLd={jsonLd}>
+<Layout title={c.metaTitle} description={c.metaDescription} locale={locale} path="/pricing" jsonLd={jsonLd}>
   <Header locale={locale} path="/pricing" />
   <div class="flex-1" data-doc data-pricing data-default-cur={defaultCur}>
     <DocHero locale={locale} crumbs={crumbs} h1={c.h1} sub={c.sub} center>

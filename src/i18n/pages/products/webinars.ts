@@ -7,7 +7,7 @@
 // registration, reminders 24 h / 1 h / at start, replay visibility registered /
 // public / workspace, recording with AI; host, panelist and attendee roles and
 // promoting an attendee to speak; the setup wizard (length 60 to 240 minutes in
-// 30-minute steps, price fixed at checkout, cancelling more than 24 hours ahead
+// 30-minute steps, price fixed at checkout, canceling more than 24 hours ahead
 // returns Webinar Credit). Webinars are paid.
 import type { Locale } from "../../locales";
 import type { ProductCopyModule } from "./types";
@@ -271,7 +271,7 @@ export const webinars: ProductCopyModule = {
       {
         kind: "featureRow",
         title: "See the price before you pay",
-        body: "Enter the title, the time, the attendee count and the length. Length runs from 60 to 240 minutes in 30-minute steps. The price is fixed at checkout, and cancelling more than 24 hours ahead returns the amount as Webinar Credit.",
+        body: "Enter the title, the time, the attendee count and the length. Length runs from 60 to 240 minutes in 30-minute steps. The price is fixed at checkout, and canceling more than 24 hours ahead returns the amount as Webinar Credit.",
         points: ["A five-step creation flow", "Price and time in the order summary", "Webinars are available on paid plans only"],
         shot: "webinar",
         shotAlt: "The webinar creation screen with the order summary",

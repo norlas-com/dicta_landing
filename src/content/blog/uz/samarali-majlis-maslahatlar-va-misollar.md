@@ -1,6 +1,6 @@
 ---
 title: "Samarali majlis: maslahatlar va misollar"
-description: "Samarali majlisni qanday oʻtkazish kerak: kun tartibi, rollar, reglament, xulosa va vazifalar. Amaliy maslahatlar, kun tartibi shabloni, misollar va chek-list."
+description: "Samarali majlisni qanday oʻtkazish kerak: kun tartibi, rollar, reglament, xulosa va vazifalar. Amaliy maslahatlar, kun tartibi shabloni va chek-list."
 date: 2026-11-04
 lang: uz
 slug: samarali-majlis-maslahatlar-va-misollar

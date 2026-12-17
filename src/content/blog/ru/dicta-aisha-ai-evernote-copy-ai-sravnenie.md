@@ -1,5 +1,6 @@
 ---
-title: "Dicta, Aisha AI, Evernote и Copy AI: сравнение для записи встреч на узбекском"
+title: "Dicta, Aisha AI, Evernote и Copy AI: сравнение для встреч на узбекском"
+seoTitle: "Dicta, Aisha AI, Evernote и Copy AI: сравнение"
 description: "Честное сравнение Dicta, Aisha AI, Evernote и Copy AI для записи и расшифровки встреч на узбекском: что для чего подходит и на что смотреть при выборе."
 date: 2026-10-26
 lang: ru

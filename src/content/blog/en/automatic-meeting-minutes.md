@@ -1,6 +1,7 @@
 ---
 title: "Automatic Meeting Minutes: A Complete Guide to AI Meeting Notes"
-description: "Why writing meeting minutes by hand is hard, and how to record a meeting on your phone and get AI meeting notes with decisions and action items in minutes. Step by step."
+seoTitle: "Automatic Meeting Minutes: AI Meeting Notes Guide"
+description: "Why meeting minutes are hard to write by hand, and how to record a meeting on your phone and get AI notes with decisions and action items. Step by step."
 date: 2026-10-27
 lang: en
 slug: automatic-meeting-minutes

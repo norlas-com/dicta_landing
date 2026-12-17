@@ -1,5 +1,6 @@
 ---
-title: "Zoom va Google Meet uchrashuvlarini avtomatik yozib olish va transkripsiya qilish"
+title: "Zoom va Google Meet uchrashuvini yozib olish va transkripsiya qilish"
+seoTitle: "Zoom va Google Meet uchrashuvini yozib olish"
 description: "Zoom, Google Meet va Teams uchrashuvlariga bot yuborib, yozib olish, transkripsiya va AI xulosa olish. Qadamlar, afzalliklar va kamchiliklar."
 date: 2026-10-25
 lang: uz

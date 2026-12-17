@@ -248,7 +248,7 @@ export const notetaker: ProductCopyModule = {
     name: "روبوت الاجتماعات",
     menuLine: "ينضم إلى مكالماتك على Zoom وGoogle Meet وTeams.",
     card: "تسجيل مكالمات Zoom وGoogle Meet وTeams عبر بوت.",
-    metaTitle: "بوت تسجيل لاجتماعات Zoom وGoogle Meet وMicrosoft Teams",
+    metaTitle: "بوت تسجيل لاجتماعات Zoom وGoogle Meet وTeams",
     metaDesc: "أرسل بوت Dicta إلى مكالمة Zoom أو Google Meet أو Teams. يسجّل الاجتماع ثم يمنحك نصًا مفرَّغًا بالمتحدثين وملخصًا بالذكاء الاصطناعي.",
     h1: "بوت تسجيل لـ Zoom وGoogle Meet وTeams",
     sub: "الصق رابط الاجتماع. تنضم Dicta إلى المكالمة وتسجّلها حتى نهايتها وترسل لك النص والملخص.",

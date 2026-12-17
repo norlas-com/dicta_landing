@@ -3,9 +3,10 @@ import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
 import { LOCALES, DEFAULT_LOCALE, dirFor } from "../i18n/ui";
 import { t, localePath, appUrl } from "../i18n/utils";
+import { NAV } from "../i18n/pages/nav";
 
 // Cloudflare Pages serves dist/404.html with a real 404 status for every
-// unknown URL. Without this file it falls back to single-page-app behaviour
+// unknown URL. Without this file it falls back to single-page-app behavior
 // and answers the homepage with 200 — a soft 404 that search engines index.
 //
 // One static file has to serve every locale, so it carries all of them and the
@@ -20,13 +21,21 @@ const blocks = LOCALES.map((l) => {
     login: d.common.login,
     home: localePath("/", l),
     download: localePath("/download", l),
+    // Where a lost visitor most likely wanted to go.
+    links: [
+      { href: localePath("/products", l), label: NAV[l].products },
+      { href: localePath("/pricing", l), label: NAV[l].pricing },
+      { href: localePath("/help", l), label: NAV[l].resourceItems.help.name },
+      { href: localePath("/contact-sales", l), label: NAV[l].contactSales },
+    ],
+    linksLabel: NAV[l].footerNav,
   };
 });
 const fallback = t(DEFAULT_LOCALE).notFound;
 ---
 
 <Layout
-  title={`${fallback.title} | Dicta`}
+  title={fallback.title}
   description={fallback.sub}
   locale={DEFAULT_LOCALE}
   path="/404"
@@ -67,6 +76,18 @@ const fallback = t(DEFAULT_LOCALE).notFound;
                 {b.login}
               </a>
             </div>
+
+            <nav aria-label={b.linksLabel} class="mt-8">
+              <ul class="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
+                {b.links.map((x) => (
+                  <li>
+                    <a href={x.href} class="inline-flex min-h-[44px] items-center font-medium text-accent hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                      {x.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         ))
       }

@@ -35,7 +35,7 @@ const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-t
           <div class="absolute inset-x-3 bottom-3 grid min-h-[3.75rem] place-items-center rounded-lg bg-black/70 px-4 py-3 text-center">
             {
               copy.lines.map((l, i) => (
-                <p class:list={["st-line text-[15px] leading-snug text-white sm:text-base", `st-line-${i}`]} style="grid-area:1/1" dir="auto">
+                <p class:list={["st-line text-[15px] leading-snug text-white sm:text-base", `st-line-${i}`]} style="grid-area:1/1" dir="auto" lang={l.lang}>
                   {l.text}
                 </p>
               ))
@@ -52,7 +52,7 @@ const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-t
                   {l.label}
                   {i === 0 && <span class="text-foreground-soft"> · {copy.spoken}</span>}
                 </p>
-                <p class="relative mt-0.5 text-sm leading-snug text-foreground" dir="auto">{l.text}</p>
+                <p class="relative mt-0.5 text-sm leading-snug text-foreground" dir="auto" lang={l.lang}>{l.text}</p>
               </li>
             ))
           }

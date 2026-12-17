@@ -1,5 +1,6 @@
 ---
 title: "Talabalar uchun: ma'ruzalarni yozib olish va konspektga aylantirish"
+seoTitle: "Ma'ruzani yozib olish va konspektga aylantirish"
 description: "Ma'ruzani telefonda yozib olib, matnga aylantirish va AI yordamida konspekt tayyorlash: talabalar uchun amaliy qo'llanma va maslahatlar."
 date: 2026-10-24
 lang: uz

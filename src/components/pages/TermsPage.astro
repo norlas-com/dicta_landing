@@ -2,6 +2,7 @@
 import type { Locale } from "../../i18n/ui";
 import { t, localePath } from "../../i18n/utils";
 import LegalLayout from "../doc/LegalLayout.astro";
+import { SITE } from "../../../site.config.mjs";
 
 interface Props {
   locale: Locale;
@@ -11,8 +12,10 @@ const L = t(locale).legal;
 const tm = L.terms;
 const support = "info@dicta.uz";
 const legal = "legal@dicta.uz";
-// The money terms live in full in the public offer; Terms only summarises them.
-const offerHref = localePath("/offer", locale);
+// The money terms live in full in the public offer; Terms only summarizes them.
+// Only dicta.uz publishes the offer (on dicta.live /offer is a redirect back
+// to these terms), so the global site names it without a link.
+const offerHref = SITE.publicOffer ? localePath("/offer", locale) : null;
 ---
 
 <LegalLayout locale={locale} path="/terms" title={L.termsTitle} updated={L.termsUpdated} description={tm.intro}>
@@ -39,7 +42,7 @@ const offerHref = localePath("/offer", locale);
     <p>{tm.renewal.body}</p>
 
     <h2>{tm.refunds.title}</h2>
-    <p>{tm.refunds.bodyBefore}<a href={offerHref}>{tm.refunds.linkLabel}</a>{tm.refunds.bodyAfter}</p>
+    <p>{tm.refunds.bodyBefore}{offerHref ? <a href={offerHref}>{tm.refunds.linkLabel}</a> : tm.refunds.linkLabel}{tm.refunds.bodyAfter}</p>
 
     <h2>{tm.taxes.title}</h2>
     <p>{tm.taxes.body}</p>

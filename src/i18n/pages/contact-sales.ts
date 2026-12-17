@@ -1,4 +1,4 @@
-// Copy for /contact-sales. Only product behaviour that exists today is
+// Copy for /contact-sales. Only product behavior that exists today is
 // described; shared form strings (send, errors, thanks) live in ui.ts `contact`.
 import type { Locale } from "../locales";
 

@@ -1,5 +1,6 @@
 ---
 title: "Vebinar nima? Vebinar qanday oʻtkaziladi: qisqa qoʻllanma"
+seoTitle: "Vebinar nima va u qanday oʻtkaziladi"
 description: "Vebinar nima, u oddiy uchrashuvdan nimasi bilan farq qiladi va uni qanday oʻtkazish kerak? Dictada vebinar oʻtkazish: yozuv, transkripsiya va AI xulosa."
 date: 2026-11-03
 lang: uz

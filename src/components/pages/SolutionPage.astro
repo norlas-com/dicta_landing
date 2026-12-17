@@ -45,7 +45,7 @@ const signup = (where: string) => ({ "data-analytics-event": "signup_start_click
 const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance";
 ---
 
-<Layout title={`${c.title} | Dicta`} description={c.meta} locale={locale} path={path} jsonLd={jsonLd}>
+<Layout title={c.title} description={c.meta} locale={locale} path={path} jsonLd={jsonLd}>
   <Header locale={locale} path={path} />
   <div class="flex-1" data-doc>
     <DocHero locale={locale} crumbs={crumbs} h1={c.h1} sub={c.sub}>

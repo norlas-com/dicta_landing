@@ -11,6 +11,7 @@
     "build:uz": "LANDING_FIXTURES=seo-fixtures PUBLIC_SITE_ID=uz astro build --force && rm -rf dist-uz && mv dist dist-uz",
     "build:global": "LANDING_FIXTURES=seo-fixtures PUBLIC_SITE_ID=global astro build --force && rm -rf dist-global && mv dist dist-global",
     "seo:snapshot": "node scripts/seo/snapshot.mjs dist-uz seo-next/uz.json && node scripts/seo/snapshot.mjs dist-global seo-next/global.json",
+    "seo:audit": "npm run build:uz && npm run build:global && node scripts/seo/audit.mjs dist-uz dist-global --json seo-next/audit.json",
     "seo:check": "npm run build:uz && npm run build:global && npm run seo:snapshot && node scripts/seo/compare.mjs seo-baseline/uz.json seo-next/uz.json scripts/seo/allow.json && node scripts/seo/compare.mjs seo-baseline/global.json seo-next/global.json scripts/seo/allow.json",
     "test": "node --test \"scripts/seo/*.test.mjs\" && node --experimental-strip-types --test \"tests/unit/*.test.ts\"",
     "test:pages": "node --experimental-strip-types --test \"tests/pages/*.test.mjs\""

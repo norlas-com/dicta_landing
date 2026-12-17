@@ -1,5 +1,6 @@
 ---
 title: "Is Dicta a Zoom alternative? How it differs and when to choose it"
+seoTitle: "Is Dicta a Zoom alternative? Differences and when to choose"
 description: "Dicta is more than video calls: meetings are recorded, transcribed in Uzbek, Russian and English, and turned into a short summary with action items."
 date: 2026-10-30
 lang: en

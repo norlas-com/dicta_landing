@@ -1,6 +1,7 @@
 ---
 title: "MCP oddiy tilda: Model Context Protocol nima va nima uchun kerak"
-description: "MCP (Model Context Protocol) nima? Oddiy tushuntirish: AI yordamchilar ilovalaringiz va ma'lumotlaringizga qanday ulanadi, nega MCPni AI uchun USB-C deyishadi va Dicta bunda qanday rol oʻynaydi."
+seoTitle: "MCP oddiy tilda: Model Context Protocol nima?"
+description: "MCP (Model Context Protocol) nima? Oddiy tushuntirish: AI yordamchilar ilova va ma'lumotlarga qanday ulanadi, nega uni AI uchun USB-C deyishadi."
 date: 2026-11-05
 lang: uz
 slug: mcp-oddiy-tilda

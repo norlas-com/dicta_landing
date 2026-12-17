@@ -24,6 +24,9 @@ import Testimonials from "../home/Testimonials.astro";
 import SecurityBand from "../home/SecurityBand.astro";
 import AppsBand from "../home/AppsBand.astro";
 import ClosingBand from "../home/ClosingBand.astro";
+import HomeFacts from "../home/HomeFacts.astro";
+import { homeFacts } from "../../lib/product-facts";
+import { SITE } from "../../../site.config.mjs";
 
 interface Props {
   locale: Locale;
@@ -36,6 +39,8 @@ const lead = cards[0].visual;
 const preloadImage = "src" in lead ? lead.src : undefined;
 
 const { title, description } = HOME_META[locale];
+// dicta.live sells in US dollars (its pricing page shows USD), dicta.uz in sum.
+const currency = SITE.id === "global" ? "USD" : "UZS";
 
 const jsonLd = [
   {
@@ -53,10 +58,10 @@ const jsonLd = [
       ? catalog.plans.map((p) => ({
           "@type": "Offer",
           name: p.name,
-          price: String(p.prices.UZS / 100),
-          priceCurrency: "UZS",
+          price: String(p.prices[currency] / 100),
+          priceCurrency: currency,
         }))
-      : { "@type": "Offer", price: "0", priceCurrency: "UZS" },
+      : { "@type": "Offer", price: "0", priceCurrency: currency },
   },
   faqJsonLd(faq),
 ];
@@ -75,6 +80,7 @@ const jsonLd = [
     <Testimonials locale={locale} />
     <SecurityBand locale={locale} />
     <AppsBand locale={locale} />
+    <HomeFacts locale={locale} facts={homeFacts(locale, catalog)} />
     <FaqBlock title={`${d.faq.headingPre} ${d.faq.headingAccent}`} items={faq} analyticsPrefix="home" />
     <p class="mx-auto -mt-4 mb-6 w-full max-w-3xl px-6 sm:-mt-6 lg:px-10">
       <a

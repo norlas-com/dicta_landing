@@ -208,7 +208,7 @@ export const NAV: Record<Locale, NavCopy> = {
     aiOverview: "Overview",
     downloadApps: "Download the apps",
     comparePlans: "Compare plans",
-    orgLead: "Rolling Dicta out to a whole organisation?",
+    orgLead: "Rolling Dicta out to a whole organization?",
     contactSales: "Contact sales",
     signIn: "Sign in",
     byTeam: "By team",

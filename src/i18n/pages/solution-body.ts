@@ -144,7 +144,7 @@ export const SOLUTION_BODY: Record<UseCaseSlug, Record<Locale, SolutionBody>> = 
       benefits: [
         { t: "Nothing to install for the call", d: "The bot needs only the link, so the other participants do not have to change anything." },
         { t: "Cover for calls you miss", d: "When two meetings overlap, the bot attends one while you attend the other, and you read the notes later." },
-        { t: "Notes in the language spoken", d: "Uzbek, Russian, English and Arabic are recognised, even when speakers change language during the call." },
+        { t: "Notes in the language spoken", d: "Uzbek, Russian, English and Arabic are recognized, even when speakers change language during the call." },
         { t: "An option without a bot", d: "If a visible bot is awkward, the desktop app for macOS and Windows records the meeting from your own computer." },
       ],
     },

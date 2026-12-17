@@ -1,7 +1,7 @@
 ---
 // Meetings signature: the room on one side, the notes of that same meeting on
 // the other. HTML recreation of the room tiles (dark, like the real room) and
-// of the recap cards. Sample content, labelled as such.
+// of the recap cards. Sample content, labeled as such.
 import type { RoomWithNotesCopy } from "../../../i18n/pages/products/meetings";
 
 interface Props {
@@ -25,7 +25,7 @@ const initials = (s: string) => Array.from(s).slice(0, 2).join("");
       <div aria-hidden="true" class="flex flex-col overflow-hidden rounded-card border border-border bg-[#17181D] text-[#ECECF1]">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3 text-sm">
           <span class="font-medium">{copy.roomLabel}</span>
-          <span dir="ltr" class="rounded-pill border border-white/20 px-2.5 py-0.5 text-xs text-[#C9CBF5]">{copy.code}</span>
+          <span dir="ltr" translate="no" class="rounded-pill border border-white/20 px-2.5 py-0.5 text-xs text-[#C9CBF5]">{copy.code}</span>
         </div>
         <div class="grid flex-1 grid-cols-2 gap-2 p-3">
           {

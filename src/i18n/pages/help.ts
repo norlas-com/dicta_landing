@@ -29,7 +29,7 @@ export const helpPage: Record<Locale, HelpPageCopy> = {
     groups: {
       account: { title: "Account and apps", intro: "Getting started, the apps and how to reach us." },
       billing: { title: "Plans and billing", intro: "Free minutes, plans, paying and refunds." },
-      recording: { title: "Recording and AI", intro: "How meetings are recorded, transcribed and summarised." },
+      recording: { title: "Recording and AI", intro: "How meetings are recorded, transcribed and summarized." },
       privacy: { title: "Privacy and your data", intro: "What we keep, who can see it and how to delete it." },
     },
     extra: {

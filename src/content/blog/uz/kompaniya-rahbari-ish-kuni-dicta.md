@@ -1,6 +1,7 @@
 ---
-title: "Rahbarning bir kuni: kompaniya egasi Dicta'dan ertalabdan kechgacha qanday foydalanadi"
-description: "Ertalabki yig'ilishdan oxirgi mijoz qo'ng'irog'igacha: kompaniya rahbari Dicta yozuvi, transkript, AI xulosa, vazifalar va AI chat yordamida kunini qanday boshqaradi."
+title: "Rahbarning bir kuni: kompaniya egasi Dicta'dan qanday foydalanadi"
+seoTitle: "Rahbarning bir kuni: kompaniya egasi va Dicta"
+description: "Ertalabki yig'ilishdan oxirgi mijoz qo'ng'irog'igacha: rahbar Dicta yozuvi, transkript, AI xulosa, vazifalar va AI chat bilan kunini qanday boshqaradi."
 date: 2026-10-31
 lang: uz
 slug: kompaniya-rahbari-ish-kuni-dicta

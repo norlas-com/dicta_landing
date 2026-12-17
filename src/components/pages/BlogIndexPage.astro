@@ -4,7 +4,8 @@ import { localePath, appUrl } from "../../i18n/utils";
 import { blogCopy } from "../../i18n/pages/blog";
 import {
   postsFor,
-  sitePosts,
+  listingAlternates,
+  coverAvif,
   postPath,
   topicPath,
   topicsIn,
@@ -19,6 +20,10 @@ import BlogCover from "./BlogCover.astro";
 import FinalCta from "../kit/FinalCta.astro";
 import { SITE } from "../../../site.config.mjs";
 import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/jsonld";
+import Breadcrumbs from "../kit/Breadcrumbs.astro";
+import { docCopy } from "../../i18n/pages/doc";
+import { NAV } from "../../i18n/pages/nav";
+import { productRoute, type PageKey } from "../../lib/products";
 
 interface Props {
   locale: Locale;
@@ -39,15 +44,25 @@ const path = topic ? `/blog/topic/${topic}` : "/blog";
 const title = topic ? c.topicMeta[topic].title : c.indexTitle;
 const description = topic ? c.topicMeta[topic].description : c.indexDescription;
 
+// One crumb array for the visible trail and the BreadcrumbList.
+const crumbs = [
+  { name: c.home, path: "/" },
+  { name: c.navLabel, path: "/blog" },
+  ...(topic ? [{ name: c.topics[topic], path: `/blog/topic/${topic}` }] : []),
+];
+// Products the articles of a topic are about, with their one-line promise.
+const TOPIC_PRODUCTS: Record<Topic, PageKey[]> = {
+  comparisons: ["meetings", "notetaker", "transcribe"],
+  guides: ["recorder", "notetaker", "ai/summaries"],
+  education: ["recorder", "transcribe", "ai/summaries", "ai/ask"],
+};
+const nav = NAV[locale];
+// The first cover is the page's LCP image: eager, high priority, preloaded.
+const lead = featured ?? rest[0];
+const leadAvif = coverAvif(lead?.data.cover);
+const preloadImage = leadAvif ? { href: leadAvif, type: "image/avif" } : lead?.data.cover;
 const jsonLd = posts.length === 0 ? [] : [
-  breadcrumbJsonLd(
-    [
-      { name: c.home, path: "/" },
-      { name: c.navLabel, path: "/blog" },
-      ...(topic ? [{ name: c.topics[topic], path: `/blog/topic/${topic}` }] : []),
-    ],
-    locale,
-  ),
+  breadcrumbJsonLd(crumbs, locale),
   collectionPageJsonLd({
     name: topic ? `${c.topics[topic]} — ${c.rssTitle}` : c.h1,
     description,
@@ -58,34 +73,28 @@ const jsonLd = posts.length === 0 ? [] : [
   }),
 ];
 
-// A topic page exists only in languages that have posts in it, so hreflang
-// must list just those (the default "every locale" set would point at 404s).
-let alternates: Partial<Record<Locale, string>> | undefined;
+// A listing exists only in languages that have posts (in its topic), so
+// hreflang lists just those: the default "every locale" set would point at a
+// 404 or at an empty, noindex listing (the Arabic blog has no posts yet).
+const alternates = await listingAlternates(topic);
 // The language switcher follows the same rule: a language without this topic
 // goes to its blog index rather than to a page that was never built.
 let switchPaths: Partial<Record<Locale, string>> | undefined;
 if (topic) {
-  alternates = {};
-  for (const p of await sitePosts()) if (p.data.topic === topic) alternates[p.data.lang] = topicPath(topic, p.data.lang);
-  switchPaths = Object.fromEntries(LOCALES.map((l) => [l, alternates![l] ?? localePath("/blog", l)]));
+  switchPaths = Object.fromEntries(LOCALES.map((l) => [l, alternates[l] ? topicPath(topic, l) : localePath("/blog", l)]));
 }
 ---
 
-<Layout title={title} description={description} locale={locale} path={path} alternates={alternates} jsonLd={jsonLd} noindex={posts.length === 0}>
+<Layout title={title} description={description} locale={locale} path={path} alternates={alternates} jsonLd={jsonLd} noindex={posts.length === 0 ? "follow" : false} preloadImage={preloadImage}>
   <Header locale={locale} path={path} switchPaths={switchPaths} />
   <div class="relative flex-1">
     <div class="max-w-[1280px] mx-auto px-6 pt-14 sm:pt-16">
-      {
-        topic && (
-          <a href={localePath("/blog", locale)} class="inline-flex min-h-[44px] items-center text-sm font-medium text-muted hover:text-foreground transition-colors">
-            {c.h1}
-          </a>
-        )
-      }
+      {posts.length > 0 && <Breadcrumbs locale={locale} crumbs={crumbs} label={docCopy[locale].crumbsLabel} />}
       <h1 class="font-display text-[clamp(2.5rem,4.6vw,3.75rem)] font-semibold tracking-[-0.01em] leading-[1.05] text-foreground text-balance">
         {topic ? c.topics[topic] : c.h1}
       </h1>
       {!topic && <p class="text-lg sm:text-[1.1875rem] text-muted mt-4 max-w-[40rem] leading-relaxed">{c.sub}</p>}
+      {topic && <p class="text-lg sm:text-[1.1875rem] text-muted mt-4 max-w-[46rem] leading-relaxed">{c.topicIntro[topic]}</p>}
 
       {
         topics.length > 1 && (
@@ -159,7 +168,7 @@ if (topic) {
                     class="group flex h-full flex-col"
                   >
                     <div class="aspect-[16/9] overflow-hidden rounded-2xl bg-surface-2">
-                      <BlogCover image={p.data.cover} alt={p.data.coverAlt} />
+                      <BlogCover image={p.data.cover} alt={p.data.coverAlt} eager={p === lead} />
                     </div>
                     <p class="text-[0.8125rem] font-semibold text-accent mt-4">{c.topics[p.data.topic]}</p>
                     <h2 class="font-display text-xl font-semibold leading-[1.3] text-foreground mt-1.5 text-balance group-hover:text-accent transition-colors">
@@ -175,6 +184,21 @@ if (topic) {
                 </li>
               ))}
             </ul>
+            {topic && (
+              <section aria-labelledby="topic-products" class="mt-16">
+                <h2 id="topic-products" class="font-display text-[1.375rem] font-semibold text-foreground">{c.topicProductsTitle}</h2>
+                <ul class:list={["mt-4 grid gap-4", TOPIC_PRODUCTS[topic].length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"]}>
+                  {TOPIC_PRODUCTS[topic].map((k) => (
+                    <li class="rounded-card border border-border bg-surface p-5">
+                      <a href={localePath(productRoute(k), locale)} class="font-semibold text-foreground hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                        {nav.items[k].name}
+                      </a>
+                      <p class="mt-1.5 text-[0.9375rem] leading-normal text-muted">{nav.items[k].line}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </Fragment>
         )
       }

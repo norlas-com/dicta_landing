@@ -88,7 +88,7 @@ export const pricingPage: Record<Locale, PricingPageCopy> = {
     support: { community: "Community support", standard: "Standard support", priority: "Priority support" },
     enterprise: {
       name: "Enterprise",
-      body: "Custom minutes, unlimited team members, dedicated support and invoicing for your organisation.",
+      body: "Custom minutes, unlimited team members, dedicated support and invoicing for your organization.",
       cta: "Contact sales",
     },
     reassurance: "Every plan starts free, no card required. Prices are VAT-exempt: the seller is an IT Park resident.",

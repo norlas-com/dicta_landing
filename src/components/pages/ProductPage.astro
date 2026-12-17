@@ -27,6 +27,13 @@ import FinalCta from "../kit/FinalCta.astro";
 import RelatedReading from "../RelatedReading.astro";
 import { PRODUCT_READING } from "../../lib/related-reading";
 import { HEROES, SIGNATURES } from "../product/registry";
+import { heroShot } from "../product/hero-shots";
+import FactList from "../kit/FactList.astro";
+import { fetchCatalog } from "../../lib/catalog";
+import { productFacts } from "../../lib/product-facts";
+import { FACTS } from "../../i18n/pages/facts";
+import { shotFor } from "../../lib/shots";
+import { shotPreload, shotSources } from "../../lib/shot-image";
 
 interface Props {
   locale: Locale;
@@ -52,11 +59,20 @@ const crumbs = [
   isAi ? { name: nav.items.ai.name, path: "/ai" } : { name: nav.products, path: "/products" },
   ...(key === "ai" ? [] : [{ name: nav.items[key].name, path }]),
 ];
+// The nav name, with the brand in front unless it already carries it
+// ("Dicta AI", "Dicta Meetings", "Ask Dicta" stay as they are).
+const navName = nav.items[key].name;
+const appName = /(?<!\p{L})Dicta(?!t)/u.test(navName) ? navName : `Dicta ${navName}`;
+const catalog = await fetchCatalog();
+const facts = productFacts(key, locale, catalog);
+// The hero's screenshot is the LCP: preload the exact AVIF set its <picture> uses.
+const lcp = heroShot(key, c, locale, !!Hero);
+const preloadImage = lcp ? shotPreload(await shotSources(shotFor(lcp.name, locale), lcp.sizes, lcp.mobile)) : undefined;
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: key === "ai" ? nav.items.ai.name : `Dicta ${nav.items[key].name}`,
+    name: appName,
     description: c.metaDesc,
     applicationCategory: "BusinessApplication",
     operatingSystem: entry.os,
@@ -78,7 +94,7 @@ const finalSecondary = c.final?.secondary
 const final = c.final ?? { title: c.h1, body: c.sub };
 ---
 
-<Layout title={`${c.metaTitle} | Dicta`} description={c.metaDesc} locale={locale} path={path} jsonLd={jsonLd}>
+<Layout title={c.metaTitle} description={c.metaDesc} locale={locale} path={path} jsonLd={jsonLd} preloadImage={preloadImage}>
   <Header locale={locale} path={path} />
   <div class="flex-1" data-doc data-product={key}>
     {
@@ -98,6 +114,7 @@ const final = c.final ?? { title: c.h1, body: c.sub };
         />
       )
     }
+    <FactList title={FACTS[locale].title} facts={facts} />
     {
       c.sections.map((s) => {
         if (s.kind === "signature") return sig ? <sig.Component {...sig.props(c.signature, locale)} /> : null;

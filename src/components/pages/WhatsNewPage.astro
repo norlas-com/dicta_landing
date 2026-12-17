@@ -26,7 +26,7 @@ const crumbs = [
 const jsonLd = [breadcrumbJsonLd(crumbs, locale), faqJsonLd(c.faq.items)];
 ---
 
-<Layout title={`${c.metaTitle} | Dicta`} description={c.metaDescription} locale={locale} path="/whats-new" jsonLd={jsonLd}>
+<Layout title={c.metaTitle} description={c.metaDescription} locale={locale} path="/whats-new" jsonLd={jsonLd}>
   <Header locale={locale} path="/whats-new" />
   <div class="flex-1" data-doc>
     <DocHero locale={locale} crumbs={crumbs} h1={c.h1} sub={c.sub} narrow />

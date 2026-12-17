@@ -131,12 +131,12 @@ export const comparePages: Record<Locale, CompareCopy> = {
       chooseOther: {
         title: "Zoom is enough when",
         items: [
-          "Your organisation already runs on Zoom and you need nothing written after the call.",
+          "Your organization already runs on Zoom and you need nothing written after the call.",
           "You depend on Zoom-only features and you have checked they fit your needs.",
         ],
       },
       nextTitle: "You can use both",
-      nextBody: "Keep your calls in Zoom and let the Dicta bot join to record, transcribe and summarise, or record on your computer with the desktop app and no bot in the call. Where the law requires consent to record, getting it from every participant is your responsibility.",
+      nextBody: "Keep your calls in Zoom and let the Dicta bot join to record, transcribe and summarize, or record on your computer with the desktop app and no bot in the call. Where the law requires consent to record, getting it from every participant is your responsibility.",
       postLabel: "Read the full write-up on the blog",
       cta: {
         title: "Try Dicta on your next meeting",
@@ -169,7 +169,7 @@ export const comparePages: Record<Locale, CompareCopy> = {
       rows: [
         { label: "What it is for", dicta: "Meetings: recording, a transcript by speaker and an AI summary.", other: "Uzbek speech and language technology, developed by Voicelab." },
         { label: "Meeting transcripts", dicta: "The core job. Every meeting ends in a transcript and a summary.", other: "Check what is available on Aisha AI's official site." },
-        { label: "Speakers and tasks", dicta: "Speakers are labelled in the transcript, and tasks are taken from the meeting.", other: "Varies by plan. Check on the official site or in a demo." },
+        { label: "Speakers and tasks", dicta: "Speakers are labeled in the transcript, and tasks are taken from the meeting.", other: "Varies by plan. Check on the official site or in a demo." },
         { label: "Ways to record", dicta: "In person on a phone, a round table, online meeting rooms, a bot for Zoom, Meet and Teams, and file upload.", other: "Check Aisha AI's current options." },
         { label: "Languages", dicta: "Uzbek, Russian and English.", other: "Built for Uzbek." },
         { label: "Apps", dicta: "Web, iOS, Android, macOS and Windows.", other: "Check Aisha AI's current apps." },

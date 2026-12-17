@@ -1,5 +1,6 @@
 ---
 title: "What is a webinar and how do you run one? A short guide"
+seoTitle: "What is a webinar and how do you run one?"
 description: "What a webinar is, how it differs from a regular meeting and how to run one well. Webinars in Dicta: recording, transcript and AI summary."
 date: 2026-11-03
 lang: en

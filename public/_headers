@@ -16,8 +16,27 @@
 # Baseline security headers for the marketing site. HSTS covers this host
 # only (no includeSubDomains): the TURN/SFU and other subdomains are not all
 # plain HTTPS sites, so pinning them from here could break them.
+#
+# The CSP is report-only: nothing is blocked, and with no report endpoint the
+# violations only show in the browser console. It lists exactly what the pages
+# load: self-hosted fonts and assets, inline scripts (theme, analytics
+# bootstraps, JSON-LD), GA4 (gtag), Yandex Metrica with Webvisor, the Meta
+# Pixel, Amplitude EU (Session Replay compresses in a blob: worker), and
+# api.dicta.uz (first-party analytics, latest desktop build). The contact form
+# posts to this host's /api/contact.
+#
+# HTML gets a short shared cache that refreshes in the background, so a deploy
+# shows within minutes. Hashed build assets (/_astro/*) never change under one
+# URL: they drop the HTML rule (! Cache-Control) and are cached for a year.
 /*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net https://connect.facebook.net https://cdn.eu.amplitude.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://www.facebook.com; font-src 'self'; connect-src 'self' https://api.dicta.uz https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://www.facebook.com https://connect.facebook.net https://*.eu.amplitude.com; frame-src https://mc.yandex.ru https://mc.yandex.com; child-src blob: https://mc.yandex.ru https://mc.yandex.com; worker-src 'self' blob:; form-action 'self'; base-uri 'self'; object-src 'none'
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

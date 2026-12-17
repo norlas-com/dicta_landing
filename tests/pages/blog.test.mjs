@@ -1,4 +1,6 @@
-// Blog posts keep their H1s and each gets one product box. Build first:
+// Blog posts keep their H1s and each gets one product box. The one exception:
+// an H1 over 70 characters (the SEO audit's R-H1 limit) was shortened, and must
+// now fit. Build first:
 //   npm run build:uz && npm run build:global
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -17,7 +19,9 @@ for (const site of ["uz", "global"]) {
       const h1s = findAll(doc, (e) => e.tagName === "h1");
       assert.equal(h1s.length, 1);
       const base = pages[rel].headings.find((h) => h.level === 1);
-      assert.equal(textOf(h1s[0]).trim(), base.text.trim());
+      const h1 = textOf(h1s[0]).trim();
+      if ([...base.text.trim()].length > 70) assert.ok([...h1].length <= 70, `H1 still over 70 characters: ${h1}`);
+      else assert.equal(h1, base.text.trim());
       const boxes = findAll(doc, (e) => attr(e, "data-product-box") !== undefined);
       assert.equal(boxes.length, 1, "expected exactly one [data-product-box]");
       assert.ok(findAll(doc, (e) => attr(e, "data-post-rail") !== undefined).length >= 1);

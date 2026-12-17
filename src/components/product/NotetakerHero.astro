@@ -7,6 +7,7 @@ import { hasOwnShot } from "../../lib/product-shots";
 import BrandIcons from "../BrandIcons.astro";
 import Breadcrumbs from "../kit/Breadcrumbs.astro";
 import LocalShot from "../kit/LocalShot.astro";
+import { HERO_SIZES } from "./hero-shots";
 
 type Props = HeroProps;
 const { locale, copy, crumbs, crumbsLabel, cta, secondary } = Astro.props;
@@ -42,7 +43,7 @@ const phone = phoneName && copy.heroPhoneAlt && hasOwnShot(phoneName, locale) ? 
     </div>
 
     <div class="relative mt-12 rounded-card border border-border bg-surface-2 p-4 sm:p-6 lg:pb-14">
-      <LocalShot name={copy.heroShot!} locale={locale} alt={copy.heroShotAlt} sizes="(min-width: 1152px) 1100px, 100vw" eager class="w-full" />
+      <LocalShot name={copy.heroShot!} locale={locale} alt={copy.heroShotAlt} sizes={HERO_SIZES.wide} eager class="w-full" />
       {
         phone && (
           <div class="mx-auto mt-4 w-[200px] lg:absolute lg:bottom-4 lg:end-10 lg:mt-0 lg:w-[220px]">

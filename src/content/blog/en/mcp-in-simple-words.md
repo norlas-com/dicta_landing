@@ -1,6 +1,7 @@
 ---
-title: "MCP in Simple Words: What Is Model Context Protocol and Why Does It Matter?"
-description: "What is MCP (Model Context Protocol)? A plain-language explanation of how AI assistants connect to your apps and data, why it is called the USB-C of AI, and how Dicta fits in."
+title: "MCP in Simple Words: What Is Model Context Protocol and Why It Matters"
+seoTitle: "MCP in Simple Words: What Is Model Context Protocol?"
+description: "What is MCP (Model Context Protocol)? How AI assistants connect to your apps and data, why it is called the USB-C of AI, and where Dicta fits."
 date: 2026-11-05
 lang: en
 slug: mcp-in-simple-words

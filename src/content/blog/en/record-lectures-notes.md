@@ -1,6 +1,7 @@
 ---
 title: "How to Record Lectures and Turn Them into Study Notes"
-description: "Record a lecture on your phone, get a transcript and use AI to build study notes. A practical guide for students, with tips for better lecture transcription."
+seoTitle: "Record Lectures and Turn Them into Study Notes"
+description: "Record a lecture on your phone, get a transcript and use AI to build study notes. A practical guide for students, with tips for better lecture transcripts."
 date: 2026-10-24
 lang: en
 slug: record-lectures-notes

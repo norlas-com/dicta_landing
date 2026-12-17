@@ -11,6 +11,10 @@ import DocHero from "../doc/DocHero.astro";
 import StoreBadges from "../StoreBadges.astro";
 import { APP_STORE_URL, PLAY_STORE_URL, SMART_APP_URL } from "../../lib/appLinks";
 import { qrSvg } from "../../lib/qr";
+import { DOWNLOAD_APPS } from "../../i18n/pages/download-apps";
+import { NAV } from "../../i18n/pages/nav";
+import { productRoute } from "../../lib/products";
+import { SITE } from "../../../site.config.mjs";
 
 interface Props {
   locale: Locale;
@@ -19,6 +23,10 @@ const { locale } = Astro.props;
 const d = t(locale);
 const dl = d.download;
 const rel = await fetchDesktopRelease();
+const apps = DOWNLOAD_APPS[locale];
+const nav = NAV[locale];
+// The apps are free; the price is stated in the currency this site sells in.
+const currency = SITE.id === "global" ? "USD" : "UZS";
 const crumbs = [
   { name: docCopy[locale].home, path: "/" },
   { name: dl.title, path: "/download" },
@@ -40,7 +48,7 @@ const jsonLd = [
     operatingSystem: "iOS",
     applicationCategory: "BusinessApplication",
     downloadUrl: APP_STORE_URL,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "UZS" },
+    offers: { "@type": "Offer", price: "0", priceCurrency: currency },
   },
   {
     "@context": "https://schema.org",
@@ -49,7 +57,7 @@ const jsonLd = [
     operatingSystem: "Android",
     applicationCategory: "BusinessApplication",
     downloadUrl: PLAY_STORE_URL,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "UZS" },
+    offers: { "@type": "Offer", price: "0", priceCurrency: currency },
   },
 ];
 const card = "rounded-card border border-border bg-surface p-6";
@@ -57,7 +65,7 @@ const btn =
   "mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg px-5 py-2.5 text-center text-sm font-semibold leading-snug text-balance focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 ---
 
-<Layout title={`${dl.metaTitle} | Dicta`} description={dl.metaDesc} locale={locale} path="/download" jsonLd={jsonLd}>
+<Layout title={dl.metaTitle} description={dl.metaDesc} locale={locale} path="/download" jsonLd={jsonLd}>
   <Header locale={locale} path="/download" />
 
   <div class="flex-1" data-doc>
@@ -148,6 +156,21 @@ const btn =
           </div>
         </section>
       </div>
+
+      <section class="mt-14 text-start" aria-labelledby="apps-for-title">
+        <h2 id="apps-for-title" class="font-display text-2xl font-semibold text-foreground">{apps.title}</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+          {apps.items.map((a) => (
+            <li class={card}>
+              <h3 class="font-semibold text-foreground">{a.t}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{a.d}</p>
+              <a href={localePath(productRoute(a.product), locale)} class="mt-2 inline-flex min-h-[44px] items-center text-sm font-semibold text-accent hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                {nav.items[a.product].name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <p class="mt-10 text-sm font-medium text-foreground-soft">{dl.note}</p>
       <a href={localePath("/", locale)} class="mt-2 inline-flex min-h-[44px] items-center text-sm text-muted hover:text-foreground">← {dl.back}</a>

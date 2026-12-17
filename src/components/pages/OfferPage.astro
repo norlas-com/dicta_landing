@@ -11,10 +11,9 @@ const L = t(locale).legal;
 const o = L.offer;
 const support = "info@dicta.uz";
 const legal = "legal@dicta.uz";
-// Prices live on the landing page's #pricing section — link there rather than
-// hardcoding amounts into the offer, so the two can never drift apart.
-const home = localePath("/", locale);
-const pricingHref = `${home === "/" ? "" : home}/#pricing`;
+// Prices live on the pricing page: link there rather than hardcoding amounts
+// into the offer, so the two can never drift apart.
+const pricingHref = localePath("/pricing", locale);
 const privacyHref = localePath("/privacy", locale);
 ---
 

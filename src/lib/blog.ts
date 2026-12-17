@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { LOCALES, type Locale } from "../i18n/locales";
 import { localePath } from "../i18n/utils";
@@ -21,6 +23,33 @@ export async function sitePosts(): Promise<Post[]> {
     (p) => !p.data.draft && (LOCALES as readonly string[]).includes(p.data.lang),
   );
   return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
+/**
+ * Every published post in every language, on either site. hreflang spans both
+ * hosts (lib/seo.ts), so a page must know the language versions the OTHER
+ * build ships too (dicta.uz has no Arabic, dicta.live no Uzbek).
+ */
+export async function allPosts(): Promise<Post[]> {
+  return getCollection("blog", (p) => !p.data.draft);
+}
+
+/** Bare route of each language version of a post, any site: hreflang input for Layout. */
+export async function postAlternates(post: Post): Promise<Partial<Record<Locale, string>>> {
+  const out: Partial<Record<Locale, string>> = {};
+  for (const p of await allPosts()) {
+    if (p.data.translationKey === post.data.translationKey) out[p.data.lang] = `/blog/${p.data.slug}`;
+  }
+  return out;
+}
+
+/** Bare route of a blog listing in each language that has posts in it (optionally of one topic). */
+export async function listingAlternates(topic?: Topic): Promise<Partial<Record<Locale, string>>> {
+  const out: Partial<Record<Locale, string>> = {};
+  for (const p of await allPosts()) {
+    if (!topic || p.data.topic === topic) out[p.data.lang] = topic ? `/blog/topic/${topic}` : "/blog";
+  }
+  return out;
 }
 
 export function postPath(post: Post): string {
@@ -76,4 +105,14 @@ export function formatDate(d: Date, locale: Locale): string {
   } catch {
     return d.toISOString().slice(0, 10);
   }
+}
+
+/**
+ * The AVIF twin of a public .webp cover (scripts/blog-covers.mjs makes them),
+ * or undefined when there is none. Pages serve it first through <picture>.
+ */
+export function coverAvif(cover: string | undefined): string | undefined {
+  if (!cover || !cover.endsWith(".webp")) return undefined;
+  const avif = cover.replace(/\.webp$/, ".avif");
+  return existsSync(join(process.cwd(), "public", avif)) ? avif : undefined;
 }

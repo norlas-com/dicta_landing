@@ -1,5 +1,6 @@
 ---
-title: "How to Record and Transcribe Zoom and Google Meet Meetings with an AI Notetaker"
+title: "How to Record and Transcribe Zoom and Google Meet with an AI Notetaker"
+seoTitle: "Record and Transcribe Zoom and Google Meet Meetings"
 description: "Send an AI notetaker bot to Zoom, Google Meet and Teams calls to record, transcribe and summarize them. Steps, benefits and limitations."
 date: 2026-10-25
 lang: en

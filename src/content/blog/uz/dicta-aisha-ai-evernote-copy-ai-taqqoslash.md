@@ -1,6 +1,7 @@
 ---
-title: "Dicta, Aisha AI, Evernote va Copy AI: o'zbek tilidagi uchrashuv yozuvlari uchun taqqoslash"
-description: "O'zbek tilida uchrashuv yozish va transkripsiya uchun Dicta, Aisha AI, Evernote va Copy AI'ni halol taqqoslaymiz: kim nimaga mos va tanlashda nimaga qarash kerak."
+title: "Dicta, Aisha AI, Evernote va Copy AI: o'zbekcha yozuv uchun taqqoslash"
+seoTitle: "Dicta, Aisha AI, Evernote va Copy AI: taqqoslash"
+description: "O'zbek tilida uchrashuv yozish va transkripsiya uchun Dicta, Aisha AI, Evernote va Copy AI'ni taqqoslaymiz: kim nimaga mos va nimaga qarash kerak."
 date: 2026-10-26
 lang: uz
 slug: dicta-aisha-ai-evernote-copy-ai-taqqoslash

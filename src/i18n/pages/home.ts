@@ -94,7 +94,7 @@ const uz: HomeCopy = {
   announce: {
     badge: "Yangi",
     text: "Dicta uchrashuvlarida jonli tarjima: subtitr va ovoz oʻz tilingizda.",
-    link: "Batafsil",
+    link: "Jonli tarjima haqida",
     dismiss: "Eʼlonni yopish",
   },
   hero: {
@@ -214,7 +214,7 @@ const ru: HomeCopy = {
   announce: {
     badge: "Новое",
     text: "Синхронный перевод во встречах Dicta: субтитры и голос на вашем языке.",
-    link: "Подробнее",
+    link: "Подробнее о синхронном переводе",
     dismiss: "Закрыть объявление",
   },
   hero: {
@@ -334,7 +334,7 @@ const en: HomeCopy = {
   announce: {
     badge: "New",
     text: "Live translation in Dicta meetings: subtitles and voice in your language.",
-    link: "Learn more",
+    link: "See live translation",
     dismiss: "Dismiss announcement",
   },
   hero: {
@@ -454,7 +454,7 @@ const ar: HomeCopy = {
   announce: {
     badge: "جديد",
     text: "الترجمة الفورية في اجتماعات Dicta: ترجمة مكتوبة وصوت بلغتك.",
-    link: "اعرف المزيد",
+    link: "تعرّف على الترجمة الفورية",
     dismiss: "إغلاق الإعلان",
   },
   hero: {

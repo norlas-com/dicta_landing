@@ -1,5 +1,6 @@
 ---
 title: "Запись Zoom и Google Meet с транскрипцией: бот для встреч"
+seoTitle: "Запись Zoom и Google Meet с транскрипцией"
 description: "Как отправить бота на встречу в Zoom, Google Meet или Teams, записать её и получить транскрипт и ИИ-резюме. Шаги, плюсы и ограничения."
 date: 2026-10-25
 lang: ru

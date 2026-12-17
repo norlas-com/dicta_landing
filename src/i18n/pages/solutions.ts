@@ -24,7 +24,7 @@ export const SOLUTIONS: Record<Locale, SolutionsCopy> = {
   en: {
     benefitsTitle: "Included in every solution",
     benefits: [
-      { t: "Four languages", d: "The transcript and the summary recognise Uzbek, Russian, English and Arabic, also when speakers change language." },
+      { t: "Four languages", d: "The transcript and the summary recognize Uzbek, Russian, English and Arabic, also when speakers change language." },
       { t: "Speakers told apart", d: "The transcript shows who said what, with timestamps you can search." },
       { t: "Summary, decisions and tasks", d: "A short summary, the decisions taken and action items with owners, ready after the meeting." },
       { t: "Ask past meetings", d: "Put a question to Dicta and get an answer drawn from what was actually said." },
@@ -39,7 +39,7 @@ export const SOLUTIONS: Record<Locale, SolutionsCopy> = {
     productsTitle: "Dicta products used in this solution",
     pickTitle: "Choose your starting point",
     pick: [
-      { t: "Many voices in one room", d: "For a council, a board or a round table, record from the phones in the room. Each speaker is labelled, and the minutes list the decisions and the tasks with whoever owns them." },
+      { t: "Many voices in one room", d: "For a council, a board or a round table, record from the phones in the room. Each speaker is labeled, and the minutes list the decisions and the tasks with whoever owns them." },
       { t: "Meetings held online", d: "Use a Dicta meeting, or send the Notetaker to a Zoom, Google Meet or Teams link. Either way the transcript and the summary arrive without anyone taking notes." },
       { t: "Calls with customers and candidates", d: "Sales calls and interviews become searchable text. Recordings are visible to the host, the participants, the invitees and the workspace owner and admins, and the host can switch link sharing off." },
       { t: "Lectures and study groups", d: "Record a lecture, or upload a file you already have. The transcript becomes text that students can search and review, and the summary lists the main points of the session." },

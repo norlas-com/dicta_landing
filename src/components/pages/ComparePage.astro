@@ -70,7 +70,7 @@ const hasComparisonPosts = posts.some((x) => x.data.topic === "comparisons");
 const cardsEntries = COMPARE_SLUGS.map((s) => ({ slug: s, ...all[s] }));
 ---
 
-<Layout title={`${meta.metaTitle} | Dicta`} description={meta.metaDescription} locale={locale} path={path} jsonLd={jsonLd}>
+<Layout title={meta.metaTitle} description={meta.metaDescription} locale={locale} path={path} jsonLd={jsonLd}>
   <Header locale={locale} path={path} />
   <div class="flex-1" data-doc>
     {

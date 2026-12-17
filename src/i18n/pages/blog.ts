@@ -34,6 +34,10 @@ export interface BlogCopy {
   topics: Record<Topic, string>;
   /** <title> (50-60 chars, with search keywords) and meta description of /blog/topic/<topic>. */
   topicMeta: Record<Topic, { title: string; description: string }>;
+  /** Intro under a topic page's H1: what the articles in it cover. */
+  topicIntro: Record<Topic, string>;
+  /** Heading of the product list on a topic page. */
+  topicProductsTitle: string;
 }
 
 export const blogCopy: Record<Locale, BlogCopy> = {
@@ -64,9 +68,15 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     rssTitle: "Dicta blogi",
     writtenBy: "Muallif",
     inThisPost: "Maqolada",
-    allTopics: "Barchasi",
+    allTopics: "Barcha maqolalar",
     topicsLabel: "Mavzular",
     topics: { comparisons: "Taqqoslashlar", guides: "Qo'llanmalar", education: "Ta'lim" },
+    topicIntro: {
+      comparisons: "Dicta uchrashuv va qaydlar uchun boshqa vositalar bilan qanday solishtiriladi: Zoom, Aisha AI, Evernote va Copy AI, shuningdek Zoom, Meet va Teams ichidagi AI xulosalar. Har bir taqqoslashda vosita nimani yaxshi qilishi, qayerda cheklanishi va tanlashdan oldin oʻz yozuvingizda nimani sinash kerakligi yozilgan, ayniqsa oʻzbek tilidagi va aralash nutq uchun.",
+      guides: "Uchrashuvlarni yozib olish va ulardan foydali qaydlar olish boʻyicha qadam-baqadam qoʻllanmalar: telefonda yuzma-yuz majlis, botli yoki botsiz Zoom, Google Meet va Teams qoʻngʻiroqlari, qarorlar va masʼullar bilan majlis xulosasi. Har bir qoʻllanma Dictada bugun mavjud funksiyalarga asoslanadi.",
+      education: "Talabalar va oʻqituvchilar uchun maqolalar: ruxsat olib maʼruzani yozib olish, ovozni qidirish mumkin boʻlgan matnga aylantirish, AI xulosadan konspekt tuzish va oʻtgan maʼruzalar boʻyicha savol berib takrorlash. Guruhda oʻqish va onlayn darslar ham yoritilgan. Oxirida koʻp uchraydigan xatolar roʻyxati va keyingi maʼruzadan oldin bajarish mumkin boʻlgan qisqa reja bor.",
+    },
+    topicProductsTitle: "Ushbu maqolalardagi Dicta mahsulotlari",
     topicMeta: {
       comparisons: {
         title: "Taqqoslash: Zoom analogi va AI transkripsiya — Dicta",
@@ -109,9 +119,15 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     rssTitle: "Блог Dicta",
     writtenBy: "Автор",
     inThisPost: "В статье",
-    allTopics: "Все",
+    allTopics: "Все статьи",
     topicsLabel: "Темы",
     topics: { comparisons: "Сравнения", guides: "Руководства", education: "Обучение" },
+    topicIntro: {
+      comparisons: "Как Dicta выглядит рядом с другими инструментами для встреч и заметок: Zoom, Aisha AI, Evernote и Copy AI, а также ИИ-заметки внутри Zoom, Meet и Teams. В каждом сравнении сказано, что инструмент делает хорошо, где его возможности заканчиваются и что проверить на своей записи перед выбором, особенно для встреч на узбекском и смешанной речи.",
+      guides: "Пошаговые руководства по записи встреч и получению полезных заметок: живые совещания на телефон, звонки Zoom, Google Meet и Teams с ботом и без него, протокол с решениями и ответственными. Каждое руководство опирается на функции, которые есть в Dicta уже сейчас.",
+      education: "Статьи для студентов и преподавателей: как записать лекцию на телефон с разрешения преподавателя, превратить звук в текст с поиском, собрать конспект из ИИ-итогов и повторять материал, задавая вопросы по прошлым лекциям. Отдельно разобраны учёба в группе и онлайн-занятия. В конце есть список типичных ошибок и короткий план, который можно выполнить перед следующей лекцией.",
+    },
+    topicProductsTitle: "Продукты Dicta в этих статьях",
     topicMeta: {
       comparisons: {
         title: "Сравнения: аналоги Zoom и ИИ-расшифровка встреч — Dicta",
@@ -154,9 +170,15 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     rssTitle: "The Dicta blog",
     writtenBy: "Written by",
     inThisPost: "In this post",
-    allTopics: "All",
+    allTopics: "All posts",
     topicsLabel: "Topics",
     topics: { comparisons: "Comparisons", guides: "Guides", education: "Education" },
+    topicIntro: {
+      comparisons: "How Dicta compares with other tools people use for meetings and notes: Zoom, Aisha AI, Evernote and Copy AI, and the AI notes built into Zoom, Meet and Teams. Each comparison says what a tool does well, where it stops, and what to test on your own recording before you choose, especially for meetings in Uzbek or in mixed languages.",
+      guides: "Step-by-step guides to recording meetings and getting useful notes out of them: in-person meetings on a phone, Zoom, Google Meet and Teams calls with a bot or without one, and minutes with decisions and owners. Every guide uses features that exist in Dicta today.",
+      education: "Articles for students and teachers: how to record a lecture with permission, turn the audio into text you can search, build study notes from the AI summary and review a course by asking questions about past lectures. Group study and online classes are covered too. Each article ends with the common mistakes to avoid and a short plan you can follow before the next lecture.",
+    },
+    topicProductsTitle: "Dicta products in these articles",
     topicMeta: {
       comparisons: {
         title: "Zoom alternative and AI transcription comparisons — Dicta",
@@ -174,7 +196,7 @@ export const blogCopy: Record<Locale, BlogCopy> = {
   },
   ar: {
     navLabel: "المدونة",
-    indexTitle: "المدونة: ملاحظات الاجتماعات بالذكاء الاصطناعي والتفريغ النصي — Dicta",
+    indexTitle: "مدونة Dicta: ملاحظات الاجتماعات والتفريغ النصي",
     indexDescription:
       "أدلة عملية حول تسجيل الاجتماعات وتحويل الصوت إلى نص وأتمتة محاضر الاجتماعات.",
     h1: "مدونة Dicta",
@@ -199,9 +221,15 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     rssTitle: "مدونة Dicta",
     writtenBy: "بقلم",
     inThisPost: "في هذا المقال",
-    allTopics: "الكل",
+    allTopics: "كل المقالات",
     topicsLabel: "المواضيع",
     topics: { comparisons: "مقارنات", guides: "أدلة", education: "التعليم" },
+    topicIntro: {
+      comparisons: "كيف يقارن Dicta بأدوات أخرى للاجتماعات والملاحظات: Zoom وAisha AI وEvernote وCopy AI، وملاحظات الذكاء الاصطناعي المدمجة في Zoom وMeet وTeams. تشرح كل مقارنة ما تجيده الأداة وأين تتوقف وما الذي تختبره على تسجيلك قبل الاختيار، خصوصًا للاجتماعات باللغة الأوزبكية أو بلغات مختلطة.",
+      guides: "أدلة خطوة بخطوة لتسجيل الاجتماعات والحصول منها على ملاحظات مفيدة: الاجتماعات الحضورية على الهاتف، ومكالمات Zoom وGoogle Meet وTeams مع بوت أو بدونه، ومحضر بالقرارات والمسؤولين. يعتمد كل دليل على ميزات موجودة في Dicta اليوم.",
+      education: "مقالات للطلاب والمعلمين: كيف تسجّل محاضرة بعد أخذ الإذن، وتحوّل الصوت إلى نص قابل للبحث، وتبني ملاحظات الدراسة من ملخص الذكاء الاصطناعي، وتراجع بطرح الأسئلة عن المحاضرات السابقة. وتتناول أيضًا الدراسة في مجموعة والدروس عبر الإنترنت. وفي النهاية قائمة بالأخطاء الشائعة وخطة قصيرة تتبعها قبل المحاضرة التالية.",
+    },
+    topicProductsTitle: "منتجات Dicta في هذه المقالات",
     topicMeta: {
       comparisons: {
         title: "مقارنات: بدائل Zoom وأدوات التفريغ النصي بالذكاء الاصطناعي — Dicta",

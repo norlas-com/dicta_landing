@@ -22,7 +22,7 @@ faq:
     a: "Record with participants' consent, and check your organization's rules and applicable law."
 ---
 
-You switch between Uzbek and Russian in the middle of a sentence: *"Slushay, ertaga soveshaniya bor, men probkada qolsam, zakazni oldindan qilib qo'y"* ("Listen, we have a meeting tomorrow; if I get stuck in traffic, place the order in advance"). In Uzbekistan, that's a normal work meeting. But how will the AI summary in Zoom, Google Meet or Teams handle it?
+You switch between Uzbek and Russian in the middle of a sentence: <em lang="uz">"Slushay, ertaga soveshaniya bor, men probkada qolsam, zakazni oldindan qilib qo'y"</em> ("Listen, we have a meeting tomorrow; if I get stuck in traffic, place the order in advance"). In Uzbekistan, that's a normal work meeting. But how will the AI summary in Zoom, Google Meet or Teams handle it?
 
 Short answer: these tools were built for global markets, and each has a **finite list of supported languages**. The real question isn't only "is Uzbek supported?" It's **"can it handle mixed speech?"**
 
@@ -43,7 +43,7 @@ AI summaries and transcription don't work in every language. Each vendor publish
 Even when a language is on the list, switching between two languages in one meeting is a different matter.
 
 - **Google Meet** works in one language at a time. Multiple languages spoken in the same meeting aren't currently supported.
-- **Teams** asks you to set the spoken language of the meeting. If people speak another language, Teams detects the mismatch and prompts you to change it. There is a separate [multilingual mode](https://support.microsoft.com/en-us/topic/650cb6d2-8a33-40e7-840d-36bb90216aa4), but it covers only nine languages (English, Spanish, French, German, Italian, Portuguese, Chinese, Japanese and Korean) and needs a Copilot licence or Teams Premium.
+- **Teams** asks you to set the spoken language of the meeting. If people speak another language, Teams detects the mismatch and prompts you to change it. There is a separate [multilingual mode](https://support.microsoft.com/en-us/topic/650cb6d2-8a33-40e7-840d-36bb90216aa4), but it covers only nine languages (English, Spanish, French, German, Italian, Portuguese, Chinese, Japanese and Korean) and needs a Copilot license or Teams Premium.
 - **Zoom** writes the summary in the language most participants spoke, or in the host's language if there's no clear majority, and only among its supported languages.
 
 Most of these tools treat a meeting as "one language". Mixed Uzbek–Russian speech doesn't fit that model.

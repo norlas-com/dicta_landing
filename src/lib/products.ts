@@ -19,7 +19,8 @@ export interface ProductEntry {
   /** Card screenshot; absent when the product has no web capture (HTML or phone-only visuals). */
   shot?: ShotName;
   related: PageKey[];
-  /** schema.org operatingSystem for the SoftwareApplication JSON-LD. */
+  /** schema.org operatingSystem for the SoftwareApplication JSON-LD, and the
+   *  "Platforms" line of the page's At a glance facts. As the page copy states. */
   os: string;
   /** True when the product needs a paid plan: the JSON-LD then omits `offers` (no free price). */
   paidOnly?: boolean;
@@ -34,20 +35,20 @@ function entry(key: PageKey, group: ProductGroup, icon: IconName, shot: ShotName
 }
 
 export const PRODUCTS: readonly ProductEntry[] = [
-  entry("meetings", "meet", "video", "room", ["webinars", "live-translation", "ai/summaries"]),
+  entry("meetings", "meet", "video", "room", ["webinars", "live-translation", "ai/summaries"], "Web, iOS, Android, macOS, Windows"),
   entry("webinars", "meet", "broadcast", "webinar", ["meetings", "live-translation", "ai/summaries"], "Web", true),
   entry("live-translation", "meet", "languages", null, ["meetings", "webinars", "transcribe"], "Web", true),
   entry("notetaker", "capture", "bot", "notetaker-status", ["meetings", "ai/summaries", "ai/tasks"], "Web, iOS, Android"),
   entry("recorder", "capture", "mic", "m-recording", ["transcribe", "apps", "ai/summaries"], "iOS, Android, watchOS"),
   entry("transcribe", "capture", "file-audio", "upload", ["recorder", "ai/summaries", "ai/ask"]),
-  entry("dictation-keyboard", "capture", "keyboard", null, ["recorder", "apps", "transcribe"]),
-  entry("ai", "ai", "sparkles", "recap", ["ai/summaries", "ai/tasks", "ai/ask"]),
-  entry("ai/summaries", "ai", "sparkles", "recap", ["ai/tasks", "ai/ask", "meetings"]),
-  entry("ai/tasks", "ai", "list-checks", "tasks", ["ai/summaries", "integrations", "notetaker"]),
-  entry("ai/ask", "ai", "message-question", "ask", ["ai/summaries", "transcribe", "meetings"], "Web", true),
-  entry("apps", "platform", "devices", "meetings-list", ["recorder", "dictation-keyboard", "apple-watch"]),
-  entry("apple-watch", "platform", "watch", "watch", ["recorder", "apps", "dictation-keyboard"]),
-  entry("integrations", "platform", "plug", "integrations", ["ai/tasks", "notetaker", "apps"]),
+  entry("dictation-keyboard", "capture", "keyboard", null, ["recorder", "apps", "transcribe"], "iOS, Android"),
+  entry("ai", "ai", "sparkles", "recap", ["ai/summaries", "ai/tasks", "ai/ask"], "Web, iOS, Android"),
+  entry("ai/summaries", "ai", "sparkles", "recap", ["ai/tasks", "ai/ask", "meetings"], "Web, iOS, Android"),
+  entry("ai/tasks", "ai", "list-checks", "tasks", ["ai/summaries", "integrations", "notetaker"], "Web, iOS, Android"),
+  entry("ai/ask", "ai", "message-question", "ask", ["ai/summaries", "transcribe", "meetings"], "Web, iOS, Android", true),
+  entry("apps", "platform", "devices", "meetings-list", ["recorder", "dictation-keyboard", "apple-watch"], "Web, iOS, Android, macOS, Windows, watchOS"),
+  entry("apple-watch", "platform", "watch", "watch", ["recorder", "apps", "dictation-keyboard"], "watchOS"),
+  entry("integrations", "platform", "plug", "integrations", ["ai/tasks", "notetaker", "apps"], "Web", true),
 ];
 
 export const LEGACY_REDIRECTS: readonly (readonly [from: string, to: string])[] = [

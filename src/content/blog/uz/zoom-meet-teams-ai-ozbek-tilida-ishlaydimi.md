@@ -1,5 +1,6 @@
 ---
 title: "Zoom, Meet va Teams AI xulosasi oʻzbek tilida ishlaydimi?"
+seoTitle: "Zoom, Meet va Teams AI xulosasi oʻzbek tilida"
 description: "Zoom, Google Meet va Teamsʼda AI xulosa va transkripsiya qaysi tillarda ishlaydi? Oʻzbekcha va aralash nutq uchun nimaga eʼtibor berish kerak."
 date: 2026-12-16
 lang: uz

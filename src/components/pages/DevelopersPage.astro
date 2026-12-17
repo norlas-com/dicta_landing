@@ -16,8 +16,6 @@ interface Props {
 const { locale } = Astro.props;
 const c = developersPage[locale];
 const d = docCopy[locale];
-const home = localePath("/", locale);
-const homeBase = home === "/" ? "" : home;
 const crumbs = [
   { name: d.home, path: "/" },
   { name: NAV[locale].resourceItems.developers.name, path: "/developers" },
@@ -61,7 +59,7 @@ const link =
           <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-muted">{c.api.note}</p>
           <div class="mt-6 flex flex-wrap gap-3">
             <a
-              href={`${homeBase}/#contact`}
+              href={localePath("/contact-sales", locale)}
               data-analytics-event="cta_clicked"
               data-analytics-location="developers_api"
               class="inline-flex min-h-[44px] items-center rounded-lg bg-accent px-5 text-sm font-semibold text-accent-fg hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

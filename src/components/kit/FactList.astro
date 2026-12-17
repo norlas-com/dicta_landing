@@ -1,0 +1,29 @@
+---
+// "At a glance": a few checkable facts as a definition list (<dl>), so search
+// and answer engines can quote them. Quiet on purpose: a bordered panel of
+// label / value rows, same weight as the FAQ panel. Logical spacing only, so it
+// reads correctly right to left.
+import type { Fact } from "../../lib/product-facts";
+
+interface Props {
+  title: string;
+  facts: Fact[];
+}
+const { title, facts } = Astro.props;
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="facts-title" data-facts>
+  <div class="mx-auto max-w-6xl">
+    <h2 id="facts-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-foreground text-balance">{title}</h2>
+    <dl class="mt-6 rounded-card border border-border bg-surface px-5 sm:px-7">
+      {
+        facts.map((f) => (
+          <div class="grid gap-1 border-b border-border py-4 last:border-b-0 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6">
+            <dt class="text-sm font-semibold text-muted">{f.label}</dt>
+            <dd class="leading-relaxed text-foreground">{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

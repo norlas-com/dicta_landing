@@ -66,7 +66,14 @@ for (const { site, rel, faq } of PAGES) {
     const crumbs = ofType(doc, "BreadcrumbList");
     assert.equal(crumbs.length, 1, "expected one BreadcrumbList");
     assert.ok(crumbs[0].itemListElement.length >= 2);
-    assert.ok(findAll(doc, (e) => e.tagName === "link" && attr(e, "rel") === "canonical").length === 1);
+    const canonicals = findAll(doc, (e) => e.tagName === "link" && attr(e, "rel") === "canonical").length;
+    if (rel.endsWith("delete-account/index.html")) {
+      // Reachable for the app stores, but not a page to rank: noindex, follow
+      // and so no canonical (SEO audit R-THIN).
+      const robots = findAll(doc, (e) => e.tagName === "meta" && attr(e, "name") === "robots")[0];
+      assert.equal(robots && attr(robots, "content"), "noindex, follow");
+      assert.equal(canonicals, 0);
+    } else assert.equal(canonicals, 1);
     // Legal documents keep their long-standing wording; every other page is UI copy.
     if (!/(privacy|terms|offer|delete-account)\/index\.html$/.test(rel)) {
       assert.ok(!textOf(content(doc)).includes("\u2014"), "page copy has an em dash");

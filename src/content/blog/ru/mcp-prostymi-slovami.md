@@ -1,6 +1,7 @@
 ---
-title: "MCP простыми словами: что такое Model Context Protocol и зачем он нужен"
-description: "Что такое MCP (Model Context Protocol)? Простое объяснение: как AI-ассистенты подключаются к вашим приложениям и данным, почему MCP называют USB-C для AI и как с ним связан Dicta."
+title: "MCP простыми словами: что такое Model Context Protocol, зачем он нужен"
+seoTitle: "MCP простыми словами: что это и зачем он нужен"
+description: "Что такое MCP (Model Context Protocol)? Как AI-ассистенты подключаются к приложениям и данным, почему MCP называют USB-C для AI и как с ним связан Dicta."
 date: 2026-11-05
 lang: ru
 slug: mcp-prostymi-slovami

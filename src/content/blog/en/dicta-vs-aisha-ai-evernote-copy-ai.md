@@ -1,5 +1,6 @@
 ---
-title: "Dicta vs Aisha AI, Evernote and Copy AI: Meeting Transcription in Uzbek Compared"
+title: "Dicta vs Aisha AI, Evernote and Copy AI: Uzbek Meeting Transcription"
+seoTitle: "Dicta vs Aisha AI, Evernote, Copy AI for Uzbek Meetings"
 description: "An honest comparison of Dicta, Aisha AI, Evernote and Copy AI for meeting transcription in Uzbek: who each tool suits and what to check before you choose."
 date: 2026-10-26
 lang: en

@@ -1,6 +1,7 @@
 ---
-title: "Botsiz yozuv: istalgan uchrashuvni Dicta kompyuter ilovasi bilan yozib oling"
-description: "Zoom, Google Meet va Teams qoʻngʻiroqlarini botsiz yozib oling. Dicta ilovasi qoʻngʻiroqni oʻzi aniqlaydi va spikerlar boʻyicha transkripsiya hamda AI xulosa beradi."
+title: "Botsiz yozuv: uchrashuvni Dicta kompyuter ilovasi bilan yozib oling"
+seoTitle: "Uchrashuvni botsiz yozish: Dicta kompyuter ilovasi"
+description: "Zoom, Google Meet va Teams qoʻngʻiroqlarini botsiz yozib oling. Dicta ilovasi qoʻngʻiroqni oʻzi aniqlaydi, transkripsiya va AI xulosa beradi."
 date: 2026-11-09
 lang: uz
 slug: botsiz-uchrashuv-yozish-dicta-kompyuter-ilovasi

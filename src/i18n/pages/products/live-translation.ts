@@ -13,7 +13,8 @@ export interface SubtitleSwitchCopy {
   note: string;
   speaker: string;
   spoken: string;
-  lines: { label: string; text: string }[];
+  /** `lang`: the BCP 47 tag of the line, so it is announced and indexed in its own language. */
+  lines: { label: string; text: string; lang: string }[];
   sample: string;
 }
 
@@ -24,9 +25,9 @@ export interface LiveTranslationSignatureCopy {
 // The same sentence in three languages. Language names are native in every
 // locale, as in the app.
 const LINES = [
-  { label: "Oʻzbekcha", text: "Omborning ishga tushishini 15-sanaga suramiz." },
-  { label: "Русский", text: "Переносим запуск склада на 15 число." },
-  { label: "English", text: "Let's push the warehouse go-live to the 15th." },
+  { label: "Oʻzbekcha", text: "Omborning ishga tushishini 15-sanaga suramiz.", lang: "uz" },
+  { label: "Русский", text: "Переносим запуск склада на 15 число.", lang: "ru" },
+  { label: "English", text: "Let's push the warehouse go-live to the 15th.", lang: "en" },
 ];
 
 export const liveTranslation: ProductCopyModule = {

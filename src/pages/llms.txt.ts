@@ -11,7 +11,19 @@ import { t, localePath, APP_URL } from "../i18n/utils";
 import { fetchCatalog } from "../lib/catalog";
 import { PRODUCTS, productRoute } from "../lib/products";
 import { NAV } from "../i18n/pages/nav";
-import { USE_CASE_SLUGS } from "../i18n/pages/use-cases";
+import { USE_CASE_SLUGS, USE_CASES, UI as USE_CASES_UI } from "../i18n/pages/use-cases";
+import { HOME_META } from "../i18n/pages/home-meta";
+import { productsIndex } from "../i18n/pages/products/products-index";
+import { pricingPage } from "../i18n/pages/pricing";
+import { contactSalesPage } from "../i18n/pages/contact-sales";
+import { enterprisePage } from "../i18n/pages/enterprise";
+import { securityPage } from "../i18n/pages/security";
+import { aboutPage } from "../i18n/pages/about";
+import { comparePages } from "../i18n/pages/compare";
+import { whatsNewPage } from "../i18n/pages/whats-new";
+import { developersPage } from "../i18n/pages/developers";
+import { blogCopy } from "../i18n/pages/blog";
+import { helpPage } from "../i18n/pages/help";
 
 const LANGUAGE_NAME: Record<Locale, string> = {
   uz: "Uzbek",
@@ -54,42 +66,44 @@ export const GET: APIRoute = async () => {
     "",
     "## Solutions",
     "",
-    ...USE_CASE_SLUGS.map((s) => `- [${nav.solutionNames[s]}](${abs(`/solutions/${s}`, "en")})`),
+    `- [All solutions](${abs("/solutions", "en")}): ${USE_CASES_UI.en.indexMeta}`,
+    ...USE_CASE_SLUGS.map((s) => `- [${nav.solutionNames[s]}](${abs(`/solutions/${s}`, "en")}): ${USE_CASES[s].en.meta}`),
     "",
     "## Main pages",
     "",
-    ...locales.map((l) => `- [Home (${LANGUAGE_NAME[l]})](${abs("/", l)})`),
-    `- [All products](${abs("/products", "en")})`,
-    `- [Pricing](${abs("/pricing", "en")})${catalog ? `: ${d.pricing.sub}` : ""}`,
+    ...locales.map((l) => `- [Home (${LANGUAGE_NAME[l]})](${abs("/", l)}): ${HOME_META[l].description}`),
+    `- [All products](${abs("/products", "en")}): ${productsIndex.en.metaDesc}`,
+    `- [Pricing](${abs("/pricing", "en")}): ${pricingPage.en.metaDescription}`,
     `- [Download](${abs("/download", "en")}): ${d.download.sub}`,
-    `- [Contact sales](${abs("/contact-sales", "en")})`,
-    `- [Enterprise](${abs("/enterprise", "en")})`,
-    `- [Security](${abs("/security", "en")})`,
-    `- [About](${abs("/about", "en")})`,
-    `- [Compare](${abs("/compare", "en")})`,
-    `- [What's new](${abs("/whats-new", "en")})`,
-    `- [Developers](${abs("/developers", "en")})`,
-    `- [Blog](${abs("/blog", "en")})`,
+    `- [Contact sales](${abs("/contact-sales", "en")}): ${contactSalesPage.en.metaDescription}`,
+    `- [Enterprise](${abs("/enterprise", "en")}): ${enterprisePage.en.metaDescription}`,
+    `- [Security](${abs("/security", "en")}): ${securityPage.en.metaDescription}`,
+    `- [About](${abs("/about", "en")}): ${aboutPage.en.metaDescription}`,
+    `- [Compare](${abs("/compare", "en")}): ${comparePages.en.index.metaDescription}`,
+    `- [What's new](${abs("/whats-new", "en")}): ${whatsNewPage.en.metaDescription}`,
+    `- [Developers](${abs("/developers", "en")}): ${developersPage.en.metaDescription}`,
+    `- [Blog](${abs("/blog", "en")}): ${blogCopy.en.indexDescription}`,
     "",
     "## Help",
     "",
-    ...locales.map((l) => `- [Help (${LANGUAGE_NAME[l]})](${abs("/help", l)}): ${d.faq.pageSub}`),
+    ...locales.map((l) => `- [Help (${LANGUAGE_NAME[l]})](${abs("/help", l)}): ${helpPage[l].metaDescription}`),
     "",
     "## Legal",
     "",
-    `- [Privacy Policy](${abs("/privacy", "en")})`,
-    `- [Terms of Service](${abs("/terms", "en")})`,
-    ...(SITE.publicOffer ? [`- [Public Offer](${abs("/offer", "en")})`] : []),
-    `- [Delete your account](${abs("/delete-account", "en")})`,
+    `- [Privacy Policy](${abs("/privacy", "en")}): how Dicta collects, uses and stores personal data, and your rights over it.`,
+    `- [Terms of Service](${abs("/terms", "en")}): the terms for using Dicta and its free and paid plans.`,
+    ...(SITE.publicOffer
+      ? [`- [Public Offer](${abs("/offer", "en")}): the public offer agreement for buying Dicta plans in Uzbekistan.`]
+      : []),
     "",
     "## Product",
     "",
     `- [Dicta app](${APP_URL}): sign in or create an account`,
-    `- [Sign up](${APP_URL}/sign-up)`,
-    `- [Sign in](${APP_URL}/sign-in)`,
+    `- [Sign up](${APP_URL}/sign-up): create a free account`,
+    `- [Sign in](${APP_URL}/sign-in): open your meetings`,
   ];
 
-  lines.push("", "## Site", "", `- [Sitemap](${SITE.url}/sitemap-index.xml)`);
+  lines.push("", "## Site", "", `- [Sitemap](${SITE.url}/sitemap.xml): every indexable page of this site, with its last content date.`);
 
   if (catalog) {
     lines.push("", "## Plans", "");

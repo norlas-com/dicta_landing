@@ -4,6 +4,7 @@ import type { ShotName } from "../../lib/shot-names";
 import ShotStage from "./ShotStage.astro";
 import type { Crumb } from "../../lib/jsonld";
 import Breadcrumbs from "./Breadcrumbs.astro";
+import { HERO_SIZES } from "../product/hero-shots";
 
 interface Base {
   locale: Locale;
@@ -45,7 +46,7 @@ const { locale, h1, sub, shot, shotAlt, cta, secondary, crumbs, crumbsLabel } = 
           )}
         </div>
       </div>
-      <ShotStage name={shot} locale={locale} alt={shotAlt} sizes="(min-width: 1024px) 560px, 100vw" eager />
+      <ShotStage name={shot} locale={locale} alt={shotAlt} sizes={HERO_SIZES.page} eager />
     </div>
   </div>
 </section>

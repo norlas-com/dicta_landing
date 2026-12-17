@@ -140,7 +140,7 @@ Start the next meeting by checking the tasks from the previous one. It builds di
 - **Retrospective, 45–60 minutes.** What worked, what didn't, what we change.
 - **One-on-one, 20–30 minutes.** Feedback, development, the employee's questions.
 
-An example often cited in discussions about work habits: according to media reports, in 2023 Shopify's chief operating officer cancelled all recurring meetings with more than three attendees. For many teams, it was a prompt to re-examine which meetings are really needed.
+An example often cited in discussions about work habits: according to media reports, in 2023 Shopify's chief operating officer canceled all recurring meetings with more than three attendees. For many teams, it was a prompt to re-examine which meetings are really needed.
 
 ## Common mistakes
 
