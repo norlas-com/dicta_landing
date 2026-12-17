@@ -13,7 +13,7 @@ const tm = L.terms;
 const support = "info@dicta.uz";
 const legal = "legal@dicta.uz";
 // The money terms live in full in the public offer; Terms only summarizes them.
-// Only dicta.uz publishes the offer (on dicta.live /offer is a redirect back
+// Only dicta.uz publishes the offer; dicta.live points refunds to email instead (on dicta.live /offer is a redirect back
 // to these terms), so the global site names it without a link.
 const offerHref = SITE.publicOffer ? localePath("/offer", locale) : null;
 ---
@@ -42,7 +42,11 @@ const offerHref = SITE.publicOffer ? localePath("/offer", locale) : null;
     <p>{tm.renewal.body}</p>
 
     <h2>{tm.refunds.title}</h2>
-    <p>{tm.refunds.bodyBefore}{offerHref ? <a href={offerHref}>{tm.refunds.linkLabel}</a> : tm.refunds.linkLabel}{tm.refunds.bodyAfter}</p>
+    {offerHref ? (
+      <p>{tm.refunds.bodyBefore}<a href={offerHref}>{tm.refunds.linkLabel}</a>{tm.refunds.bodyAfter}</p>
+    ) : (
+      <p>{tm.refunds.noOfferBefore}<a href="mailto:info@dicta.uz" dir="ltr">info@dicta.uz</a>.</p>
+    )}
 
     <h2>{tm.taxes.title}</h2>
     <p>{tm.taxes.body}</p>

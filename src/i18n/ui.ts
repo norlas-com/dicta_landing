@@ -547,6 +547,8 @@ const en = {
           "We do not refund payments for a service that has already been provided, including the unused part of a period if you stop using Dicta early. The free plan lets you evaluate the service in full before you pay. A refund is made only for a duplicate or erroneous charge, or where a plan was paid for but never activated. The procedure for requesting one is set out in the ",
         linkLabel: "Public Offer",
         bodyAfter: ".",
+        noOfferBefore:
+          "We do not refund payments for a service that has already been provided, including the unused part of a period if you stop using Dicta early. The free plan lets you evaluate the service in full before you pay. A refund is made only for a duplicate or erroneous charge, or where a plan was paid for but never activated. To request a refund, write to ",
       },
       taxes: {
         title: "Taxes and receipts",
@@ -1249,6 +1251,8 @@ const ru: typeof en = {
           "Мы не возвращаем деньги за уже оказанную услугу, в том числе за неиспользованную часть периода, если вы прекращаете пользоваться Dicta раньше срока. Бесплатный тариф позволяет полноценно оценить сервис до оплаты. Возврат производится только при повторном или ошибочном списании, а также если тариф был оплачен, но так и не активирован. Порядок обращения описан в ",
         linkLabel: "Публичной оферте",
         bodyAfter: ".",
+        noOfferBefore:
+          "Мы не возвращаем деньги за уже оказанную услугу, в том числе за неиспользованную часть периода, если вы прекращаете пользоваться Dicta раньше срока. Бесплатный тариф позволяет полноценно оценить сервис до оплаты. Возврат производится только при повторном или ошибочном списании, а также если тариф был оплачен, но так и не активирован. Чтобы запросить возврат, напишите на ",
       },
       taxes: {
         title: "Налоги и чеки",
@@ -1952,6 +1956,8 @@ const uz: typeof en = {
           "Amalda koʻrsatilgan xizmat uchun toʻlangan pulni qaytarmaymiz — shu jumladan Dicta-dan muddatidan oldin voz kechsangiz, muddatning ishlatilmagan qismini ham. Bepul tarif toʻlovdan oldin xizmatni toʻliq baholash imkonini beradi. Pul faqat takroriy yoki xato yechib olinganda hamda tarif toʻlangan boʻlsa-yu faollashtirilmagan boʻlsa qaytariladi. Murojaat tartibi ",
         linkLabel: "Ommaviy ofertada",
         bodyAfter: " keltirilgan.",
+        noOfferBefore:
+          "Amalda koʻrsatilgan xizmat uchun toʻlangan pulni qaytarmaymiz — shu jumladan Dicta-dan muddatidan oldin voz kechsangiz, muddatning ishlatilmagan qismini ham. Bepul tarif toʻlovdan oldin xizmatni toʻliq baholash imkonini beradi. Pul faqat takroriy yoki xato yechib olinganda hamda tarif toʻlangan boʻlsa-yu faollashtirilmagan boʻlsa qaytariladi. Pulni qaytarishni soʻrash uchun yozing: ",
       },
       taxes: {
         title: "Soliqlar va cheklar",
@@ -2663,6 +2669,8 @@ const ar: typeof en = {
           "لا نرد المبالغ المدفوعة مقابل خدمة قُدِّمت بالفعل، بما في ذلك الجزء غير المستخدم من المدة إن توقفت عن استخدام Dicta مبكرًا. وتتيح لك الباقة المجانية تقييم الخدمة بالكامل قبل الدفع. ولا يتم الاسترداد إلا في حالة خصم مكرر أو خاطئ، أو عند دفع قيمة باقة لم تُفعَّل قط. وإجراءات طلب الاسترداد مبينة في ",
         linkLabel: "العرض العام",
         bodyAfter: ".",
+        noOfferBefore:
+          "لا نرد المبالغ المدفوعة مقابل خدمة قُدِّمت بالفعل، بما في ذلك الجزء غير المستخدم من المدة إن توقفت عن استخدام Dicta مبكرًا. وتتيح لك الباقة المجانية تقييم الخدمة بالكامل قبل الدفع. ولا يتم الاسترداد إلا في حالة خصم مكرر أو خاطئ، أو عند دفع قيمة باقة لم تُفعَّل قط. لطلب الاسترداد، راسلنا على ",
       },
       taxes: {
         title: "الضرائب والإيصالات",

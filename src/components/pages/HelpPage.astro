@@ -1,4 +1,5 @@
 ---
+import { SITE } from "../../../site.config.mjs";
 import type { Locale } from "../../i18n/locales";
 import { localePath } from "../../i18n/utils";
 import { helpPage } from "../../i18n/pages/help";
@@ -30,7 +31,8 @@ const shared = (keys: FaqKey[]): FaqItem[] =>
 const own = (key: keyof typeof c.extra, more?: FaqItem["more"]): FaqItem => ({
   key: key as unknown as FaqKey,
   q: c.extra[key].q,
-  a: c.extra[key].a,
+  // dicta.live publishes no public offer, so its answers must not point to one.
+  a: (!SITE.publicOffer && c.extra[key].aNoOffer) || c.extra[key].a,
   more,
 });
 

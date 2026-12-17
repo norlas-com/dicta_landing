@@ -14,7 +14,7 @@ export interface HelpPageCopy {
   sub: string;
   groups: Record<"account" | "billing" | "recording" | "privacy", HelpGroupCopy>;
   /** Entries written for this page. */
-  extra: Record<"outside" | "refund" | "contract" | "delete", { q: string; a: string }>;
+  extra: Record<"outside" | "refund" | "contract" | "delete", { q: string; a: string; aNoOffer?: string }>;
   deleteMore: string;
   cta: { title: string; body: string; label: string; secondary: string };
 }
@@ -40,6 +40,7 @@ export const helpPage: Record<Locale, HelpPageCopy> = {
       refund: {
         q: "Can I get a refund?",
         a: "A refund is made only for a duplicate or erroneous charge, or where a plan was paid for but never activated. The free plan lets you try the service in full before you pay. The full procedure is in the public offer.",
+        aNoOffer: "A refund is made only for a duplicate or erroneous charge, or where a plan was paid for but never activated. The free plan lets you try the service in full before you pay. To request one, write to info@dicta.uz.",
       },
       contract: {
         q: "My company needs a contract. What do I do?",
@@ -78,6 +79,7 @@ export const helpPage: Record<Locale, HelpPageCopy> = {
       refund: {
         q: "Pulni qaytarib olish mumkinmi?",
         a: "Pul faqat takroriy yoki xato yechilgan toʻlov uchun, yoki reja toʻlangan-u, faollashmagan boʻlsa qaytariladi. Bepul reja toʻlovdan oldin xizmatni toʻliq sinab koʻrish imkonini beradi. Tartib ommaviy oferta matnida bayon etilgan.",
+        aNoOffer: "Pul faqat takroriy yoki xato yechilgan toʻlov uchun, yoki reja toʻlangan-u, faollashmagan boʻlsa qaytariladi. Bepul reja toʻlovdan oldin xizmatni toʻliq sinab koʻrish imkonini beradi. Qaytarishni soʻrash uchun info@dicta.uz manziliga yozing.",
       },
       contract: {
         q: "Kompaniyamizga shartnoma kerak. Nima qilish kerak?",
@@ -116,6 +118,7 @@ export const helpPage: Record<Locale, HelpPageCopy> = {
       refund: {
         q: "Можно ли вернуть деньги?",
         a: "Возврат делается только за повторное или ошибочное списание либо если тариф оплачен, но не активирован. Бесплатный тариф позволяет полностью попробовать сервис до оплаты. Порядок возврата описан в публичной оферте.",
+        aNoOffer: "Возврат делается только за повторное или ошибочное списание либо если тариф оплачен, но не активирован. Бесплатный тариф позволяет полностью попробовать сервис до оплаты. Чтобы запросить возврат, напишите на info@dicta.uz.",
       },
       contract: {
         q: "Нашей компании нужен договор. Что делать?",
@@ -154,6 +157,7 @@ export const helpPage: Record<Locale, HelpPageCopy> = {
       refund: {
         q: "هل يمكنني استرداد المبلغ؟",
         a: "يُردّ المبلغ فقط عن الخصم المكرر أو الخاطئ، أو إذا دُفعت قيمة باقة ولم تُفعَّل. وتتيح لك الباقة المجانية تجربة الخدمة كاملة قبل الدفع. وتفاصيل الإجراء في العرض العام.",
+        aNoOffer: "يُردّ المبلغ فقط عن الخصم المكرر أو الخاطئ، أو إذا دُفعت قيمة باقة ولم تُفعَّل. وتتيح لك الباقة المجانية تجربة الخدمة كاملة قبل الدفع. لطلب الاسترداد، راسلنا على info@dicta.uz.",
       },
       contract: {
         q: "شركتنا تحتاج إلى عقد. ماذا أفعل؟",
