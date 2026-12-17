@@ -197,7 +197,11 @@ body {
 }
 
 html {
+  /* The site header is sticky (h-16 plus its 1px border). Anything pinned
+     below it, and every in-page anchor jump, clears it by this much. */
+  --header-h: calc(4rem + 1px);
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 .font-display {
