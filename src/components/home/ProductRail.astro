@@ -26,7 +26,7 @@ const watchLabels = locale === "ar" ? { ...HOME.en.crops, lang: "en" } : { ...c.
 ---
 
 <section class="pt-6 pb-16 sm:pb-20" aria-labelledby="rail-title">
-  <div class="mx-auto flex max-w-7xl items-end justify-between gap-4 px-6 pb-5">
+  <div class="flex items-end justify-between gap-4 px-4 pb-5 sm:px-6">
     <h2 id="rail-title" class="font-display text-xl font-semibold text-foreground sm:text-[1.375rem]">{c.rail.title}</h2>
     <div class="flex items-center gap-2">
       <a
@@ -48,7 +48,7 @@ const watchLabels = locale === "ar" ? { ...HOME.en.crops, lang: "en" } : { ...c.
     </div>
   </div>
 
-  <div class="mx-auto max-w-7xl px-6">
+  <div class="px-4 sm:px-6">
   <ul id="product-rail" data-product-rail class="product-rail flex snap-x snap-mandatory gap-4 overflow-x-auto pt-1 pb-3">
     {
       cards.map((card, i) => {
@@ -172,8 +172,8 @@ const watchLabels = locale === "ar" ? { ...HOME.en.crops, lang: "en" } : { ...c.
 </section>
 
 <style>
-  /* The row sits inside the page container, so both edges line up with
-     the header and the headline. Cards are sized so a whole number fit:
+  /* The row runs the full width of the screen with the same small gap on
+     both edges. Cards are sized so a whole number fit: 5 on wide screens,
      4 on desktop, 3 on tablets, 2 on small tablets, one and a peek on phones. */
   .product-rail {
     scrollbar-width: none;
@@ -189,6 +189,9 @@ const watchLabels = locale === "ar" ? { ...HOME.en.crops, lang: "en" } : { ...c.
   }
   @media (min-width: 1200px) {
     .rail-card { width: calc((100% - 3rem) / 4); }
+  }
+  @media (min-width: 1600px) {
+    .rail-card { width: calc((100% - 4rem) / 5); }
   }
   .product-rail::-webkit-scrollbar {
     display: none;
