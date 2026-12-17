@@ -17,7 +17,7 @@ faq:
   - q: "Vebinarga qatnashish uchun roʻyxatdan oʻtish kerakmi?"
     a: "Buni boshlovchi hal qiladi. Dictada roʻyxatdan oʻtishni yoqsangiz, ishtirokchi ism va emailini kiritadi, xohlasangiz email bir martalik kod bilan tasdiqlanadi. Dicta akkaunti talab qilinmaydi."
   - q: "Dictada nechta kishi bilan vebinar oʻtkazish mumkin?"
-    a: "Taxminan 600 ishtirokchigacha."
+    a: "50 dan 500 tagacha ishtirokchi, soʻrov boʻyicha undan ham koʻp."
   - q: "Vebinar yozib olinadimi va matnga aylanadimi?"
     a: "Ha. Yozib olishni yoqsangiz, Dicta sessiyaning yozuvi, transkripsiyasi va AI xulosasini tayyorlaydi."
 ---
@@ -31,22 +31,22 @@ Vebinar odatda onlayn darslar, mahsulot taqdimotlari, mutaxassislar bilan ochiq 
 ## Vebinar va oddiy uchrashuv: farqi nimada
 
 - **Vebinar** katta auditoriya uchun: asosan boshlovchi gapiradi, koʻpchilik tinglaydi va savol beradi.
-- **Onlayn uchrashuv** kichik guruh uchun: hamma suhbatda faol qatnashadi. Dictada buning uchun [uchrashuv xonasi](/features/meeting-room/) bor.
+- **Onlayn uchrashuv** kichik guruh uchun: hamma suhbatda faol qatnashadi. Dictada buning uchun [uchrashuv xonasi](/products/meetings/) bor.
 - **Yozib olingan video dars** keyinroq koʻriladi, vebinarda esa savolga shu zahoti javob olish mumkin.
 
 ## Dicta nima va vebinarda qanday yordam beradi
 
 **Dicta** — uchrashuvlar va vebinarlar uchun platforma: u sessiyani yozib oladi, matnga aylantiradi va AI xulosa tayyorlaydi. Vebinarlar uchun Dictada:
 
-- **taxminan 600 ishtirokchigacha** joy bor;
+- **50 dan 500 tagacha ishtirokchi** uchun joy bor, soʻrov boʻyicha undan ham koʻp;
 - ishtirokchilar **brauzer yoki ilovalardan** kiradi (macOS, Windows, iOS va Android), Dicta akkauntisiz;
 - efir davomida **chat, moderatsiyali savol-javob, soʻrovnomalar va qoʻl koʻtarish** ishlaydi;
 - roʻyxatdan oʻtganlarga **eslatmalar** oʻzi yuboriladi: bir kun oldin, bir soat oldin va boshlanganda;
-- sessiyaning **yozuvi, [transkripsiyasi](/features/transcription/) va [AI xulosasi](/features/ai-summary/)** olinadi;
+- sessiyaning **yozuvi, [transkripsiyasi](/products/transcribe/) va [AI xulosasi](/ai/summaries/)** olinadi;
 - natijani **matn orqali qidirish** yoki **AI chatda savol berish** mumkin;
 - transkripsiya **oʻzbek, rus va ingliz** tillarida ishlaydi.
 
-[Dictada vebinarlar haqida batafsil →](/features/webinars/)
+[Dictada vebinarlar haqida batafsil →](/products/webinars/)
 
 ## Vebinarni qanday oʻtkazish kerak
 
@@ -73,14 +73,14 @@ Internetga ulangan qurilma. Ishtirokchiga odatda faqat havola kerak: Dictada akk
 Buni boshlovchi hal qiladi. Dictada roʻyxatdan oʻtishni yoqsangiz, ishtirokchi ism va emailini kiritadi, xohlasangiz email bir martalik kod bilan tasdiqlanadi. Dicta akkaunti talab qilinmaydi.
 
 **Dictada nechta kishi bilan vebinar oʻtkazish mumkin?**
-Taxminan 600 ishtirokchigacha.
+50 dan 500 tagacha ishtirokchi, soʻrov boʻyicha undan ham koʻp.
 
 **Vebinar yozib olinadimi va matnga aylanadimi?**
 Ha. Yozib olishni yoqsangiz, Dicta sessiyaning yozuvi, transkripsiyasi va AI xulosasini tayyorlaydi.
 
 ## Navbatdagi vebinaringizni Dictada oʻtkazing
 
-Taxminan 600 ishtirokchigacha, savol-javob va soʻrovnomalar bilan, yozuv, transkripsiya va AI xulosa bilan, oʻzbek, rus va ingliz tillarida.
+50 dan 500 tagacha ishtirokchi (soʻrov boʻyicha undan ham koʻp), savol-javob va soʻrovnomalar bilan, yozuv, transkripsiya va AI xulosa bilan, oʻzbek, rus va ingliz tillarida.
 
 Hozir har bir vebinarga **10% chegirma**: toʻlovda avtomatik qoʻllanadi.
 

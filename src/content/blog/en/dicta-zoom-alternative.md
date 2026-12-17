@@ -17,7 +17,7 @@ Let's look at how they differ and who each one suits.
 
 ## What they have in common
 
-With Dicta you can hold online meetings right in the browser or in the apps. Guests join via a link, with no separate accounts and no software to install. Apps are available for macOS, Windows, iOS and Android. For larger events there are webinars for up to about 600 participants.
+With Dicta you can hold online meetings right in the browser or in the apps. Guests join via a link, with no separate accounts and no software to install. Apps are available for macOS, Windows, iOS and Android. For larger events there are webinars for 50 to 500 participants, more on request.
 
 So Dicta covers the basic job of getting people together for an online meeting.
 
@@ -55,7 +55,7 @@ So you can use Dicta both as a standalone meeting platform and as a "memory laye
 - **Offline recording.** Recording from your phone with speaker separation, including a roundtable mode.
 - **Upload recordings.** Transcript and summary from audio and video files.
 - **Desktop app.** macOS and Windows: records a meeting on your computer.
-- **Webinars.** Up to about 600 participants.
+- **Webinars.** For 50 to 500 participants, more on request.
 - **AI chat.** Questions about your past meetings.
 - **Tasks and integrations.** Tasks, export to task managers, and summaries in Telegram.
 
@@ -72,3 +72,5 @@ So you can use Dicta both as a standalone meeting platform and as a "memory laye
 Sign up, hold a meeting in Dicta or send the bot to your Zoom call, and see what the result looks like: transcript, summary, tasks.
 
 **[Start for free →](https://meet.dicta.uz/sign-up)**
+
+See Dicta and Zoom [side by side in a table](/en/compare/zoom/).

@@ -1,0 +1,35 @@
+---
+import type { Locale } from "../../i18n/locales";
+import { PRODUCTS, productRoute, type PageKey } from "../../lib/products";
+import { NAV } from "../../i18n/pages/nav";
+import { localePath } from "../../i18n/utils";
+import ProductIcon from "./ProductIcon.astro";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  keys: PageKey[];
+}
+const { locale, title, keys } = Astro.props;
+const items = NAV[locale].items;
+const cards = keys.map((k) => ({ key: k, icon: PRODUCTS.find((p) => p.key === k)!.icon, ...items[k], href: localePath(productRoute(k), locale) }));
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{title}</h2>
+    <ul class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        cards.map((c) => (
+          <li>
+            <a href={c.href} class="flex h-full min-h-[44px] flex-col gap-3 rounded-card border border-border bg-surface p-5 hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <ProductIcon name={c.icon} class="text-accent" />
+              <span class="font-display text-lg font-semibold tracking-[-0.02em] text-foreground">{c.name}</span>
+              <span class="leading-relaxed text-muted">{c.line}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

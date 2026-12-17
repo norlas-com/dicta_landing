@@ -1,0 +1,63 @@
+---
+// Footer social row. Renders only the networks whose URL is set in
+// SOCIAL_LINKS, and nothing at all (no heading, no empty row) when none is.
+import type { Locale } from "../../i18n/locales";
+import { NAV, SOCIAL_LINKS, type SocialKey } from "../../i18n/pages/nav";
+
+interface Props {
+  locale: Locale;
+  links?: Partial<Record<SocialKey, string>>;
+  class?: string;
+}
+const { locale, links = SOCIAL_LINKS, class: className } = Astro.props;
+const n = NAV[locale];
+
+const NETWORKS: { key: SocialKey; name: string; icon: string }[] = [
+  {
+    key: "telegram",
+    name: "Telegram",
+    icon: '<path fill="currentColor" d="M21.4 4.2 2.9 11.3c-1 .4-1 1.6 0 1.9l4.5 1.4 1.7 5.4c.2.7 1.1.9 1.6.4l2.5-2.4 4.6 3.4c.6.4 1.5.1 1.6-.6L22.6 5.5c.2-.9-.5-1.6-1.2-1.3ZM10 14.6l7.6-6.7-6 7.6-.3 2.7Z"/>',
+  },
+  {
+    key: "instagram",
+    name: "Instagram",
+    icon: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/>',
+  },
+  {
+    key: "facebook",
+    name: "Facebook",
+    icon: '<path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21Z"/>',
+  },
+  {
+    key: "youtube",
+    name: "YouTube",
+    icon: '<path fill="currentColor" d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3Z"/>',
+  },
+];
+const shown = NETWORKS.filter((s) => (links[s.key] ?? "").trim() !== "");
+---
+
+{
+  shown.length > 0 && (
+    <div data-social-links class:list={["flex flex-wrap items-center justify-between gap-4", className]}>
+      <p class="text-[15px] text-muted">{n.followUs}</p>
+      <ul class="flex gap-2.5">
+        {shown.map((s) => (
+          <li>
+            <a
+              href={links[s.key]}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={n.socialOn.replace("{name}", s.name)}
+              data-analytics-event="outbound_click"
+              data-analytics-url={s.key}
+              class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-border bg-surface text-foreground-soft hover:text-accent hover:border-accent/40 transition-colors"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" set:html={s.icon} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

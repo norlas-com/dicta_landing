@@ -1,0 +1,116 @@
+---
+import type { Locale } from "../../i18n/locales";
+import { appUrl, localePath } from "../../i18n/utils";
+import { faqJsonLd } from "../../lib/faq";
+import { breadcrumbJsonLd } from "../../lib/jsonld";
+import { USE_CASES, USE_CASE_SLUGS, UI, type UseCaseSlug } from "../../i18n/pages/use-cases";
+import { EXTRA_FAQ, SOLUTION_PRODUCTS, SOLUTIONS } from "../../i18n/pages/solutions";
+import { docCopy } from "../../i18n/pages/doc";
+import { NAV } from "../../i18n/pages/nav";
+import { USE_CASE_READING } from "../../lib/related-reading";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import DocHero from "../doc/DocHero.astro";
+import StepList from "../kit/StepList.astro";
+import BenefitGrid from "../kit/BenefitGrid.astro";
+import FaqBlock from "../kit/FaqBlock.astro";
+import ProductChips from "../company/ProductChips.astro";
+import { SOLUTION_BODY, SOLUTION_START } from "../../i18n/pages/solution-body";
+import RelatedReading from "../RelatedReading.astro";
+import ActionLink from "../company/ActionLink.astro";
+import CtaBand from "../company/CtaBand.astro";
+
+interface Props {
+  locale: Locale;
+  slug: UseCaseSlug;
+}
+const { locale, slug } = Astro.props;
+const u = UI[locale];
+const s = SOLUTIONS[locale];
+const d = docCopy[locale];
+const c = USE_CASES[slug][locale];
+const body = SOLUTION_BODY[slug][locale];
+const path = `/solutions/${slug}`;
+
+const faqItems = [...c.faq, ...EXTRA_FAQ[slug][locale]];
+const crumbs = [
+  { name: d.home, path: "/" },
+  { name: NAV[locale].solutions, path: "/solutions" },
+  { name: c.name, path },
+];
+const jsonLd = [faqJsonLd(faqItems), breadcrumbJsonLd(crumbs, locale)];
+const others = USE_CASE_SLUGS.filter((x) => x !== slug);
+const signup = (where: string) => ({ "data-analytics-event": "signup_start_click", "data-analytics-location": `use_case_${slug}_${where}` });
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+---
+
+<Layout title={`${c.title} | Dicta`} description={c.meta} locale={locale} path={path} jsonLd={jsonLd}>
+  <Header locale={locale} path={path} />
+  <div class="flex-1" data-doc>
+    <DocHero locale={locale} crumbs={crumbs} h1={c.h1} sub={c.sub}>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <ActionLink href={appUrl("/sign-up")} attrs={signup("hero")}>{u.ctaPrimary}</ActionLink>
+        <ActionLink href={localePath("/pricing", locale)} variant="secondary">{u.ctaPricing}</ActionLink>
+      </div>
+    </DocHero>
+
+    <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="problem-title">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-sm font-medium text-accent">{u.problemKicker}</p>
+        <h2 id="problem-title" class:list={["mt-3", h2]}>{c.problemTitle}</h2>
+        <div class="mt-5 grid gap-4 leading-relaxed text-muted">
+          {c.problem.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="fit-title">
+      <div class="mx-auto max-w-3xl">
+        <h2 id="fit-title" class={h2}>{s.whoTitle}</h2>
+        <p class="mt-4 leading-relaxed text-muted">{body.intro}</p>
+      </div>
+    </section>
+
+    <StepList title={c.stepsTitle} steps={c.steps} />
+    <BenefitGrid title={u.featuresTitle} items={body.benefits} />
+    <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="start-title">
+      <div class="mx-auto max-w-3xl">
+        <h2 id="start-title" class={h2}>{s.startTitle}</h2>
+        <p class="mt-4 leading-relaxed text-muted">{SOLUTION_START[slug][locale]}</p>
+      </div>
+    </section>
+
+    <ProductChips locale={locale} title={s.productsTitle} keys={SOLUTION_PRODUCTS[slug]} />
+    <FaqBlock title={u.faqTitle} items={faqItems} analyticsPrefix={`solution_${slug}`} />
+    <RelatedReading locale={locale} keys={USE_CASE_READING[slug]} class="pt-4 pb-6" />
+
+    <CtaBand
+      title={u.ctaTitle}
+      body={u.ctaSub}
+      cta={{ label: u.ctaPrimary, href: appUrl("/sign-up"), attrs: signup("cta") }}
+      secondary={{ label: u.ctaPricing, href: localePath("/pricing", locale) }}
+    />
+
+    <nav aria-label={u.othersTitle} class="px-6 lg:px-10 pb-14">
+      <div class="mx-auto max-w-6xl">
+        <h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{u.othersTitle}</h2>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          {
+            others.map((o) => (
+              <li>
+                <a
+                  href={localePath(`/solutions/${o}`, locale)}
+                  class="inline-flex min-h-[44px] items-center rounded-pill border border-border bg-surface px-4 text-sm font-medium text-foreground hover:border-border-strong hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {USE_CASES[o][locale].name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <Footer locale={locale} path={path} />
+</Layout>

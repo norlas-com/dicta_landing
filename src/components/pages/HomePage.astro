@@ -1,30 +1,39 @@
 ---
+// The product-led home page (spec §7): announcement, hero, product rail,
+// customer logos, Dicta AI, team tabs, languages, testimonials (hidden while
+// empty), security, apps, FAQ and the closing band.
 import type { Locale } from "../../i18n/ui";
-import { t } from "../../i18n/utils";
+import { t, localePath } from "../../i18n/utils";
 import { fetchCatalog } from "../../lib/catalog";
-import { fetchStats } from "../../lib/stats";
 import { faqItems, faqJsonLd, FAQ_HOME_KEYS } from "../../lib/faq";
 import { APP_STORE_URL, PLAY_STORE_URL } from "../../lib/appLinks";
+import { railCards } from "../../lib/home-rail";
 import { HOME_META } from "../../i18n/pages/home-meta";
 import Layout from "../../layouts/Layout.astro";
-import Header from "../Header.astro";
-import MeetingHero from "../home/MeetingHero.astro";
-import Stats from "../Stats.astro";
-import MeetingScenes from "../home/MeetingScenes.astro";
-import SceneAudiences from "../home/SceneAudiences.astro";
-import Pricing from "../Pricing.astro";
-import Faq from "../Faq.astro";
-import Contact from "../Contact.astro";
-import ClosingStage from "../home/ClosingStage.astro";
-import Footer from "../Footer.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import FaqBlock from "../kit/FaqBlock.astro";
+import AnnouncementBar from "../home/AnnouncementBar.astro";
+import HomeHero from "../home/HomeHero.astro";
+import ProductRail from "../home/ProductRail.astro";
+import LogoStrip from "../home/LogoStrip.astro";
+import FeaturedAi from "../home/FeaturedAi.astro";
+import PlatformTabs from "../home/PlatformTabs.astro";
+import LanguageSection from "../home/LanguageSection.astro";
+import Testimonials from "../home/Testimonials.astro";
+import SecurityBand from "../home/SecurityBand.astro";
+import AppsBand from "../home/AppsBand.astro";
+import ClosingBand from "../home/ClosingBand.astro";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const d = t(locale);
-const [catalog, stats] = await Promise.all([fetchCatalog(), fetchStats()]);
+const [catalog, cards] = await Promise.all([fetchCatalog(), railCards(locale)]);
 const faq = faqItems(locale, catalog, FAQ_HOME_KEYS);
+const lead = cards[0].visual;
+const preloadImage = "src" in lead ? lead.src : undefined;
 
 const { title, description } = HOME_META[locale];
 
@@ -34,7 +43,7 @@ const jsonLd = [
     "@type": "SoftwareApplication",
     name: "Dicta",
     applicationCategory: "BusinessApplication",
-    operatingSystem: "Web, macOS, Windows, iOS, Android",
+    operatingSystem: "Web, macOS, Windows, iOS, Android, watchOS",
     description,
     // Store listings, so search engines can associate the apps with the brand.
     // The per-platform MobileApplication entries with downloadUrl live on
@@ -53,17 +62,32 @@ const jsonLd = [
 ];
 ---
 
-<Layout title={title} description={description} locale={locale} path="/" jsonLd={jsonLd} visitTopic="home">
+<Layout title={title} description={description} locale={locale} path="/" jsonLd={jsonLd} preloadImage={preloadImage}>
+  <AnnouncementBar locale={locale} />
   <Header locale={locale} path="/" />
-  <MeetingHero locale={locale} />
-  {/* Stats keeps its place right after the hero: its H2 ("So far") is the
-      page's second heading, and the heading order must not change. */}
-  <Stats locale={locale} stats={stats} />
-  <MeetingScenes locale={locale} />
-  <SceneAudiences locale={locale} />
-  {catalog && <Pricing locale={locale} catalog={catalog} />}
-  <Faq locale={locale} items={faq} home />
-  <Contact locale={locale} />
-  <ClosingStage locale={locale} />
-  <Footer locale={locale} />
+  <div class="flex-1">
+    <HomeHero locale={locale} />
+    <ProductRail locale={locale} cards={cards} />
+    <LogoStrip locale={locale} />
+    <FeaturedAi locale={locale} />
+    <PlatformTabs locale={locale} />
+    <LanguageSection locale={locale} />
+    <Testimonials locale={locale} />
+    <SecurityBand locale={locale} />
+    <AppsBand locale={locale} />
+    <FaqBlock title={`${d.faq.headingPre} ${d.faq.headingAccent}`} items={faq} analyticsPrefix="home" />
+    <p class="mx-auto -mt-4 mb-6 w-full max-w-3xl px-6 sm:-mt-6 lg:px-10">
+      <a
+        href={localePath("/help", locale)}
+        data-analytics-event="nav_clicked"
+        data-analytics-item="faq_all"
+        class="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-accent hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        {d.faq.allLabel}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="rtl:-scale-x-100"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </p>
+    <ClosingBand locale={locale} />
+  </div>
+  <Footer locale={locale} path="/" />
 </Layout>

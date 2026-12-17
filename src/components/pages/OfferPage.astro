@@ -1,9 +1,7 @@
 ---
 import type { Locale } from "../../i18n/ui";
 import { t, localePath } from "../../i18n/utils";
-import Layout from "../../layouts/Layout.astro";
-import Header from "../Header.astro";
-import Footer from "../Footer.astro";
+import LegalLayout from "../doc/LegalLayout.astro";
 
 interface Props {
   locale: Locale;
@@ -18,19 +16,9 @@ const legal = "legal@dicta.uz";
 const home = localePath("/", locale);
 const pricingHref = `${home === "/" ? "" : home}/#pricing`;
 const privacyHref = localePath("/privacy", locale);
-const prose = "legal-prose max-w-3xl w-full mx-auto px-6 py-16 space-y-6";
 ---
 
-<Layout
-  title={`${L.offerTitle} — Dicta`}
-  description={o.intro}
-  locale={locale}
-  path="/offer"
->
-  <Header locale={locale} path="/offer" />
-  <article class={prose}>
-    <h1>{L.offerTitle}</h1>
-    <p class="legal-date meeting-label">{L.offerUpdated}</p>
+<LegalLayout locale={locale} path="/offer" title={L.offerTitle} updated={L.offerUpdated} description={o.intro}>
 
     <p>{o.intro}</p>
 
@@ -150,6 +138,4 @@ const prose = "legal-prose max-w-3xl w-full mx-auto px-6 py-16 space-y-6";
     <p>{o.law.claimsBefore}<a href={`mailto:${legal}`}>{legal}</a>{o.law.claimsAfter}</p>
     <p>{o.law.court}</p>
     <p>{o.law.languages}</p>
-  </article>
-  <Footer locale={locale} />
-</Layout>
+</LegalLayout>

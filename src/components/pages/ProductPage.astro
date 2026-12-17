@@ -1,0 +1,120 @@
+---
+// One template for every /products/<slug>/ page. Composition: breadcrumbs and
+// hero, then the page's sections in copy order (`signature` renders the
+// component registered for the page below), FAQ, related products, closing CTA.
+import { SITE } from "../../../site.config.mjs";
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/utils";
+import { PRODUCTS, productRoute, type PageKey } from "../../lib/products";
+import { PRODUCT_COPY } from "../../i18n/pages/products";
+import { productUi } from "../../i18n/pages/products/ui";
+import { NAV } from "../../i18n/pages/nav";
+import { docCopy } from "../../i18n/pages/doc";
+import { resolveCta } from "../../lib/cta";
+import { faqJsonLd } from "../../lib/faq";
+import { absoluteUrl, breadcrumbJsonLd } from "../../lib/jsonld";
+import { pickShot } from "../../lib/product-shots";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import PageHero from "../kit/PageHero.astro";
+import FeatureRow from "../kit/FeatureRow.astro";
+import StepList from "../kit/StepList.astro";
+import BenefitGrid from "../kit/BenefitGrid.astro";
+import FaqBlock from "../kit/FaqBlock.astro";
+import RelatedProducts from "../kit/RelatedProducts.astro";
+import FinalCta from "../kit/FinalCta.astro";
+import RelatedReading from "../RelatedReading.astro";
+import { PRODUCT_READING } from "../../lib/related-reading";
+import { HEROES, SIGNATURES } from "../product/registry";
+
+interface Props {
+  locale: Locale;
+  key: PageKey;
+}
+const { locale, key } = Astro.props;
+const mod = PRODUCT_COPY[key];
+if (!mod) throw new Error(`no product copy registered for "${key}"`);
+const c = mod[locale];
+const entry = PRODUCTS.find((p) => p.key === key)!;
+const nav = NAV[locale];
+const d = docCopy[locale];
+const ui = productUi[locale];
+const path = productRoute(key).replace(/\/$/, "");
+
+const Hero = HEROES[key];
+const sig = SIGNATURES[key];
+
+// AI pages sit under Dicta AI (/ai/), every other page under Products.
+const isAi = key === "ai" || key.startsWith("ai/");
+const crumbs = [
+  { name: d.home, path: "/" },
+  isAi ? { name: nav.items.ai.name, path: "/ai" } : { name: nav.products, path: "/products" },
+  ...(key === "ai" ? [] : [{ name: nav.items[key].name, path }]),
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: key === "ai" ? nav.items.ai.name : `Dicta ${nav.items[key].name}`,
+    description: c.metaDesc,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: entry.os,
+    inLanguage: locale,
+    url: absoluteUrl(path, locale),
+    ...(entry.paidOnly ? {} : { offers: { "@type": "Offer", price: "0", priceCurrency: SITE.id === "uz" ? "UZS" : "USD" } }),
+  },
+  breadcrumbJsonLd(crumbs, locale),
+  faqJsonLd(c.faq),
+];
+
+const contact = localePath("/contact-sales", locale);
+const locKey = key.replace("/", "-");
+const heroCta = { label: c.heroCta.label, href: resolveCta(c.heroCta.href, locale), analytics: "cta_clicked", location: `product_${locKey}_hero` };
+const heroSecondary = { label: nav.contactSales, href: contact };
+const finalSecondary = c.final?.secondary
+  ? { label: c.final.secondary.label, href: localePath(productRoute(c.final.secondary.to), locale) }
+  : { label: nav.contactSales, href: contact };
+const final = c.final ?? { title: c.h1, body: c.sub };
+---
+
+<Layout title={`${c.metaTitle} | Dicta`} description={c.metaDesc} locale={locale} path={path} jsonLd={jsonLd}>
+  <Header locale={locale} path={path} />
+  <div class="flex-1" data-doc data-product={key}>
+    {
+      Hero ? (
+        <Hero locale={locale} copy={c} crumbs={crumbs} crumbsLabel={d.crumbsLabel} cta={heroCta} secondary={heroSecondary} />
+      ) : (
+        <PageHero
+          locale={locale}
+          h1={c.h1}
+          sub={c.sub}
+          shot={pickShot(c.heroShot!, locale)}
+          shotAlt={c.heroShotAlt}
+          cta={heroCta}
+          secondary={heroSecondary}
+          crumbs={crumbs}
+          crumbsLabel={d.crumbsLabel}
+        />
+      )
+    }
+    {
+      c.sections.map((s) => {
+        if (s.kind === "signature") return sig ? <sig.Component {...sig.props(c.signature, locale)} /> : null;
+        if (s.kind === "featureRow") return <FeatureRow locale={locale} title={s.title} body={s.body} points={s.points} shot={pickShot(s.shot, locale)} shotAlt={s.shotAlt} flip={s.flip} />;
+        if (s.kind === "steps") return <StepList title={s.title} steps={s.steps} />;
+        return <BenefitGrid title={s.title} items={s.items} cols={s.items.length === 4 ? 4 : 3} />;
+      })
+    }
+    <FaqBlock title={ui.faqTitle} items={c.faq} analyticsPrefix={`product_${key}`} />
+    <RelatedProducts locale={locale} title={ui.relatedTitle} keys={entry.related} />
+    {PRODUCT_READING[key] && <RelatedReading locale={locale} keys={PRODUCT_READING[key]} class="py-10 sm:py-14" />}
+    <FinalCta
+      title={final.title}
+      body={final.body}
+      cta={{ label: c.heroCta.label, href: heroCta.href, analytics: "cta_clicked", location: `product_${locKey}_footer` }}
+      secondary={finalSecondary}
+    />
+  </div>
+  <Footer locale={locale} path={path} />
+</Layout>

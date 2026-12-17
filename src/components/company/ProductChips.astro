@@ -1,0 +1,38 @@
+---
+// Links to product pages by name only (the one-line descriptions live in the
+// menus), so product lines do not repeat on every page.
+import type { Locale } from "../../i18n/locales";
+import { PRODUCTS, productRoute, type PageKey } from "../../lib/products";
+import { NAV } from "../../i18n/pages/nav";
+import { localePath } from "../../i18n/utils";
+import ProductIcon from "../kit/ProductIcon.astro";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  keys: PageKey[];
+}
+const { locale, title, keys } = Astro.props;
+const items = NAV[locale].items;
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{title}</h2>
+    <ul class="mt-6 flex flex-wrap gap-3">
+      {
+        keys.map((k) => (
+          <li>
+            <a
+              href={localePath(productRoute(k), locale)}
+              class="inline-flex min-h-[44px] items-center gap-2.5 rounded-lg border border-border bg-surface px-4 text-sm font-semibold text-foreground hover:border-border-strong hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <ProductIcon name={PRODUCTS.find((p) => p.key === k)!.icon} class="text-accent" />
+              {items[k].name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,5 +1,6 @@
 ---
-// The waveform-D mark next to the serif wordmark. The mark is an <img> rather
+// The waveform-D mark next to the serif wordmark (the one place Literata is
+// still used; headings everywhere else are Inter Tight). The mark is an <img> rather
 // than inline SVG so the header and the mobile menu can both show it without
 // their gradient ids colliding.
 interface Props {
@@ -19,5 +20,5 @@ const { size = "lg", class: className } = Astro.props;
     decoding="async"
     class:list={["w-auto flex-none", size === "lg" ? "h-[1.6rem]" : "h-6"]}
   />
-  <span class:list={["font-display font-semibold tracking-tight leading-none", size === "lg" ? "text-[1.6rem]" : "text-2xl"]}>Dicta</span>
+  <span class:list={["font-serif font-semibold tracking-[-0.015em] leading-none", size === "lg" ? "text-[1.6rem]" : "text-2xl"]}>Dicta</span>
 </span>

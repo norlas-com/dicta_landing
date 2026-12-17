@@ -1,9 +1,7 @@
 ---
 import type { Locale } from "../../i18n/ui";
 import { t } from "../../i18n/utils";
-import Layout from "../../layouts/Layout.astro";
-import Header from "../Header.astro";
-import Footer from "../Footer.astro";
+import LegalLayout from "../doc/LegalLayout.astro";
 
 // Public, indexable description of the account-deletion route. Google Play's
 // Data Safety form requires a web-accessible page like this, and Apple review
@@ -17,20 +15,9 @@ const { locale } = Astro.props;
 const L = t(locale).legal;
 const d = L.deleteAccount;
 const email = "info@dicta.uz";
-const prose = "legal-prose max-w-3xl w-full mx-auto px-6 py-16 space-y-6";
 ---
 
-<Layout
-  title={`${L.deleteAccountTitle} — Dicta`}
-  description={d.intro}
-  locale={locale}
-  path="/delete-account"
-  noindex={false}
->
-  <Header locale={locale} path="/delete-account" />
-  <article class={prose}>
-    <h1>{L.deleteAccountTitle}</h1>
-    <p class="legal-date meeting-label">{L.deleteAccountUpdated}</p>
+<LegalLayout locale={locale} path="/delete-account" title={L.deleteAccountTitle} updated={L.deleteAccountUpdated} description={d.intro}>
 
     <p>{d.intro}</p>
 
@@ -75,6 +62,4 @@ const prose = "legal-prose max-w-3xl w-full mx-auto px-6 py-16 space-y-6";
 
     <h2>{d.contact.title}</h2>
     <p>{d.contact.bodyBefore}<a href={`mailto:${email}`}>{email}</a>{d.contact.bodyAfter}</p>
-  </article>
-  <Footer locale={locale} />
-</Layout>
+</LegalLayout>

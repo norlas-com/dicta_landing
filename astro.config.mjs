@@ -137,6 +137,29 @@ function slashed(href) {
  * exist, and the app lives on that site's own host. Rewrite both at build.
  * Internal links also get the trailing slash (see slashed()).
  */
+/**
+ * Blog posts: drops an empty <div data-product-slot> after the first block under
+ * the 2nd H2 (the 1st if there is only one), where BlogPostPage moves the product
+ * box. Posts without any H2 get no slot and keep the box at the end.
+ */
+function rehypeProductSlot() {
+  /** @param {any} tree */
+  return (tree) => {
+    const kids = tree.children ?? [];
+    /** @type {number[]} */
+    const h2 = [];
+    kids.forEach((/** @type {any} */ n, /** @type {number} */ i) => {
+      if (n.type === "element" && n.tagName === "h2") h2.push(i);
+    });
+    if (h2.length === 0) return;
+    const start = h2[1] ?? h2[0];
+    let i = start + 1;
+    while (i < kids.length && kids[i].type !== "element") i++;
+    if (i >= kids.length || kids[i].tagName === "h2") return;
+    kids.splice(i + 1, 0, { type: "element", tagName: "div", properties: { "data-product-slot": "" }, children: [] });
+  };
+}
+
 function rehypeSiteLinks() {
   const prefix = `/${SITE.defaultLocale}/`;
   /** @param {any} node */
@@ -167,7 +190,7 @@ export default defineConfig({
   // match the domain this build is served from. See site.config.mjs.
   site: SITE.url,
   trailingSlash: "ignore",
-  markdown: { rehypePlugins: [rehypeSiteLinks] },
+  markdown: { rehypePlugins: [rehypeSiteLinks, rehypeProductSlot] },
   // Honor a harness-assigned port (preview tooling) while defaulting to 4321.
   server: { port: Number(process.env.PORT) || 4321, host: true },
   i18n: {

@@ -3,6 +3,7 @@
 // build never breaks. A CF Pages rebuild picks up new releases.
 
 import { DOWNLOADS_BASE } from "../i18n/utils";
+import { readFixture } from "./fixtures.ts";
 
 export interface DesktopRelease {
   version: string; // macOS release version
@@ -36,10 +37,12 @@ async function versionFrom(url: string): Promise<string | null> {
 }
 
 export async function fetchDesktopRelease(): Promise<DesktopRelease> {
-  const [mac, win] = await Promise.all([
-    versionFrom(`${DOWNLOADS_BASE}/latest-mac.yml`),
-    versionFrom(`${DOWNLOADS_BASE}/latest.yml`),
-  ]);
+  // Snapshot builds read the recorded feed versions (see fixtures.ts), so one
+  // flaky fetch cannot change the download links between two builds.
+  const fixture = await readFixture<{ mac: string | null; win: string | null }>("desktop");
+  const [mac, win] = fixture
+    ? [fixture.mac, fixture.win]
+    : await Promise.all([versionFrom(`${DOWNLOADS_BASE}/latest-mac.yml`), versionFrom(`${DOWNLOADS_BASE}/latest.yml`)]);
   // The two feeds are published by the same release job in the same step, so
   // they always carry the same version. Letting them cover for each other means
   // one flaky fetch no longer reaches FALLBACK.

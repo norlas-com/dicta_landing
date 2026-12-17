@@ -81,7 +81,7 @@ Anthropic introduced MCP on November 25, 2024. OpenAI adopted it in March 2025, 
 
 Dicta supports MCP: according to its [developers page](/en/developers/), Dicta can be connected to AI assistants that support MCP, so you can work with your meetings from an assistant you already use.
 
-That matters because meetings hold a lot of decisions that otherwise stay in recordings and notes. Dicta already records meetings, transcribes them by speaker in Uzbek, Russian and English, and creates an [AI summary](/en/features/ai-summary/) with decisions and [tasks](/en/features/tasks-integrations/). MCP is the bridge that lets an assistant reach that meeting knowledge, instead of you copying and pasting it.
+That matters because meetings hold a lot of decisions that otherwise stay in recordings and notes. Dicta already records meetings, transcribes them by speaker in Uzbek, Russian and English, and creates an [AI summary](/en/ai/summaries/) with decisions and [tasks](/en/products/integrations/). MCP is the bridge that lets an assistant reach that meeting knowledge, instead of you copying and pasting it.
 
 ## Is MCP safe?
 

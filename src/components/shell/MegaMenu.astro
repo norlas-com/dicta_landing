@@ -1,0 +1,195 @@
+---
+// One desktop menu: a <details> disclosure, so it opens without JS. Header.astro
+// adds the niceties on top (one open at a time, outside click and Escape
+// close). The Products panel spans the bar; the others hang under their label.
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/utils";
+import { NAV } from "../../i18n/pages/nav";
+import type { NavMenu } from "../../lib/nav-model";
+import ProductIcon from "../kit/ProductIcon.astro";
+
+interface Props {
+  menu: NavMenu;
+  locale: Locale;
+  /** The page is inside this menu's section. */
+  current?: boolean;
+  /** The page's own locale path: its link gets aria-current="page". */
+  here?: string;
+}
+const { menu, locale, current = false, here } = Astro.props;
+const cur = (href: string) => (href === here ? "page" : undefined);
+const n = NAV[locale];
+const wide = menu.key === "products";
+
+const panel: Record<NavMenu["key"], string> = {
+  products: "inset-x-4 sm:inset-x-6 mt-2",
+  ai: "start-0 mt-2.5 w-[24rem]",
+  solutions: "start-0 mt-2.5 w-[34rem]",
+  resources: "start-0 mt-2.5 w-[24rem]",
+};
+const arrow =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="rtl:-scale-x-100"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+---
+
+<details data-mega={menu.key} class:list={["group", wide ? "static" : "relative"]}>
+  <summary
+    data-current={current ? "" : undefined}
+    class="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none inline-flex items-center gap-1 h-11 px-3 lg:max-xl:px-2 rounded-lg text-[15px] font-medium whitespace-nowrap text-foreground-soft hover:text-foreground hover:bg-surface-2 data-[current]:text-foreground group-open:bg-accent-soft group-open:text-foreground transition-colors duration-150"
+  >
+    {menu.label}
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none">
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </summary>
+
+  <div
+    data-mega-panel
+    class:list={[
+      "mega-panel absolute top-full z-50 rounded-panel border border-border bg-surface text-foreground shadow-pop overflow-hidden",
+      panel[menu.key],
+    ]}
+  >
+    {
+      menu.key === "products" && (
+        <Fragment>
+          <div class="grid grid-cols-4 gap-2 p-5 xl:p-7 pb-4 xl:pb-5">
+            {menu.sections.map((s) => (
+              <div class="min-w-0">
+                <p class="px-3 pb-2 text-[13px] font-semibold text-muted">{s.title}</p>
+                <ul class="space-y-0.5">
+                  {s.links.map((l) => (
+                    <li>
+                      <a
+                        href={l.href}
+                        aria-current={cur(l.href)}
+                        data-analytics-event="nav_clicked"
+                        data-analytics-item={l.item}
+                        data-analytics-location="header_menu"
+                        class="flex items-start gap-3 p-3 rounded-card hover:bg-surface-2 focus-visible:bg-surface-2 transition-colors duration-150"
+                      >
+                        {l.icon && (
+                          <span class="flex-none grid place-items-center w-9 h-9 rounded-control bg-accent-soft text-accent">
+                            <ProductIcon name={l.icon} size={18} />
+                          </span>
+                        )}
+                        <span class="min-w-0">
+                          <span class="block text-[15px] font-semibold leading-snug text-foreground">{l.label}</span>
+                          <span class="block mt-0.5 text-sm leading-snug text-muted">{l.line}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-border bg-background px-8 xl:px-10 py-4 text-[15px]">
+            <a
+              href={localePath("/download", locale)}
+              data-analytics-event="nav_clicked"
+              data-analytics-item="download"
+              data-analytics-location="header_menu"
+              class="inline-flex items-center gap-1.5 min-h-11 font-semibold text-accent hover:text-accent-strong"
+            >
+              {n.downloadApps}
+              <Fragment set:html={arrow} />
+            </a>
+            <a
+              href={localePath("/pricing", locale)}
+              data-analytics-event="nav_clicked"
+              data-analytics-item="pricing"
+              data-analytics-location="header_menu"
+              class="inline-flex items-center gap-1.5 min-h-11 font-semibold text-accent hover:text-accent-strong"
+            >
+              {n.comparePlans}
+              <Fragment set:html={arrow} />
+            </a>
+            <p class="ms-auto inline-flex flex-wrap items-center gap-x-1 text-muted">
+              {n.orgLead}
+              <a
+                href={localePath("/contact-sales", locale)}
+                data-analytics-event="cta_clicked"
+                data-analytics-item="contact_sales"
+                data-analytics-location="header_menu"
+                class="inline-flex items-center min-h-11 font-semibold text-accent hover:text-accent-strong"
+              >
+                {n.contactSales}
+              </a>
+            </p>
+          </div>
+        </Fragment>
+      )
+    }
+
+    {
+      (menu.key === "ai" || menu.key === "resources") && (
+        <ul class="p-3 space-y-0.5">
+          {menu.sections[0].links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                aria-current={cur(l.href)}
+                data-analytics-event="nav_clicked"
+                data-analytics-item={l.item}
+                data-analytics-location="header_menu"
+                class="flex items-start gap-3 p-3 rounded-card hover:bg-surface-2 focus-visible:bg-surface-2 transition-colors duration-150"
+              >
+                {l.icon && (
+                  <span class="flex-none grid place-items-center w-9 h-9 rounded-control bg-accent-soft text-accent">
+                    <ProductIcon name={l.icon} size={18} />
+                  </span>
+                )}
+                <span class="min-w-0">
+                  <span class="block text-[15px] font-semibold leading-snug text-foreground">{l.label}</span>
+                  <span class="block mt-0.5 text-sm leading-snug text-muted">{l.line}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      menu.key === "solutions" && (
+        <Fragment>
+          <div class="grid grid-cols-[3fr_2fr] gap-4 p-5">
+            {menu.sections.map((s) => (
+              <div class="min-w-0">
+                <p class="px-3 pb-2 text-[13px] font-semibold text-muted">{s.title}</p>
+                <ul>
+                  {s.links.map((l) => (
+                    <li>
+                      <a
+                        href={l.href}
+                        aria-current={cur(l.href)}
+                        data-analytics-event="nav_clicked"
+                        data-analytics-item={l.item}
+                        data-analytics-location="header_menu"
+                        class="flex items-center min-h-11 px-3 py-1.5 rounded-control text-[15px] text-foreground-soft hover:text-foreground hover:bg-surface-2 transition-colors duration-150"
+                      >
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div class="border-t border-border bg-background px-8 py-3 text-[15px]">
+            <a
+              href={localePath("/solutions", locale)}
+              data-analytics-event="nav_clicked"
+              data-analytics-item="solutions"
+              data-analytics-location="header_menu"
+              class="inline-flex items-center gap-1.5 min-h-11 font-semibold text-accent hover:text-accent-strong"
+            >
+              {n.allSolutions}
+              <Fragment set:html={arrow} />
+            </a>
+          </div>
+        </Fragment>
+      )
+    }
+  </div>
+</details>

@@ -75,11 +75,11 @@ Hech qanday vosita 100% aniq emas. Muhim hujjat uchun matnni har doim oʻzingiz 
 
 Dicta Oʻzbekiston uchun yaratilgan va **oʻzbek, rus va ingliz tillarida** ishlaydi. U tilni avtomatik aniqlaydi, oʻzbekcha-ruscha aralash nutqni ham qoʻllab-quvvatlaydi va quyidagilarni beradi:
 
-- spikerlar boʻyicha ajratilgan toʻliq [transkripsiya](/features/transcription/),
-- qarorlar va vazifalar bilan [AI xulosa](/features/ai-summary/),
-- onlayn va [yuzma-yuz uchrashuvlar](/features/offline-recording/) uchun ishlaydi: telefonni stolga qoʻying va yozuvni bosing.
+- spikerlar boʻyicha ajratilgan toʻliq [transkripsiya](/products/transcribe/),
+- qarorlar va vazifalar bilan [AI xulosa](/ai/summaries/),
+- onlayn va [yuzma-yuz uchrashuvlar](/products/recorder/) uchun ishlaydi: telefonni stolga qoʻying va yozuvni bosing.
 
-Zoom, Meet yoki Teamsʼdan foydalanasizmi? Oʻtish shart emas: [Dicta boti](/features/notetaker-bot/) shu qoʻngʻiroqlarga kirib, transkripsiya va xulosani yuboradi.
+Zoom, Meet yoki Teamsʼdan foydalanasizmi? Oʻtish shart emas: [Dicta boti](/products/notetaker/) shu qoʻngʻiroqlarga kirib, transkripsiya va xulosani yuboradi.
 
 Dictaʼda onlayn uchrashuvlar har qanday tarifda bepul va vaqt cheklovisiz. Daqiqalar faqat yozuv, transkripsiya va AI uchun sarflanadi. Batafsil [tariflar sahifasida](/pricing/).
 
@@ -106,4 +106,4 @@ Ishtirokchilarning roziligi bilan yozing. Tashkilotingiz qoidalari va amaldagi q
 
 Xalqaro vositalar yaxshi, lekin ular asosan boshqa bozorlar uchun yaratilgan va til roʻyxatlari cheklangan. Agar uchrashuvlaringizda oʻzbek va rus tillari aralashsa, **oʻz yozuvingizda sinab koʻring**. Dicta aynan shu holat uchun yaratilgan.
 
-**[Dictaʼni bepul sinab koʻring →](https://meet.dicta.uz/sign-up)** · **[Imkoniyatlar →](/features/)**
+**[Dictaʼni bepul sinab koʻring →](https://meet.dicta.uz/sign-up)** · **[Mahsulotlar →](/products/)**

@@ -75,7 +75,7 @@ Dicta works with Uzbek, Russian, English, and Arabic, so meetings that mix langu
 - sales calls and product demos with customers;
 - HR interviews and online interviews;
 - negotiations with partners;
-- online webinars and training sessions (Dicta webinars support up to roughly 600 participants).
+- online webinars and training sessions (Dicta webinars take 50 to 500 participants, more on request).
 
 ## Conclusion
 

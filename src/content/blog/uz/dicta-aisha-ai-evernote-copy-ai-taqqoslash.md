@@ -76,3 +76,5 @@ Cheklovlar ham bor: Dicta qaydlar kitobi emas va matn yaratuvchi emas, u uchrash
 - **Marketing yoki xat matnlari:** Copy AI kabi matn yaratuvchi.
 
 Eng ishonchli yo'l: o'z haqiqiy audioingiz bilan sinash. Bir xil 10 daqiqalik majlis yozuvini ikki-uch vositada ishga tushiring va o'zbek tilidagi aniqlik, so'zlovchilarni ajratish va xulosa sifatini solishtiring. Dicta'da ro'yxatdan o'tish bepul, shuning uchun sinab ko'rish uchun hech narsa yo'qotmaysiz.
+
+Dicta va Aisha AIʼni [jadvalda yonma-yon](/compare/aisha-ai/) koʻring.

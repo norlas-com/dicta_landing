@@ -1,0 +1,112 @@
+---
+// Apps signature: the device line-up. Three groups (browser, computer, phone
+// and wrist) with each platform's requirement, the store badges for the phone
+// apps and the desktop installers resolved at build time from the update feeds
+// (src/lib/desktop.ts). A link on to /download/ closes it.
+import type { Locale } from "../../../i18n/ui";
+import { t, localePath, appUrl } from "../../../i18n/utils";
+import { fetchDesktopRelease } from "../../../lib/desktop";
+import { productRoute } from "../../../lib/products";
+import type { DeviceLineupCopy } from "../../../i18n/pages/products/apps";
+import StoreBadges from "../../StoreBadges.astro";
+
+interface Props {
+  locale: Locale;
+  copy: DeviceLineupCopy;
+}
+const { locale, copy } = Astro.props;
+const dl = t(locale).download;
+const rel = await fetchDesktopRelease();
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const card = "flex min-w-0 flex-col rounded-card border border-border bg-surface p-5 sm:p-6";
+const row = "border-t border-border py-3 first:border-t-0 first:pt-0";
+const btn =
+  "inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 text-center text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const link =
+  "inline-flex min-h-[44px] items-center text-sm font-medium text-accent underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="lineup-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-2xl">
+      <p class="text-sm font-semibold text-accent">{copy.eyebrow}</p>
+      <h2 id="lineup-title" class:list={["mt-2", h2]}>{copy.title}</h2>
+      <p class="mt-4 max-w-[56ch] leading-relaxed text-muted">{copy.body}</p>
+    </div>
+
+    <div class="mt-8 grid gap-5 lg:grid-cols-3">
+      <div class={card}>
+        <h3 class="text-base font-semibold text-foreground">{copy.browser.title}</h3>
+        <ul class="mt-4">
+          <li class={row}>
+            <p class="font-semibold text-foreground">{copy.browser.name}</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{copy.browser.req}</p>
+          </li>
+        </ul>
+        <p class="mt-3 text-sm leading-relaxed text-muted">{copy.browser.line}</p>
+        <div class="mt-auto pt-5">
+          <a href={appUrl("/")} class:list={[btn, "w-full border border-border-strong text-foreground hover:bg-surface-2"]}>{copy.browser.cta}</a>
+        </div>
+      </div>
+
+      <div class={card}>
+        <h3 class="text-base font-semibold text-foreground">{copy.computer.title}</h3>
+        <ul class="mt-4">
+          <li class={row}>
+            <p class="font-semibold text-foreground">{copy.computer.mac.name}</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{copy.computer.mac.req}</p>
+            <div class="mt-2 flex flex-wrap items-center gap-x-4">
+              <a
+                href={rel.arm64Url}
+                data-analytics-event="download_app_clicked"
+                data-analytics-os="macos"
+                data-analytics-arch="arm"
+                data-analytics-location="product_apps"
+                class:list={[btn, "bg-accent text-accent-fg hover:bg-accent-strong"]}>{dl.appleSilicon}</a
+              >
+              <a href={rel.intelUrl} data-analytics-event="download_app_clicked" data-analytics-os="macos" data-analytics-arch="intel" data-analytics-location="product_apps" class={link}>{dl.intel}</a>
+            </div>
+          </li>
+          <li class={row}>
+            <p class="font-semibold text-foreground">{copy.computer.windows.name}</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{copy.computer.windows.req}</p>
+            <div class="mt-2">
+              <a
+                href={rel.winUrl}
+                data-analytics-event="download_app_clicked"
+                data-analytics-os="windows"
+                data-analytics-location="product_apps"
+                class:list={[btn, "bg-accent text-accent-fg hover:bg-accent-strong"]}>{dl.windows}</a
+              >
+            </div>
+          </li>
+        </ul>
+        <p class="mt-3 text-sm leading-relaxed text-muted">{copy.computer.line}</p>
+      </div>
+
+      <div class={card}>
+        <h3 class="text-base font-semibold text-foreground">{copy.phone.title}</h3>
+        <ul class="mt-4">
+          <li class={row}>
+            <p class="font-semibold text-foreground">{copy.phone.ios.name}</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{copy.phone.ios.req}</p>
+          </li>
+          <li class={row}>
+            <p class="font-semibold text-foreground">{copy.phone.android.name}</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{copy.phone.android.req}</p>
+          </li>
+          <li class={row}>
+            <p class="font-semibold text-foreground">{copy.phone.watch.name}</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{copy.phone.watch.req}</p>
+            <a href={localePath(productRoute("apple-watch"), locale)} class:list={[link, "mt-1"]}>{copy.phone.watch.link}</a>
+          </li>
+        </ul>
+        <StoreBadges locale={locale} class="mt-auto pt-5" location="product_apps" />
+      </div>
+    </div>
+
+    <p class="mt-6">
+      <a href={localePath("/download", locale)} class={link} data-analytics-event="cta_clicked">{copy.all}</a>
+    </p>
+  </div>
+</section>

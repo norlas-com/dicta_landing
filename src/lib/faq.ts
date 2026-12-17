@@ -110,7 +110,7 @@ export function faqItems(
 }
 
 /** schema.org FAQPage for a set of items. */
-export function faqJsonLd(items: FaqItem[]): Record<string, unknown> {
+export function faqJsonLd(items: { q: string; a: string }[]): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

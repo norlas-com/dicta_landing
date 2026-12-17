@@ -17,7 +17,7 @@ Keling, farqi nimadaligini va kimga qaysi biri mos kelishini koʻrib chiqamiz.
 
 ## Nimasi oʻxshash
 
-Dicta orqali onlayn uchrashuvlarni toʻgʻridan-toʻgʻri brauzerda yoki ilovalarda oʻtkazish mumkin. Mehmonlar havola orqali qoʻshiladi: alohida akkauntlarsiz va dastur oʻrnatmasdan. Ilovalar macOS, Windows, iOS va Android uchun mavjud. Katta tadbirlar uchun taxminan 600 ishtirokchigacha vebinarlar bor.
+Dicta orqali onlayn uchrashuvlarni toʻgʻridan-toʻgʻri brauzerda yoki ilovalarda oʻtkazish mumkin. Mehmonlar havola orqali qoʻshiladi: alohida akkauntlarsiz va dastur oʻrnatmasdan. Ilovalar macOS, Windows, iOS va Android uchun mavjud. Katta tadbirlar uchun 50 dan 500 tagacha ishtirokchili vebinarlar bor, soʻrov boʻyicha undan ham koʻp.
 
 Ya'ni «odamlarni onlayn uchrashuvga yigʻish» degan asosiy vazifani Dicta hal qiladi.
 
@@ -55,7 +55,7 @@ Demak, Dictani ham alohida uchrashuvlar platformasi sifatida, ham Zoom ustida «
 - **Oflayn yozuv.** Telefondan yozuv, spikerlarni ajratish bilan, davra suhbati rejimi ham bor.
 - **Yozuv yuklash.** Audio va video fayllardan transkripsiya va xulosa.
 - **Kompyuter ilovasi.** macOS va Windows: uchrashuvni kompyuteringizda yozib oladi.
-- **Vebinarlar.** Taxminan 600 ishtirokchigacha.
+- **Vebinarlar.** 50 dan 500 tagacha ishtirokchi, soʻrov boʻyicha undan ham koʻp.
 - **AI chat.** Oldingi uchrashuvlaringiz boʻyicha savollar.
 - **Vazifalar va integratsiyalar.** Vazifalar, vazifa menejerlariga eksport va Telegramda xulosa.
 
@@ -72,3 +72,5 @@ Demak, Dictani ham alohida uchrashuvlar platformasi sifatida, ham Zoom ustida «
 Roʻyxatdan oʻting, Dictada uchrashuv oʻtkazing yoki Zoom qoʻngʻirogʻingizga bot yuboring va natija qanday koʻrinishini ana shunda koʻring: transkripsiya, xulosa, vazifalar.
 
 **[Bepul boshlash →](https://meet.dicta.uz/sign-up)**
+
+Dicta va Zoomni [jadvalda yonma-yon](/compare/zoom/) koʻring.

@@ -1,0 +1,51 @@
+---
+import type { Locale } from "../../i18n/locales";
+import type { ShotName } from "../../lib/shot-names";
+import ShotStage from "./ShotStage.astro";
+import type { Crumb } from "../../lib/jsonld";
+import Breadcrumbs from "./Breadcrumbs.astro";
+
+interface Base {
+  locale: Locale;
+  h1: string;
+  sub: string;
+  shot: ShotName;
+  shotAlt: string;
+  cta: { label: string; href: string; analytics?: string; location?: string };
+  secondary?: { label: string; href: string };
+}
+type Crumbs = { crumbs: Crumb[]; crumbsLabel: string } | { crumbs?: undefined; crumbsLabel?: undefined };
+type Props = Base & Crumbs;
+const { locale, h1, sub, shot, shotAlt, cta, secondary, crumbs, crumbsLabel } = Astro.props;
+---
+
+<section class="px-6 lg:px-10 pt-8 pb-14 sm:pb-20">
+  <div class="mx-auto max-w-6xl">
+    {crumbs && crumbsLabel && <Breadcrumbs locale={locale} crumbs={crumbs} label={crumbsLabel} />}
+    <div class="mt-6 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <h1 class="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold tracking-[-0.02em] leading-[1.08] text-foreground text-balance">{h1}</h1>
+        <p class="mt-5 max-w-[56ch] text-base sm:text-lg leading-relaxed text-muted">{sub}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={cta.href}
+            data-analytics-event={cta.analytics}
+            data-analytics-location={cta.location}
+            class="inline-flex min-h-[44px] items-center rounded-lg bg-accent px-5 text-sm font-semibold text-accent-fg hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {cta.label}
+          </a>
+          {secondary && (
+            <a
+              href={secondary.href}
+              class="inline-flex min-h-[44px] items-center rounded-lg border border-border-strong px-5 text-sm font-semibold text-foreground hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {secondary.label}
+            </a>
+          )}
+        </div>
+      </div>
+      <ShotStage name={shot} locale={locale} alt={shotAlt} sizes="(min-width: 1024px) 560px, 100vw" eager />
+    </div>
+  </div>
+</section>

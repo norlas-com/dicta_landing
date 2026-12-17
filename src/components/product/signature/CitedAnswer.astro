@@ -1,0 +1,47 @@
+---
+// Ask signature: a question, the answer, and the source card under it (claim,
+// meeting, date, a link to the moment and its timestamp). Recreation of the
+// web Ask page; sample data, labelled as an example. Static markup.
+import type { CitedAnswerCopy } from "../../../i18n/pages/products/ai-ask";
+
+interface Props {
+  copy: CitedAnswerCopy;
+}
+const { copy } = Astro.props;
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const s = copy.source;
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="cited-answer-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-[62ch]">
+      <p class="text-sm font-semibold text-accent">{copy.eyebrow}</p>
+      <h2 id="cited-answer-title" class:list={["mt-2", h2]}>{copy.title}</h2>
+      <p class="mt-4 leading-relaxed text-muted">{copy.body}</p>
+    </div>
+
+    <div aria-hidden="true" class="mt-8 rounded-card border border-border bg-surface-2 p-4 sm:p-8">
+      <div class="mx-auto flex max-w-2xl flex-col gap-5">
+        <div class="self-end rounded-2xl bg-accent-soft px-4 py-2.5 text-[15px] text-foreground">{copy.question}</div>
+        <p class="text-base leading-relaxed text-foreground">{copy.answer}</p>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">{copy.sourcesLabel}</p>
+          <div class="mt-2 rounded-card border border-border bg-surface p-4">
+            <p class="text-[15px] leading-snug text-foreground">“{s.claim}”</p>
+            <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+              <span>{s.meeting} · <span dir="ltr">{s.date}</span></span>
+              <span class="inline-flex items-center gap-1.5 rounded-pill bg-accent-soft px-3 py-1 text-xs font-semibold text-foreground-soft">
+                <span class="rtl:-scale-x-100">▷</span>
+                {s.open}
+                <span dir="ltr" class="text-muted">{s.at}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-pill border border-border-strong bg-surface px-5 py-3 text-sm text-muted">{copy.placeholder}</div>
+        <p class="-mt-2 px-1 text-xs text-muted">{copy.footnote}</p>
+      </div>
+    </div>
+    <p class="mt-3 text-center text-sm text-muted">{copy.sample}</p>
+  </div>
+</section>

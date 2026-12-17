@@ -18,8 +18,16 @@ export interface BlogCopy {
   ctaSub: string;
   ctaPrimary: string;
   ctaSecondary: string;
+  latest: string;
+  allPosts: string;
+  startCardTitle: string;
+  startCardBody: string;
+  seeProduct: (name: string) => string;
   langName: Record<Locale, string>;
   rssTitle: string;
+  /** Post byline label ("Written by") and the table-of-contents heading. */
+  writtenBy: string;
+  inThisPost: string;
   /** Chip that clears the topic filter. */
   allTopics: string;
   topicsLabel: string;
@@ -47,8 +55,15 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     ctaSub: "Yozib oling, transkripsiya va AI xulosani oling: kim nima dedi va kim nimani qilishi kerak. Ro'yxatdan o'tish bepul.",
     ctaPrimary: "Bepul boshlash",
     ctaSecondary: "Ilovani yuklab olish",
+    latest: "Eng yangi",
+    allPosts: "Barcha maqolalar",
+    startCardTitle: "Keyingi uchrashuvda Dicta’ni sinang",
+    startCardBody: "Bepul hisob oching va keyingi uchrashuvingizni yozib oling.",
+    seeProduct: (n) => `Batafsil: ${n}`,
     langName: { uz: "O'zbekcha", ru: "Русский", en: "English", ar: "العربية" },
     rssTitle: "Dicta blogi",
+    writtenBy: "Muallif",
+    inThisPost: "Maqolada",
     allTopics: "Barchasi",
     topicsLabel: "Mavzular",
     topics: { comparisons: "Taqqoslashlar", guides: "Qo'llanmalar", education: "Ta'lim" },
@@ -85,8 +100,15 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     ctaSub: "Запись, расшифровка и ИИ-резюме: кто что сказал и кто что должен сделать. Регистрация бесплатная.",
     ctaPrimary: "Начать бесплатно",
     ctaSecondary: "Скачать приложение",
+    latest: "Новое",
+    allPosts: "Все статьи",
+    startCardTitle: "Попробуйте Dicta на следующей встрече",
+    startCardBody: "Создайте бесплатный аккаунт и запишите свою следующую встречу.",
+    seeProduct: (n) => `Подробнее: ${n}`,
     langName: { uz: "O'zbekcha", ru: "Русский", en: "English", ar: "العربية" },
     rssTitle: "Блог Dicta",
+    writtenBy: "Автор",
+    inThisPost: "В статье",
     allTopics: "Все",
     topicsLabel: "Темы",
     topics: { comparisons: "Сравнения", guides: "Руководства", education: "Обучение" },
@@ -123,8 +145,15 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     ctaSub: "Record, transcribe and get an AI summary: who said what and who owes what. Signing up is free.",
     ctaPrimary: "Start free",
     ctaSecondary: "Download the app",
+    latest: "Latest",
+    allPosts: "All posts",
+    startCardTitle: "Try Dicta on your next call",
+    startCardBody: "Create a free account and record your next meeting.",
+    seeProduct: (n) => `See ${n}`,
     langName: { uz: "O'zbekcha", ru: "Русский", en: "English", ar: "العربية" },
     rssTitle: "The Dicta blog",
+    writtenBy: "Written by",
+    inThisPost: "In this post",
     allTopics: "All",
     topicsLabel: "Topics",
     topics: { comparisons: "Comparisons", guides: "Guides", education: "Education" },
@@ -161,8 +190,15 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     ctaSub: "سجّل واحصل على تفريغ نصي وملخص بالذكاء الاصطناعي: من قال ماذا ومن عليه ماذا. التسجيل مجاني.",
     ctaPrimary: "ابدأ مجانًا",
     ctaSecondary: "حمّل التطبيق",
+    latest: "الأحدث",
+    allPosts: "كل المقالات",
+    startCardTitle: "جرّب Dicta في اجتماعك القادم",
+    startCardBody: "أنشئ حسابًا مجانيًا وسجّل اجتماعك القادم.",
+    seeProduct: (n) => `اطّلع على ${n}`,
     langName: { uz: "O'zbekcha", ru: "Русский", en: "English", ar: "العربية" },
     rssTitle: "مدونة Dicta",
+    writtenBy: "بقلم",
+    inThisPost: "في هذا المقال",
     allTopics: "الكل",
     topicsLabel: "المواضيع",
     topics: { comparisons: "مقارنات", guides: "أدلة", education: "التعليم" },

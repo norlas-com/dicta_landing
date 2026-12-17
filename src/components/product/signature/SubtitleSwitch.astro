@@ -1,0 +1,96 @@
+---
+// Live translation signature: one speaker tile with the subtitle pill
+// switching between languages, built in HTML and CSS because no live
+// subtitles capture exists. The pill and the "CC" chip follow the in-call UI
+// (the web meeting room). The three rows under the tile
+// always show every line, so nothing depends on the animation; under
+// prefers-reduced-motion the tile stays on the first language.
+import type { SubtitleSwitchCopy } from "../../../i18n/pages/products/live-translation";
+
+interface Props {
+  copy: SubtitleSwitchCopy;
+}
+const { copy } = Astro.props;
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="subtitle-switch-title">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+    <div class="min-w-0">
+      <p class="text-sm font-semibold text-accent">{copy.eyebrow}</p>
+      <h2 id="subtitle-switch-title" class:list={["mt-2", h2]}>{copy.title}</h2>
+      <p class="mt-4 max-w-[56ch] leading-relaxed text-muted">{copy.body}</p>
+      <p class="mt-4 max-w-[56ch] text-sm leading-relaxed text-muted">{copy.note}</p>
+    </div>
+
+    <div class="min-w-0">
+      <div class="rounded-card border border-border bg-surface-2 p-4 sm:p-6">
+        <div aria-hidden="true" class="relative flex aspect-[16/10] flex-col items-center justify-center overflow-hidden rounded-card bg-[#23242E] px-4 pb-20 pt-6">
+          <span class="grid h-16 w-16 place-items-center rounded-full bg-[#4B4FC4] text-2xl font-semibold text-white">{Array.from(copy.speaker)[0]}</span>
+          <span class="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/55 px-2 py-1 text-xs font-semibold text-white">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#4ADE80]"></span>
+            {copy.speaker}
+          </span>
+          <span class="absolute end-3 top-3 rounded-md bg-black/55 px-2 py-1 text-xs font-semibold text-white" dir="ltr">CC</span>
+          <div class="absolute inset-x-3 bottom-3 grid min-h-[3.75rem] place-items-center rounded-lg bg-black/70 px-4 py-3 text-center">
+            {
+              copy.lines.map((l, i) => (
+                <p class:list={["st-line text-[15px] leading-snug text-white sm:text-base", `st-line-${i}`]} style="grid-area:1/1" dir="auto">
+                  {l.text}
+                </p>
+              ))
+            }
+          </div>
+        </div>
+
+        <ul class="mt-4 space-y-2">
+          {
+            copy.lines.map((l, i) => (
+              <li class="relative overflow-hidden rounded-lg border border-border bg-surface px-4 py-3">
+                <span aria-hidden="true" class:list={["st-mark absolute inset-0 bg-accent-soft opacity-0", `st-mark-${i}`]} />
+                <p class="relative text-xs font-semibold text-muted">
+                  {l.label}
+                  {i === 0 && <span class="text-foreground-soft"> · {copy.spoken}</span>}
+                </p>
+                <p class="relative mt-0.5 text-sm leading-snug text-foreground" dir="auto">{l.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="mt-3 text-center text-sm text-muted">{copy.sample}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .st-line {
+    opacity: 0;
+    animation: st-cycle 12s ease-in-out infinite;
+  }
+  .st-mark {
+    animation: st-mark 12s ease-in-out infinite;
+  }
+  .st-line-0, .st-mark-0 { animation-delay: 0s; }
+  .st-line-1, .st-mark-1 { animation-delay: 4s; }
+  .st-line-2, .st-mark-2 { animation-delay: 8s; }
+  @keyframes st-cycle {
+    0% { opacity: 0; }
+    4% { opacity: 1; }
+    29% { opacity: 1; }
+    33% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes st-mark {
+    0% { opacity: 0; }
+    4% { opacity: 1; }
+    29% { opacity: 1; }
+    33% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .st-line, .st-mark { animation: none; }
+    .st-line-0 { opacity: 1; }
+    .st-mark-0 { opacity: 1; }
+  }
+</style>

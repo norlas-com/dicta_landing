@@ -1,0 +1,53 @@
+---
+// Featured product: Dicta AI, with a large real recap screenshot.
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/utils";
+import { HOME } from "../../i18n/pages/home";
+import { productRoute } from "../../lib/products";
+import LocalShot from "../kit/LocalShot.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = HOME[locale].ai;
+---
+
+<section class="px-6 py-20 sm:py-[6.5rem]" aria-labelledby="ai-title">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-14">
+    <div>
+      <p class="text-sm font-semibold text-accent">{c.kicker}</p>
+      <h2 id="ai-title" class="mt-2.5 font-display text-[clamp(2rem,3.4vw,2.875rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-foreground text-balance">
+        {c.title} {c.titleAccent}
+      </h2>
+      <p class="mt-5 max-w-[36rem] text-lg leading-relaxed text-muted">{c.body}</p>
+      <ul class="mt-7 space-y-4">
+        {
+          c.points.map((p) => (
+            <li class="flex gap-3.5">
+              <span class="grid h-7 w-7 flex-none place-items-center rounded-lg bg-accent-soft text-accent" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+              </span>
+              <span>
+                <span class="block font-semibold text-foreground">{p.t}</span>
+                <span class="mt-0.5 block text-[0.9375rem] leading-relaxed text-muted">{p.d}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href={localePath(productRoute("ai"), locale)}
+        data-analytics-event="cta_clicked"
+        data-analytics-location="featured_ai"
+        class="mt-7 inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-accent hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        {c.link}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="rtl:-scale-x-100"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+    <div class="h-[22rem] overflow-hidden rounded-[1.5rem] bg-accent-soft ps-6 pt-6 sm:h-[32.5rem] sm:ps-10 sm:pt-10">
+      <LocalShot name="recap" locale={locale} alt={c.shotAlt} sizes="760px" class="w-[47.5rem] max-w-none" />
+    </div>
+  </div>
+</section>

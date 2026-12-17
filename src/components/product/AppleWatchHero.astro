@@ -1,0 +1,49 @@
+---
+// Apple Watch hero: copy on the left, two drawn watch screens on the right
+// (home, then recording). Same layout in every language, because the only
+// real watch capture is old and Uzbek.
+import type { HeroProps } from "./types";
+import type { WatchSignatureCopy } from "../../i18n/pages/products/apple-watch";
+import Breadcrumbs from "../kit/Breadcrumbs.astro";
+import WatchFace from "./WatchFace.astro";
+
+type Props = HeroProps;
+const { locale, copy, crumbs, crumbsLabel, cta, secondary } = Astro.props;
+const sig = copy.signature as unknown as WatchSignatureCopy;
+---
+
+<section class="overflow-hidden border-b border-border bg-surface px-6 lg:px-10 pt-8">
+  <div class="mx-auto max-w-6xl">
+    <Breadcrumbs locale={locale} crumbs={crumbs} label={crumbsLabel} />
+    <div class="mt-6 grid items-center gap-10 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-16">
+      <div>
+        <h1 class="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold tracking-[-0.02em] leading-[1.08] text-foreground text-balance">{copy.h1}</h1>
+        <p class="mt-5 max-w-[56ch] text-base sm:text-lg leading-relaxed text-muted">{copy.sub}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={cta.href}
+            data-analytics-event={cta.analytics}
+            data-analytics-location={cta.location}
+            class="inline-flex min-h-[44px] items-center rounded-lg bg-accent px-5 text-sm font-semibold text-accent-fg hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {cta.label}
+          </a>
+          <a
+            href={secondary.href}
+            class="inline-flex min-h-[44px] items-center rounded-lg border border-border-strong px-5 text-sm font-semibold text-foreground hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {secondary.label}
+          </a>
+        </div>
+        <p class="mt-4 text-sm text-muted">{sig.hero.note}</p>
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center justify-center gap-5 rounded-card bg-surface-2 px-4 py-10 sm:gap-8">
+          <WatchFace view="home" labels={sig.wrist.labels} />
+          <WatchFace view="recording" labels={sig.wrist.labels} />
+        </div>
+        <p class="mt-3 text-center text-sm text-muted">{sig.wrist.example}</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,123 @@
+---
+// "One platform" tabs: Sales, HR, Education, Government. ARIA tabs with
+// roving focus (arrow keys, Home, End; arrows follow reading direction).
+// The static HTML shows every panel and no tab buttons, so without JS the
+// section reads as four stacked blocks. The tab buttons appear only once the
+// document is marked JS-capable (Layout's inline `js` class), and panels 2-4
+// are hidden by the same module script that wires the tabs, so a failed
+// script can never leave a panel unreachable.
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/utils";
+import { HOME, TAB_SLUGS, type TabSlug } from "../../i18n/pages/home";
+import { NAV } from "../../i18n/pages/nav";
+import type { ShotName } from "../../lib/shot-names";
+import LocalShot from "../kit/LocalShot.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = HOME[locale].tabs;
+const names = NAV[locale].solutionNames;
+const SHOTS: Record<TabSlug, ShotName> = {
+  "sales-calls": "notetaker-status",
+  "hr-interviews": "transcript",
+  education: "ask",
+  government: "tasks",
+};
+const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+---
+
+<section data-tabs class="border-y border-border bg-surface px-6 py-20 sm:py-24" aria-labelledby="tabs-title">
+  <div class="mx-auto max-w-7xl">
+    <h2 id="tabs-title" class="mx-auto max-w-[24ch] text-center font-display text-[clamp(2rem,3.4vw,2.875rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-foreground text-balance">{c.title}</h2>
+    <div role="tablist" aria-label={c.label} class="mt-8 hidden flex-wrap justify-center gap-2 [.js_&]:flex">
+      {
+        TAB_SLUGS.map((slug, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${slug}`}
+            aria-controls={`panel-${slug}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            class:list={[
+              "min-h-[44px] rounded-pill border px-5 text-[0.9375rem] font-semibold transition-colors duration-150 motion-reduce:transition-none",
+              "border-border-strong bg-surface text-foreground-soft hover:bg-surface-2",
+              "aria-selected:border-ink aria-selected:bg-ink aria-selected:text-ink-fg",
+              ring,
+            ]}
+          >
+            {names[slug]}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      TAB_SLUGS.map((slug) => {
+        const p = c.items[slug];
+        return (
+          <div role="tabpanel" id={`panel-${slug}`} aria-labelledby={`tab-${slug}`} tabindex="0" data-tab-panel class:list={["mt-12 rounded-card", ring]}>
+            <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14">
+            <div>
+              <h3 class="font-display text-[1.625rem] font-semibold leading-tight tracking-[-0.01em] text-foreground text-balance">{p.title}</h3>
+              <ul class="mt-5 space-y-3.5">
+                {p.points.map((pt) => (
+                  <li class="flex gap-3 text-base leading-relaxed text-foreground-soft sm:text-[1rem]">
+                    <span aria-hidden="true" class="mt-[0.6rem] h-[7px] w-[7px] flex-none rounded-full bg-accent" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={localePath(`/solutions/${slug}`, locale)}
+                data-analytics-event="cta_clicked"
+                data-analytics-location={`audience_${slug}`}
+                class:list={["mt-6 inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-accent hover:text-accent-strong", ring]}
+              >
+                {p.link}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="rtl:-scale-x-100"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </a>
+            </div>
+            <div class="h-[20rem] overflow-hidden rounded-[1.5rem] bg-accent-soft ps-6 pt-6 sm:h-[27.5rem] sm:ps-10 sm:pt-10">
+              <LocalShot name={SHOTS[slug]} locale={locale} alt={p.shotAlt} sizes="820px" class="w-[51.25rem] max-w-none" />
+            </div>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (next: HTMLButtonElement, focus: boolean) => {
+      for (const tab of tabs) {
+        const on = tab === next;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute("aria-controls") ?? "");
+        if (panel) panel.hidden = !on;
+      }
+      if (focus) next.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        const rtl = getComputedStyle(root).direction === "rtl";
+        let j = -1;
+        if (e.key === "ArrowRight") j = i + (rtl ? -1 : 1);
+        else if (e.key === "ArrowLeft") j = i + (rtl ? 1 : -1);
+        else if (e.key === "Home") j = 0;
+        else if (e.key === "End") j = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        select(tabs[(j + tabs.length) % tabs.length], true);
+      });
+    });
+    const current = tabs.find((t) => t.getAttribute("aria-selected") === "true") ?? tabs[0];
+    if (current) select(current, false);
+  }
+</script>

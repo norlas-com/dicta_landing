@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from "astro";
+import ComparePage from "../../../components/pages/ComparePage.astro";
+import { PREFIXED_LOCALES, type Locale } from "../../../i18n/locales";
+import { COMPARE_SLUGS, type CompareSlug } from "../../../i18n/pages/compare";
+
+// Inline `.flatMap` on imported arrays only (see ../index.astro).
+export const getStaticPaths = (() =>
+  PREFIXED_LOCALES.flatMap((lang) =>
+    COMPARE_SLUGS.map((slug) => ({ params: { lang, slug } })),
+  )) satisfies GetStaticPaths;
+
+const { lang, slug } = Astro.params;
+---
+
+<ComparePage locale={lang as Locale} slug={slug as CompareSlug} />

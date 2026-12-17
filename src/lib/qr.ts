@@ -1,4 +1,4 @@
-// QR → inline SVG string. Ported from the app repo's web/lib/qr.ts so both
+// QR → inline SVG string. Ported from the app repo so both
 // surfaces draw the same code the same way.
 //
 // This runs only in Astro frontmatter, so the matrix is computed at BUILD time

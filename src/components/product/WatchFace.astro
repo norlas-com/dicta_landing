@@ -1,0 +1,76 @@
+---
+// A drawn Apple Watch screen in the style of the real Dicta watch app
+// (the iOS watch app): black face, red record control,
+// the iPhone recorder card. Used because the only capture we own is an old
+// Uzbek one. Static, decorative: the surrounding copy carries the meaning.
+import type { WatchLabels } from "../../i18n/pages/products/apple-watch";
+
+interface Props {
+  view: "home" | "recording" | "phone";
+  labels: WatchLabels;
+  class?: string;
+}
+const { view, labels, class: className } = Astro.props;
+const REC = "#FF4545";
+const BRAND = "#8B7FFF";
+const BARS = [4, 8, 14, 10, 18, 12, 22, 16, 9, 20, 24, 14, 8, 17, 11, 6, 13, 5];
+---
+
+<div
+  aria-hidden="true"
+  dir="ltr"
+  class:list={["relative mx-auto h-[236px] w-[192px] flex-none overflow-hidden rounded-[2.6rem] border-[5px] border-[#2C2C33] bg-[#050507] text-white", className]}
+>
+  {
+    view === "home" && (
+      <div class="flex h-full flex-col items-center gap-2 px-3 pt-5">
+        <div class="grid h-[66px] w-[66px] place-items-center rounded-full border-[3px]" style={`border-color:${BRAND}`}>
+          <div class="grid h-[48px] w-[48px] place-items-center rounded-full" style={`background:${REC}`}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" /><path d="M12 18v3" stroke="#fff" stroke-width="2" stroke-linecap="round" /></svg>
+          </div>
+        </div>
+        <p class="text-center text-[10px] leading-tight text-[#A5A5AE]">{labels.hint}</p>
+        <div class="w-full rounded-xl bg-white/10 p-2">
+          <p class="text-[9px] text-[#A5A5AE]">{labels.onIphone}</p>
+          <p class="mt-1 rounded-lg bg-white/15 px-2 py-1.5 text-center text-[10px] font-semibold">{labels.recordOnIphone}</p>
+        </div>
+      </div>
+    )
+  }
+  {
+    view === "recording" && (
+      <div class="flex h-full flex-col items-center justify-center gap-2 px-3">
+        <p class="flex items-center gap-1.5 text-[11px]" style={`color:${REC}`}>
+          <span class="h-1.5 w-1.5 rounded-full" style={`background:${REC}`} />
+          {labels.recording}
+        </p>
+        <p class="text-[38px] font-semibold leading-none tabular-nums">0:36</p>
+        <div class="flex h-[26px] items-center gap-[3px]">
+          {BARS.map((h) => <span class="w-[4px] rounded-full" style={`height:${h}px;background:${BRAND}`} />)}
+        </div>
+        <p class="flex w-full items-center justify-center gap-1.5 rounded-full py-2.5 text-[12px] font-semibold" style={`background:${REC}`}>
+          <span class="h-2.5 w-2.5 bg-white" />
+          {labels.stop}
+        </p>
+      </div>
+    )
+  }
+  {
+    view === "phone" && (
+      <div class="flex h-full flex-col justify-center gap-2 px-3">
+        <div class="rounded-xl bg-white/10 p-2.5">
+          <p class="text-[9px] text-[#A5A5AE]">{labels.onIphone}</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-[22px] font-semibold leading-none tabular-nums">
+            <span class="h-1.5 w-1.5 rounded-full" style={`background:${REC}`} />
+            12:04
+          </p>
+          <p class="mt-1 text-[10px] text-[#A5A5AE]">{labels.iphoneRecording}</p>
+          <p class="mt-2 flex items-center justify-center gap-1.5 rounded-full py-2 text-[11px] font-semibold" style={`background:${REC}`}>
+            <span class="h-2 w-2 bg-white" />
+            {labels.stop}
+          </p>
+        </div>
+      </div>
+    )
+  }
+</div>

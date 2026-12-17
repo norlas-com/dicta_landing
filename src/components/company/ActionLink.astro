@@ -1,0 +1,17 @@
+---
+// A call-to-action link that keeps its analytics attributes. The kit buttons
+// carry only an event name; these pages need data-analytics-location too.
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+  attrs?: Record<string, string>;
+}
+const { href, variant = "primary", attrs = {} } = Astro.props;
+const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const look =
+  variant === "primary"
+    ? "bg-accent text-accent-fg hover:bg-accent-strong"
+    : "border border-border-strong text-foreground hover:bg-surface-2";
+---
+
+<a href={href} {...attrs} class:list={["inline-flex min-h-[44px] items-center rounded-lg px-5 text-sm font-semibold", look, ring]}><slot /></a>

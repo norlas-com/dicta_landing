@@ -1,0 +1,57 @@
+---
+// Recorder signature: several phone tracks merge into one meeting. Sample
+// content, labelled as such. Mirrors what the backend does for a round table
+// (every phone records, the tracks are merged).
+import type { RoundTableCopy } from "../../../i18n/pages/products/recorder";
+
+interface Props {
+  copy: RoundTableCopy;
+}
+const { copy } = Astro.props;
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="round-table-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold text-accent">{copy.eyebrow}</p>
+      <h2 id="round-table-title" class:list={["mt-2", h2]}>{copy.title}</h2>
+      <p class="mt-4 leading-relaxed text-muted">{copy.body}</p>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-center gap-5 lg:flex-row lg:gap-8">
+      <ul class="flex w-full max-w-sm flex-col gap-3 lg:w-auto lg:max-w-none">
+        {
+          copy.phones.map((p) => (
+            <li class="flex items-center justify-between gap-6 rounded-card border border-border bg-surface px-4 py-3.5 lg:w-72">
+              <span class="font-semibold text-foreground">{p.name}</span>
+              <span class="tabular-nums text-sm text-muted" dir="ltr">
+                {p.time}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <span aria-hidden="true" class="text-accent max-lg:rotate-90 lg:rtl:-scale-x-100">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </span>
+
+      <div class="w-full max-w-sm rounded-card border border-border border-t-4 border-t-accent bg-surface p-6 shadow-card">
+        <p class="text-sm text-muted">{copy.mergedLabel}</p>
+        <p class="mt-1.5 font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{copy.mergedTitle}</p>
+        <p class="mt-5 text-sm text-muted">{copy.decisionsLabel}</p>
+        <ul class="mt-1.5 space-y-1 leading-relaxed text-foreground-soft">
+          {copy.decisions.map((d) => <li>{d}</li>)}
+        </ul>
+        <p class="mt-4 text-sm text-muted">{copy.tasksLabel}</p>
+        <ul class="mt-1.5 space-y-1 leading-relaxed text-foreground-soft">
+          {copy.tasks.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="mt-5 text-center text-sm text-muted">{copy.sample}</p>
+  </div>
+</section>

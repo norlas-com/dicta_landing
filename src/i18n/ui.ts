@@ -1,5 +1,5 @@
 // Tri-lingual copy for the Dicta marketing site. Ported verbatim from the app
-// (web/lib/i18n/dictionaries/{uz,ru,en}.ts), landing surface only. uz is the
+// (the web app's uz, ru and en dictionaries), landing surface only. uz is the
 // default (unprefixed); ru + en are path-prefixed (/ru, /en).
 
 // The locale set lives in ./locales.ts, which has no other imports — Astro's
@@ -219,7 +219,7 @@ const en = {
       },
       privacy: {
         q: "How is our data handled?",
-        a: "We do not sell your data, show advertising, or use your meetings to train AI models. Recordings sit in a private object store and are accessible only to the host. Producing a transcript and summary needs AI processing providers, so we ask for your permission before any of it happens; without consent, recording, transcription and AI features stay off. You can delete your data and account yourself, and we remove your account, transcripts and recordings within 30 days.",
+        a: "We do not sell your data, show advertising, or use your meetings to train AI models. Recordings are private to the host, the participants, the invitees and the workspace owner and admins. Link sharing is on by default, so any signed-in person with the link can open and play a meeting until the host switches it off, and downloads need the host's permission. Producing a transcript and summary needs AI processing providers, so we ask for your permission before any of it happens; without consent, recording, transcription and AI features stay off. You can delete your data and account yourself (while you own a workspace that still has other members, hand over ownership or remove them first), and we remove your account, transcripts and recordings within 30 days.",
       },
       apps: {
         q: "Which apps are available?",
@@ -277,16 +277,16 @@ const en = {
   },
   download: {
     title: "Get Dicta",
-    sub: "Dicta runs everywhere your meetings do — on your phone, on your computer, and in the browser.",
+    sub: "Dicta runs everywhere your meetings do: on your phone, on your computer, and in the browser.",
     metaTitle: "Download Dicta for iPhone, Android, Mac & Windows",
     metaDesc:
       "Download Dicta for iPhone, Android, macOS and Windows, or use it in the browser. Record meetings and get a transcript and AI summary. Free to start.",
     desktopHeading: "For your computer",
     desktopSub:
-      "Runs in the background, auto-detects your meetings, and captures them locally — no bot joins the call.",
+      "Runs in the background, auto-detects your meetings, and captures them locally, with no bot joining the call.",
     mobileHeading: "For your phone",
     mobileSub:
-      "Record in-person meetings, read summaries on the move, and run roundtable meetings — where everyone's phone records at once. Roundtable works in the app only.",
+      "Record in-person meetings, read summaries on the move, and run roundtable meetings, where everyone's phone records at once. Roundtable works in the app only.",
     mobileScan: "Scan to install on your phone",
     mac: "Download for macOS",
     windows: "Download for Windows",
@@ -297,8 +297,8 @@ const en = {
     windowsHint: "Windows 10/11 · 64-bit",
     osMac: "macOS",
     osWindows: "Windows",
-    note: "Free — works with your Dicta account.",
-    smartscreen: 'Windows may show a SmartScreen warning — choose "More info" then "Run anyway".',
+    note: "Free. Works with your Dicta account.",
+    smartscreen: 'Windows may show a SmartScreen warning. Choose "More info" then "Run anyway".',
     back: "Back to home",
   },
   language: "Language",
@@ -939,7 +939,7 @@ const ru: typeof en = {
       },
       privacy: {
         q: "Как обрабатываются наши данные?",
-        a: "Мы не продаём ваши данные, не показываем рекламу и не обучаем AI-модели на ваших встречах. Записи хранятся в закрытом объектном хранилище и доступны только организатору. Для расшифровки и резюме нужны внешние AI-провайдеры, поэтому мы спрашиваем разрешение до того, как что-либо произойдёт; без согласия запись, расшифровка и AI-функции остаются выключенными. Данные и аккаунт можно удалить самостоятельно, а мы удаляем аккаунт, расшифровки и записи в течение 30 дней.",
+        a: "Мы не продаём ваши данные, не показываем рекламу и не обучаем AI-модели на ваших встречах. Записи закрыты для посторонних: их видят организатор, участники, приглашённые и владелец или администраторы рабочего пространства. Доступ по ссылке включён по умолчанию, поэтому любой вошедший в аккаунт человек со ссылкой может открыть и воспроизвести встречу, пока организатор не отключит его, а скачивание требует разрешения организатора. Для расшифровки и резюме нужны внешние AI-провайдеры, поэтому мы спрашиваем разрешение до того, как что-либо произойдёт; без согласия запись, расшифровка и AI-функции остаются выключенными. Данные и аккаунт можно удалить самостоятельно (если вы владеете рабочим пространством, где остались другие участники, сначала передайте владение или удалите их), а мы удаляем аккаунт, расшифровки и записи в течение 30 дней.",
       },
       apps: {
         q: "Какие приложения доступны?",
@@ -991,16 +991,16 @@ const ru: typeof en = {
   },
   download: {
     title: "Установите Dicta",
-    sub: "Dicta работает везде, где проходят ваши встречи — на телефоне, на компьютере и в браузере.",
+    sub: "Dicta работает везде, где проходят ваши: на телефоне, на компьютере и в браузере.",
     metaTitle: "Скачать Dicta для iPhone, Android, Mac и Windows",
     metaDesc:
-      "Скачайте Dicta для iPhone, Android, macOS и Windows или работайте в браузере. Записывайте встречи, получайте расшифровку и ИИ-резюме. Начать можно бесплатно.",
+      "Скачайте Dicta для iPhone, Android, macOS и Windows или работайте в браузере. Записывайте встречи, получайте расшифровку и ИИ-резюме. Это бесплатно.",
     desktopHeading: "Для компьютера",
     desktopSub:
-      "В фоновом режиме автоматически определяет ваши встречи и записывает их — бот не подключается к звонку.",
+      "В фоновом режиме автоматически определяет ваши встречи и записывает их, бот не подключается к звонку.",
     mobileHeading: "Для телефона",
     mobileSub:
-      "Записывайте очные встречи, читайте итоги в дороге и проводите круглые столы — когда пишут телефоны всех участников сразу. Круглый стол работает только в приложении.",
+      "Записывайте очные встречи, читайте итоги в дороге и проводите круглые столы, когда пишут телефоны всех участников сразу. Круглый стол работает только в приложении.",
     mobileScan: "Отсканируйте, чтобы установить на телефон",
     mac: "Скачать для macOS",
     windows: "Скачать для Windows",
@@ -1011,8 +1011,8 @@ const ru: typeof en = {
     windowsHint: "Windows 10/11 · 64-бит",
     osMac: "macOS",
     osWindows: "Windows",
-    note: "Бесплатно — работает с вашим аккаунтом Dicta.",
-    smartscreen: "Windows может показать предупреждение SmartScreen — нажмите «Подробнее» → «Выполнить в любом случае».",
+    note: "Бесплатно. Работает с вашим аккаунтом Dicta.",
+    smartscreen: "Windows может показать предупреждение SmartScreen. Нажмите «Подробнее» → «Выполнить в любом случае».",
     back: "Вернуться на главную",
   },
   language: "Язык",
@@ -1654,7 +1654,7 @@ const uz: typeof en = {
       },
       privacy: {
         q: "Maʼlumotlarimiz bilan qanday ishlanadi?",
-        a: "Biz maʼlumotlaringizni sotmaymiz, reklama koʻrsatmaymiz va uchrashuvlaringiz asosida AI modellarni oʻqitmaymiz. Yozuvlar yopiq obyekt omborida saqlanadi va faqat tashkilotchiga ochiq. Transkripsiya va xulosa uchun AI xizmat koʻrsatuvchilari kerak, shuning uchun bularning birortasi sodir boʻlishidan oldin ruxsatingizni soʻraymiz; rozilik boʻlmasa, yozib olish, transkripsiya va AI funksiyalari oʻchiq qoladi. Maʼlumotlaringiz va hisobingizni oʻzingiz oʻchirishingiz mumkin, biz hisob, transkripsiya va yozuvlarni 30 kun ichida olib tashlaymiz.",
+        a: "Biz maʼlumotlaringizni sotmaymiz, reklama koʻrsatmaymiz va uchrashuvlaringiz asosida AI modellarni oʻqitmaymiz. Yozuvlar begonalarga yopiq: ularni tashkilotchi, ishtirokchilar, taklif qilinganlar hamda ish maydoni egasi va administratorlari koʻra oladi. Havola orqali ulashish sukut boʻyicha yoqilgan, shuning uchun tashkilotchi oʻchirmaguncha havolasi bor har qanday tizimga kirgan odam uchrashuvni ochib, ijro etishi mumkin; yuklab olish uchun tashkilotchining ruxsati kerak. Transkripsiya va xulosa uchun AI xizmat koʻrsatuvchilari kerak, shuning uchun bularning birortasi sodir boʻlishidan oldin ruxsatingizni soʻraymiz; rozilik boʻlmasa, yozib olish, transkripsiya va AI funksiyalari oʻchiq qoladi. Maʼlumotlaringiz va hisobingizni oʻzingiz oʻchirishingiz mumkin (agar boshqa aʼzolari bor ish maydoniga egalik qilsangiz, avval egalikni topshiring yoki ularni olib tashlang), biz hisob, transkripsiya va yozuvlarni 30 kun ichida olib tashlaymiz.",
       },
       apps: {
         q: "Qanday ilovalar mavjud?",
@@ -1706,16 +1706,16 @@ const uz: typeof en = {
   },
   download: {
     title: "Dictani oʻrnating",
-    sub: "Dicta uchrashuvlaringiz qayerda boʻlsa — telefoningizda, kompyuteringizda va brauzerda ishlaydi.",
+    sub: "Dicta uchrashuvlaringiz qayerda: telefoningizda, kompyuteringizda va brauzerda ishlaydi.",
     metaTitle: "Dicta yuklab olish: iPhone, Android, Mac va Windows",
     metaDesc:
       "Dicta ilovasini iPhone, Android, macOS va Windows uchun yuklab oling yoki brauzerda ishlating. Uchrashuvni yozib oling, transkripsiya va AI xulosa oling.",
     desktopHeading: "Kompyuter uchun",
     desktopSub:
-      "Fon rejimida uchrashuvlaringizni avtomatik aniqlaydi va yozib oladi — qoʻngʻiroqqa hech qanday bot qoʻshilmaydi.",
+      "Fon rejimida uchrashuvlaringizni avtomatik aniqlaydi va yozib oladi, qoʻngʻiroqqa hech qanday bot qoʻshilmaydi.",
     mobileHeading: "Telefon uchun",
     mobileSub:
-      "Yuzma-yuz uchrashuvlarni yozib oling, xulosalarni yoʻlda oʻqing va davra suhbatlarini oʻtkazing — bunda hamma qatnashchining telefoni bir vaqtda yozadi. Davra suhbati faqat ilovada ishlaydi.",
+      "Yuzma-yuz uchrashuvlarni yozib oling, xulosalarni yoʻlda oʻqing va davra suhbatlarini oʻtkazing, bunda hamma qatnashchining telefoni bir vaqtda yozadi. Davra suhbati faqat ilovada ishlaydi.",
     mobileScan: "Telefoningizga oʻrnatish uchun skanerlang",
     mac: "macOS uchun yuklab olish",
     windows: "Windows uchun yuklab olish",
@@ -1726,8 +1726,8 @@ const uz: typeof en = {
     windowsHint: "Windows 10/11 · 64-bit",
     osMac: "macOS",
     osWindows: "Windows",
-    note: "Bepul — Dicta hisobingiz bilan ishlaydi.",
-    smartscreen: "Windows SmartScreen ogohlantirishi chiqishi mumkin — “Batafsil” → “Baribir ishga tushirish”ni tanlang.",
+    note: "Bepul. Dicta hisobingiz bilan ishlaydi.",
+    smartscreen: "Windows SmartScreen ogohlantirishi chiqishi mumkin. “Batafsil” → “Baribir ishga tushirish”ni tanlang.",
     back: "Bosh sahifaga qaytish",
   },
   language: "Til",
@@ -2374,7 +2374,7 @@ const ar: typeof en = {
       },
       privacy: {
         q: "كيف تُعالَج بياناتنا؟",
-        a: "لا نبيع بياناتك ولا نعرض إعلانات ولا نستخدم اجتماعاتك لتدريب نماذج الذكاء الاصطناعي. تُحفظ التسجيلات في مخزن كائنات خاص ولا يصل إليها سوى المضيف. يتطلب إنتاج النص والملخص مزوّدي معالجة بالذكاء الاصطناعي، لذا نطلب إذنك قبل حدوث أي شيء من ذلك؛ وبدون الموافقة تبقى ميزات التسجيل والتفريغ والذكاء الاصطناعي متوقفة. يمكنك حذف بياناتك وحسابك بنفسك، ونزيل حسابك ونصوصك وتسجيلاتك خلال 30 يومًا.",
+        a: "لا نبيع بياناتك ولا نعرض إعلانات ولا نستخدم اجتماعاتك لتدريب نماذج الذكاء الاصطناعي. التسجيلات خاصة بالمضيف والمشاركين والمدعوين ومالك مساحة العمل ومشرفيها. مشاركة الرابط مفعّلة افتراضيًا، فيستطيع أي شخص مسجّل الدخول ومعه الرابط فتح الاجتماع وتشغيله إلى أن يوقفها المضيف، ويحتاج التنزيل إلى إذن المضيف. يتطلب إنتاج النص والملخص مزوّدي معالجة بالذكاء الاصطناعي، لذا نطلب إذنك قبل حدوث أي شيء من ذلك؛ وبدون الموافقة تبقى ميزات التسجيل والتفريغ والذكاء الاصطناعي متوقفة. يمكنك حذف بياناتك وحسابك بنفسك (إذا كنت تملك مساحة عمل لا يزال فيها أعضاء آخرون فانقل الملكية أو أزِلهم أولًا)، ونزيل حسابك ونصوصك وتسجيلاتك خلال 30 يومًا.",
       },
       apps: {
         q: "ما التطبيقات المتاحة؟",
@@ -2449,8 +2449,8 @@ const ar: typeof en = {
     windowsHint: "Windows 10/11 · 64 بت",
     osMac: "macOS",
     osWindows: "Windows",
-    note: "مجاني — يعمل بحساب Dicta الخاص بك.",
-    smartscreen: 'Windows may show a SmartScreen warning — choose "مزيد من المعلومات" then "تشغيل على أي حال".',
+    note: "مجاني. يعمل بحساب Dicta الخاص بك.",
+    smartscreen: 'قد يعرض Windows تحذير SmartScreen. اختر «مزيد من المعلومات» ثم «تشغيل على أي حال».',
     back: "العودة إلى الرئيسية",
   },
   language: "اللغة",

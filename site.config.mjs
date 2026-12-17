@@ -9,7 +9,7 @@
 // So this is one source, two builds. Cloudflare Pages runs the same repo twice
 // with PUBLIC_SITE_ID set differently. (The web APP at meet.dicta.* is a single
 // deployment that reads the Host header at request time; it can do that because
-// it renders per request. See web/lib/site.ts.)
+// it renders per request.)
 //
 // Imported by astro.config.mjs and by src/i18n/locales.ts so the two cannot
 // disagree about which locales exist.

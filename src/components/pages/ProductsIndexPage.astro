@@ -1,0 +1,104 @@
+---
+// /products/: every product and AI page as a card, grouped as in the menu
+// (Meet, Capture, AI, Platform). Each card carries a cropped screenshot of the
+// real product, in the page's own language.
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/utils";
+import { PRODUCTS, type ProductGroup } from "../../lib/products";
+import { NAV } from "../../i18n/pages/nav";
+import { docCopy } from "../../i18n/pages/doc";
+import { productsIndex } from "../../i18n/pages/products/products-index";
+import { absoluteUrl, breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/jsonld";
+import { hasShot } from "../../lib/shots";
+import { pickShot } from "../../lib/product-shots";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import Breadcrumbs from "../kit/Breadcrumbs.astro";
+import ProductIcon from "../kit/ProductIcon.astro";
+import LocalShot from "../kit/LocalShot.astro";
+import BenefitGrid from "../kit/BenefitGrid.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const nav = NAV[locale];
+const d = docCopy[locale];
+const c = productsIndex[locale];
+const path = "/products";
+
+const GROUPS: ProductGroup[] = ["meet", "capture", "ai", "platform"];
+const groups = GROUPS.map((g) => ({
+  key: g,
+  title: nav.groups[g],
+  items: PRODUCTS.filter((p) => p.group === g).map((p) => {
+    const shot = p.shot ? pickShot(p.shot, locale) : undefined;
+    return { ...p, ...nav.items[p.key], href: localePath(p.route, locale), shot: shot && hasShot(shot, locale) ? shot : undefined };
+  }),
+}));
+
+const crumbs = [
+  { name: d.home, path: "/" },
+  { name: nav.products, path },
+];
+const jsonLd = [
+  collectionPageJsonLd({
+    name: c.h1,
+    description: c.metaDesc,
+    path,
+    locale,
+    inLanguage: locale,
+    items: PRODUCTS.map((p) => ({ name: nav.items[p.key].name, url: absoluteUrl(p.route, locale) })),
+  }),
+  breadcrumbJsonLd(crumbs, locale),
+];
+---
+
+<Layout title={`${c.metaTitle} | Dicta`} description={c.metaDesc} locale={locale} path={path} jsonLd={jsonLd}>
+  <Header locale={locale} path={path} />
+  <div class="flex-1" data-doc>
+    <section class="px-6 lg:px-10 pt-8 pb-6 sm:pb-8">
+      <div class="mx-auto max-w-6xl">
+        <Breadcrumbs locale={locale} crumbs={crumbs} label={d.crumbsLabel} />
+        <h1 class="mt-6 max-w-[22ch] font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold tracking-[-0.02em] leading-[1.08] text-foreground text-balance">{c.h1}</h1>
+        <p class="mt-5 max-w-[56ch] text-base sm:text-lg leading-relaxed text-muted">{c.sub}</p>
+      </div>
+    </section>
+    {
+      groups.map((g) => (
+        <section class="px-6 lg:px-10 py-8 sm:py-10" aria-labelledby={`group-${g.key}`}>
+          <div class="mx-auto max-w-6xl">
+            <h2 id={`group-${g.key}`} class="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold tracking-[-0.02em] text-foreground">{g.title}</h2>
+            <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {g.items.map((p) => (
+                <li>
+                  <a
+                    href={p.href}
+                    class="group flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {p.shot && (
+                      <div class="h-40 overflow-hidden border-b border-border bg-surface-2">
+                        <LocalShot name={p.shot} locale={locale} alt={p.name} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" class="w-full" />
+                      </div>
+                    )}
+                    <div class="flex flex-1 flex-col gap-2 p-5">
+                      <div class="flex items-center gap-2.5">
+                        <ProductIcon name={p.icon} class="flex-none text-accent" />
+                        <span class="font-display text-lg font-semibold tracking-[-0.02em] text-foreground">{p.name}</span>
+                      </div>
+                      <span class="leading-relaxed text-muted">{p.line}</span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+    <BenefitGrid title={c.guideTitle} items={c.guide} />
+    <div class="pb-14 sm:pb-20"></div>
+  </div>
+  <Footer locale={locale} path={path} />
+</Layout>

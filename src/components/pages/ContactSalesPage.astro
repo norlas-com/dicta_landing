@@ -1,0 +1,147 @@
+---
+import { SITE } from "../../../site.config.mjs";
+import type { Locale } from "../../i18n/ui";
+import { localePath, appUrl } from "../../i18n/utils";
+import { contactSalesPage } from "../../i18n/pages/contact-sales";
+import { NAV } from "../../i18n/pages/nav";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import Contact from "../Contact.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = contactSalesPage[locale];
+const origin = SITE.url;
+const home = localePath("/", locale);
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: c.faq.items.map((i) => ({
+    "@type": "Question",
+    name: i.q,
+    acceptedAnswer: { "@type": "Answer", text: i.a },
+  })),
+};
+const crumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: c.breadcrumbHome, item: `${origin}${home}` },
+    { "@type": "ListItem", position: 2, name: NAV[locale].contactSales, item: `${origin}${localePath("/contact-sales", locale)}` },
+  ],
+};
+const icons = [
+  "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
+  "M3 4h18v12H3zM8 20h8M12 16v4",
+  "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+];
+---
+
+<Layout
+  title={c.metaTitle}
+  description={c.metaDescription}
+  locale={locale}
+  path="/contact-sales"
+  jsonLd={[faqLd, crumbLd]}
+>
+  <Header locale={locale} path="/contact-sales" />
+  <div class="relative flex-1">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 pt-10 lg:pt-16 pb-14 lg:pb-20">
+      <div class="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16 items-start">
+        <div class="max-w-xl">
+          <p class="text-sm font-medium text-accent mb-4">{c.eyebrow}</p>
+          <h1 class="font-display text-[clamp(2.2rem,4.6vw,3.4rem)] font-semibold tracking-[-0.02em] leading-[1.06] text-foreground text-balance">
+            {c.h1}
+          </h1>
+          <p class="text-base sm:text-lg text-muted mt-5 leading-relaxed max-w-[48ch]">{c.intro}</p>
+          <ul class="mt-9 grid gap-6">
+            {
+              c.reasons.map((reason, i) => (
+                <li class="flex gap-4">
+                  <span class="flex-none grid place-items-center w-10 h-10 rounded-xl bg-accent-soft text-accent" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={icons[i]} /></svg>
+                  </span>
+                  <div>
+                    <h2 class="font-display text-lg font-semibold tracking-[-0.02em] text-foreground">{reason.title}</h2>
+                    <p class="text-muted mt-1 leading-relaxed">{reason.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-10 pt-6 border-t border-border text-muted">
+            {c.emailLead}
+            <a
+              href="mailto:info@dicta.uz"
+              data-analytics-event="outbound_click"
+              data-analytics-url="mailto:info@dicta.uz"
+              class="font-semibold text-accent hover:text-accent-strong"
+              dir="ltr">info@dicta.uz</a>
+          </p>
+        </div>
+        <Contact locale={locale} variant="sales" />
+      </div>
+    </div>
+
+    <section class="relative" aria-labelledby="steps-title">
+      <div class="max-w-6xl mx-auto px-6 lg:px-10 pb-14 lg:pb-20">
+        <h2 id="steps-title" class="font-display text-[1.7rem] sm:text-[2.2rem] font-semibold tracking-[-0.02em] leading-[1.1] text-foreground text-balance">
+          {c.steps.title}
+        </h2>
+        <ol class="mt-8 grid gap-4 md:grid-cols-3">
+          {
+            c.steps.items.map((step, i) => (
+              <li class="rounded-card border border-border bg-surface p-5 sm:p-6">
+                <span class="grid place-items-center w-8 h-8 rounded-full bg-accent text-accent-fg text-sm font-semibold tabular-nums">{i + 1}</span>
+                <p class="mt-4 text-foreground-soft leading-relaxed">{step}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="relative" aria-labelledby="faq-title">
+      <div class="max-w-3xl mx-auto px-6 lg:px-10 pb-16 lg:pb-24">
+        <h2 id="faq-title" class="font-display text-[1.7rem] sm:text-[2.2rem] font-semibold tracking-[-0.02em] leading-[1.1] text-foreground text-balance">
+          {c.faq.title}
+        </h2>
+        <div class="mt-8 rounded-card border border-border bg-surface px-5 sm:px-7">
+          {
+            c.faq.items.map((item, i) => (
+              <details class="group border-b border-border last:border-b-0">
+                <summary
+                  class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 min-h-11 text-start font-display text-lg font-medium leading-snug text-foreground hover:text-accent transition-colors duration-150 ease-out-expo [&::-webkit-details-marker]:hidden"
+                  data-analytics-event="faq_opened"
+                  data-analytics-question={`contact_sales_${i}`}
+                >
+                  <span>{item.q}</span>
+                  <span aria-hidden="true" class="shrink-0 grid place-items-center w-6 h-6 rounded-[6px] border border-border-strong text-accent transition-transform duration-200 ease-out-expo group-open:rotate-45">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9" /></svg>
+                  </span>
+                </summary>
+                <div class="pb-5 text-muted leading-relaxed">
+                  <p>{item.a}</p>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+        <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+          <a href={localePath("/pricing", locale)} class="text-accent hover:text-accent-strong font-medium">{c.links.pricing}</a>
+          <a href={localePath("/privacy", locale)} class="text-accent hover:text-accent-strong font-medium">{c.links.privacy}</a>
+          <a
+            href={appUrl("/sign-up")}
+            data-analytics-event="signup_start_click"
+            data-analytics-location="contact_sales_page"
+            class="text-accent hover:text-accent-strong font-medium">{c.links.signup}</a>
+        </p>
+      </div>
+    </section>
+  </div>
+  <Footer locale={locale} path="/contact-sales" />
+</Layout>

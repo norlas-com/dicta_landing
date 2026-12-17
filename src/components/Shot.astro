@@ -28,7 +28,7 @@ const widths = mobile ? [320, 480, 780] : [640, 960, 1440, 2000, 2880];
   mobile ? (
     <div class:list={["relative rounded-[2.2rem] border border-border-strong bg-surface p-2 shadow-shot", className]}>
       <div class="overflow-hidden rounded-[1.7rem] border border-border">
-        <Image src={light} alt={alt} widths={widths} sizes={sizes} format="webp" loading={eager ? "eager" : "lazy"} class:list={["block w-full h-auto", dark && "dark:hidden"]} />
+        <Image src={light} alt={alt} widths={widths} sizes={sizes} format="webp" loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} class:list={["block w-full h-auto", dark && "dark:hidden"]} />
         {dark && <Image src={dark} alt={alt} widths={widths} sizes={sizes} format="webp" loading="lazy" class="hidden dark:block w-full h-auto" />}
       </div>
     </div>

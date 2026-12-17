@@ -4,6 +4,7 @@ import { localePath } from "../i18n/utils";
 import { TOPICS, type Topic } from "./blog-topics";
 
 export { TOPICS, type Topic };
+export { productForPost } from "./blog-product";
 
 export type Post = CollectionEntry<"blog">;
 

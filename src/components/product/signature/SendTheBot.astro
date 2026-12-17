@@ -1,0 +1,72 @@
+---
+// Notetaker signature: the send-the-bot form and the five-step status, drawn
+// with the same labels as the web app. Static
+// markup, nothing here is interactive.
+import type { SendTheBotCopy } from "../../../i18n/pages/products/notetaker";
+
+interface Props {
+  copy: SendTheBotCopy;
+}
+const { copy } = Astro.props;
+const CURRENT = 2; // Recording
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="send-bot-title">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+    <div class="min-w-0">
+      <p class="text-sm font-semibold text-accent">{copy.eyebrow}</p>
+      <h2 id="send-bot-title" class:list={["mt-2", h2]}>{copy.title}</h2>
+      <p class="mt-4 max-w-[56ch] leading-relaxed text-muted">{copy.body}</p>
+    </div>
+
+    <div class="min-w-0">
+    <div aria-hidden="true" class="rounded-card border border-border bg-surface-2 p-4 sm:p-6">
+      <div class="rounded-card border border-border bg-surface p-5">
+        <p class="text-sm font-medium text-foreground">{copy.linkLabel}</p>
+        <div class="mt-2 flex flex-col gap-3 sm:flex-row">
+          <div class="flex min-h-[44px] flex-1 items-center rounded-lg border border-border-strong bg-background px-3 text-sm text-muted" dir="ltr">
+            <span class="truncate">{copy.placeholder}</span>
+          </div>
+          <div class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-accent px-5 text-sm font-semibold text-accent-fg">{copy.send}</div>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-muted">{copy.botNote}</p>
+      </div>
+
+      <div class="mt-4 rounded-card border border-border bg-surface p-5">
+        <p class="text-sm font-medium text-foreground">{copy.statusTitle}</p>
+        <ol class="mt-4 flex items-start justify-between gap-1">
+          {
+            copy.steps.map((label, i) => (
+              <li class="relative flex min-w-0 flex-1 flex-col items-center gap-2 text-center" aria-current={i === CURRENT ? "step" : undefined}>
+                {i < copy.steps.length - 1 && (
+                  <span aria-hidden="true" class:list={["absolute top-3.5 h-px w-full start-1/2", i < CURRENT ? "bg-accent" : "bg-border"]} />
+                )}
+                <span
+                  aria-hidden="true"
+                  class:list={[
+                    "relative z-10 grid h-7 w-7 place-items-center rounded-full border text-xs font-semibold",
+                    i < CURRENT && "border-accent bg-accent text-accent-fg",
+                    i === CURRENT && "border-accent bg-surface text-accent ring-4 ring-accent/20",
+                    i > CURRENT && "border-border-strong bg-surface text-muted",
+                  ]}
+                >
+                  {i < CURRENT ? (
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m2.5 6.5 2.5 2.5 4.5-5.5" />
+                    </svg>
+                  ) : (
+                    i + 1
+                  )}
+                </span>
+                <span class:list={["max-w-full break-words text-xs leading-tight", i === CURRENT ? "font-semibold text-foreground" : "text-muted"]}>{label}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+    <p class="mt-3 text-center text-sm text-muted">{copy.example}</p>
+    </div>
+  </div>
+</section>

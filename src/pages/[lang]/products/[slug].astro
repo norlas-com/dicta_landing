@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from "astro";
+import { PREFIXED_LOCALES, type Locale } from "../../../i18n/locales";
+import { PRODUCT_SLUGS, type PageKey } from "../../../lib/products";
+import ProductPage from "../../../components/pages/ProductPage.astro";
+
+// Inline `.flatMap` over imported arrays: see src/pages/[lang]/faq.astro.
+export const getStaticPaths = (() =>
+  PREFIXED_LOCALES.flatMap((lang) => PRODUCT_SLUGS.map((slug) => ({ params: { lang, slug } })))) satisfies GetStaticPaths;
+
+const { lang, slug } = Astro.params;
+---
+
+<ProductPage locale={lang as Locale} key={slug as PageKey} />

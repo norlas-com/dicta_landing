@@ -1,0 +1,55 @@
+---
+// Notetaker hero, as on the approved board: centred headline, platform pills,
+// then a stage with the web status screen and, when this language has a phone
+// capture, the phone beside it.
+import type { HeroProps } from "./types";
+import { hasOwnShot } from "../../lib/product-shots";
+import BrandIcons from "../BrandIcons.astro";
+import Breadcrumbs from "../kit/Breadcrumbs.astro";
+import LocalShot from "../kit/LocalShot.astro";
+
+type Props = HeroProps;
+const { locale, copy, crumbs, crumbsLabel, cta, secondary } = Astro.props;
+const phoneName = copy.heroPhoneShot;
+const phone = phoneName && copy.heroPhoneAlt && hasOwnShot(phoneName, locale) ? { name: phoneName, alt: copy.heroPhoneAlt } : null;
+---
+
+<section class="px-6 lg:px-10 pt-8 pb-14 sm:pb-20">
+  <div class="mx-auto max-w-6xl">
+    <Breadcrumbs locale={locale} crumbs={crumbs} label={crumbsLabel} />
+    <div class="mx-auto mt-8 max-w-3xl text-center">
+      <h1 class="font-display text-[clamp(2.2rem,4.8vw,3.8rem)] font-semibold tracking-[-0.02em] leading-[1.06] text-foreground text-balance">{copy.h1}</h1>
+      <p class="mx-auto mt-5 max-w-[56ch] text-base sm:text-lg leading-relaxed text-muted">{copy.sub}</p>
+      <div class="mt-6 flex justify-center">
+        <BrandIcons brands={["zoom", "meet", "teams"]} />
+      </div>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={cta.href}
+          data-analytics-event={cta.analytics}
+          data-analytics-location={cta.location}
+          class="inline-flex min-h-[44px] items-center rounded-lg bg-accent px-5 text-sm font-semibold text-accent-fg hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {cta.label}
+        </a>
+        <a
+          href={secondary.href}
+          class="inline-flex min-h-[44px] items-center rounded-lg border border-border-strong px-5 text-sm font-semibold text-foreground hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {secondary.label}
+        </a>
+      </div>
+    </div>
+
+    <div class="relative mt-12 rounded-card border border-border bg-surface-2 p-4 sm:p-6 lg:pb-14">
+      <LocalShot name={copy.heroShot!} locale={locale} alt={copy.heroShotAlt} sizes="(min-width: 1152px) 1100px, 100vw" eager class="w-full" />
+      {
+        phone && (
+          <div class="mx-auto mt-4 w-[200px] lg:absolute lg:bottom-4 lg:end-10 lg:mt-0 lg:w-[220px]">
+            <LocalShot name={phone.name} locale={locale} alt={phone.alt} sizes="220px" eager mobile class="w-full" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

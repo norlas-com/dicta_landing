@@ -1,0 +1,45 @@
+---
+// Centred hero: the promise, Start free and Contact sales. The product rail
+// right under it carries the visuals.
+import type { Locale } from "../../i18n/locales";
+import { t, appUrl, localePath } from "../../i18n/utils";
+import { HOME } from "../../i18n/pages/home";
+import { NAV } from "../../i18n/pages/nav";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = HOME[locale].hero;
+const d = t(locale);
+const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+---
+
+<section class="px-6 pt-16 pb-8 text-center sm:pt-24 sm:pb-10" aria-labelledby="home-title">
+  <div class="mx-auto max-w-4xl">
+    <h1 id="home-title" class="mx-auto max-w-[15ch] font-display text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-foreground text-balance">
+      {c.h1}
+    </h1>
+    <p class="mx-auto mt-6 max-w-[40rem] text-lg leading-relaxed text-muted sm:text-[1.1875rem] sm:leading-[1.6]">{c.sub}</p>
+    <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+      <a
+        href={appUrl("/sign-up")}
+        data-analytics-event="signup_start_click"
+        data-analytics-location="hero"
+        class:list={["inline-flex min-h-[52px] items-center justify-center rounded-control bg-accent px-7 text-base font-semibold text-accent-fg hover:bg-accent-strong", ring]}
+      >
+        {d.home.startFree}
+      </a>
+      <a
+        href={localePath("/contact-sales", locale)}
+        data-analytics-event="cta_clicked"
+        data-analytics-item="contact_sales"
+        data-analytics-location="hero"
+        class:list={["inline-flex min-h-[52px] items-center justify-center rounded-control border border-border-strong bg-surface px-6 text-base font-semibold text-foreground hover:bg-surface-2", ring]}
+      >
+        {NAV[locale].contactSales}
+      </a>
+    </div>
+    <p class="mt-4 text-sm text-muted">{c.note}</p>
+  </div>
+</section>

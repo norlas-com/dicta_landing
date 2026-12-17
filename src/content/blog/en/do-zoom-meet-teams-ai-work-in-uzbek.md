@@ -75,11 +75,11 @@ No tool is 100% accurate. For an important document, always review the text your
 
 Dicta was built for Uzbekistan and works in **Uzbek, Russian and English**. It detects the language automatically, supports mixed Uzbek–Russian speech, and gives you:
 
-- a full [transcript](/en/features/transcription/) with speakers separated,
-- an [AI summary](/en/features/ai-summary/) with decisions and action items,
-- support for online and [in-person meetings](/en/features/offline-recording/): put your phone on the table and press record.
+- a full [transcript](/en/products/transcribe/) with speakers separated,
+- an [AI summary](/en/ai/summaries/) with decisions and action items,
+- support for online and [in-person meetings](/en/products/recorder/): put your phone on the table and press record.
 
-Already on Zoom, Meet or Teams? You don't have to switch: the [Dicta notetaker bot](/en/features/notetaker-bot/) can join those calls and give you the transcript and summary.
+Already on Zoom, Meet or Teams? You don't have to switch: the [Dicta notetaker bot](/en/products/notetaker/) can join those calls and give you the transcript and summary.
 
 Online meetings in Dicta are free on every plan, with no time limit. Minutes are spent only on recording, transcription and AI. See [pricing](/en/pricing/).
 
@@ -106,4 +106,4 @@ Record with participants' consent, and check your organization's rules and appli
 
 International tools are good, but they were built mainly for other markets and have limited language lists. If your meetings mix Uzbek and Russian, **test your own recording**. Dicta was built for exactly that case.
 
-**[Try Dicta for free →](https://meet.dicta.uz/sign-up)** · **[Features →](/en/features/)**
+**[Try Dicta for free →](https://meet.dicta.uz/sign-up)** · **[Products →](/en/products/)**

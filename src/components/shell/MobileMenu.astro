@@ -1,0 +1,231 @@
+---
+// Mobile menu (below lg): a full-height modal <dialog>, which gives focus
+// trapping, Escape and an inert page for free. Each desktop menu becomes an
+// accordion (<details>), so every product is two taps away.
+import type { Locale } from "../../i18n/ui";
+import { LOCALES, LOCALE_LABEL, LOCALE_COOKIE } from "../../i18n/ui";
+import { t, localePath, appUrl, switchLocalePath } from "../../i18n/utils";
+import { NAV } from "../../i18n/pages/nav";
+import { navMenus } from "../../lib/nav-model";
+import Logo from "../Logo.astro";
+import StoreBadges from "../StoreBadges.astro";
+import ProductIcon from "../kit/ProductIcon.astro";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  switchPaths?: Partial<Record<Locale, string>>;
+  pagePath?: string;
+}
+const { locale, path, switchPaths, pagePath } = Astro.props;
+const d = t(locale);
+const n = NAV[locale];
+const home = localePath("/", locale);
+const menus = navMenus(locale);
+const here = localePath(pagePath ?? path, locale);
+const pricing = localePath("/pricing", locale);
+const chevron =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none"><path d="m6 9 6 6 6-6"/></svg>';
+const linkClass =
+  "flex items-center gap-3 min-h-11 py-2 text-base text-foreground-soft hover:text-foreground aria-[current=page]:text-accent aria-[current=page]:font-medium";
+---
+
+<dialog
+  data-menu
+  aria-label={n.menu}
+  tabindex="-1"
+  class="mobile-menu lg:hidden m-0 p-0 outline-none w-full max-w-none h-[100dvh] max-h-none bg-background text-foreground"
+>
+  <div class="flex flex-col h-full">
+    <div class="px-5 h-16 flex items-center justify-between flex-none border-b border-border">
+      <a href={home} aria-label="Dicta" class="inline-flex items-center min-h-11">
+        <Logo />
+      </a>
+      <button
+        type="button"
+        data-menu-close
+        aria-label={n.closeMenu}
+        class="inline-flex items-center justify-center w-11 h-11 -me-2 rounded-full hover:bg-surface-2 transition-colors"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <nav aria-label={n.mainNav} class="flex-1 overflow-y-auto px-5 pb-6">
+      {
+        menus.map((m, i) => (
+          <Fragment>
+            {/* Pricing sits between Solutions and Resources, as in the bar. */}
+            {i === 3 && (
+              <a
+                href={pricing}
+                data-analytics-event="nav_clicked"
+                data-analytics-item="pricing"
+                data-analytics-location="mobile_menu"
+                aria-current={here === pricing ? "page" : undefined}
+                class="flex items-center min-h-14 border-b border-border text-lg font-medium text-foreground aria-[current=page]:text-accent"
+              >
+                {n.pricing}
+              </a>
+            )}
+            <details data-mobile-menu={m.key} class="group border-b border-border">
+              <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex items-center justify-between min-h-14 text-lg font-medium text-foreground">
+                {m.label}
+                <Fragment set:html={chevron} />
+              </summary>
+              <div class="pb-4 space-y-4">
+                {m.sections.map((s) => (
+                  <div>
+                    {s.title && <p class="pt-1 pb-1 text-[13px] font-semibold text-muted">{s.title}</p>}
+                    <ul>
+                      {s.links.map((l) => (
+                        <li>
+                          <a
+                            href={l.href}
+                            data-analytics-event="nav_clicked"
+                            data-analytics-item={l.item}
+                            data-analytics-location="mobile_menu"
+                            aria-current={here === l.href ? "page" : undefined}
+                            class={linkClass}
+                          >
+                            {l.icon && (
+                              <span class="flex-none grid place-items-center w-8 h-8 rounded-control bg-accent-soft text-accent">
+                                <ProductIcon name={l.icon} size={16} />
+                              </span>
+                            )}
+                            {l.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                {m.key === "products" && (
+                  <a
+                    href={localePath("/download", locale)}
+                    data-analytics-event="nav_clicked"
+                    data-analytics-item="download"
+                    data-analytics-location="mobile_menu"
+                    class="inline-flex items-center min-h-11 font-semibold text-accent"
+                  >
+                    {n.downloadApps}
+                  </a>
+                )}
+                {m.key === "solutions" && (
+                  <a
+                    href={localePath("/solutions", locale)}
+                    data-analytics-event="nav_clicked"
+                    data-analytics-item="solutions"
+                    data-analytics-location="mobile_menu"
+                    class="inline-flex items-center min-h-11 font-semibold text-accent"
+                  >
+                    {n.allSolutions}
+                  </a>
+                )}
+              </div>
+            </details>
+          </Fragment>
+        ))
+      }
+
+      <p class="mt-7 text-[13px] font-semibold text-muted">{d.language}</p>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {
+          LOCALES.map((code) => (
+            <li>
+              <a
+                href={switchPaths?.[code] ?? switchLocalePath(path, code)}
+                hreflang={code}
+                lang={code}
+                data-set-locale={code}
+                data-analytics-event="language_changed"
+                data-analytics-lang={code}
+                aria-current={code === locale ? "true" : undefined}
+                class="inline-flex items-center h-11 px-4 rounded-pill border border-border text-sm text-foreground-soft aria-[current=true]:bg-foreground aria-[current=true]:text-background aria-[current=true]:border-foreground"
+              >
+                {LOCALE_LABEL[code]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex-none px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-border space-y-3">
+      <div class="grid grid-cols-2 gap-3">
+        <a
+          href={appUrl("/sign-in")}
+          data-analytics-event="login_click"
+          data-analytics-location="mobile_menu"
+          class="inline-flex items-center justify-center h-12 rounded-control border border-border-strong bg-surface text-foreground font-medium"
+        >
+          {n.signIn}
+        </a>
+        <a
+          href={localePath("/contact-sales", locale)}
+          data-analytics-event="cta_clicked"
+          data-analytics-item="contact_sales"
+          data-analytics-location="mobile_menu"
+          class="inline-flex items-center justify-center h-12 px-2 rounded-control border border-border-strong bg-surface text-foreground font-medium text-center"
+        >
+          {n.contactSales}
+        </a>
+      </div>
+      <a
+        href={appUrl("/sign-up")}
+        data-analytics-event="signup_start_click"
+        data-analytics-location="mobile_menu"
+        class="flex items-center justify-center h-12 rounded-control bg-accent text-accent-fg font-semibold hover:bg-accent-strong transition-colors"
+      >
+        {d.home.startFree}
+      </a>
+      <StoreBadges locale={locale} location="mobile_menu" class="justify-center [&>a]:flex-1 [&>a]:w-auto" />
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .mobile-menu::backdrop { background: transparent; }
+  .mobile-menu[open] { animation: mobile-menu-in 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes mobile-menu-in {
+    from { opacity: 0; transform: translateY(-8px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu[open] { animation: none; }
+  }
+</style>
+
+<script define:vars={{ cookie: LOCALE_COOKIE }}>
+  const menu = document.querySelector("[data-menu]");
+  if (menu) {
+    document.querySelector("[data-menu-open]")?.addEventListener("click", () => {
+      menu.showModal();
+      // showModal() focuses the first link (the logo) and Safari draws the
+      // focus ring around it; start on the sheet itself instead.
+      menu.focus();
+      document.documentElement.style.overflow = "hidden";
+    });
+    menu.querySelector("[data-menu-close]")?.addEventListener("click", () => menu.close());
+    menu.addEventListener("close", () => (document.documentElement.style.overflow = ""));
+    // Leaving the breakpoint with the sheet open (rotate, resize) must not
+    // leave an invisible modal blocking the page.
+    matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && menu.close());
+    // One accordion open at a time.
+    const sections = Array.from(menu.querySelectorAll("details[data-mobile-menu]"));
+    sections.forEach((s) =>
+      s.addEventListener("toggle", () => s.open && sections.forEach((o) => o !== s && (o.open = false))),
+    );
+    // Same parent-domain cookie the header language switcher sets.
+    menu.querySelectorAll("[data-set-locale]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const code = link.getAttribute("data-set-locale");
+        document.cookie = `${cookie}=${code}; path=/; max-age=31536000; domain=.dicta.uz; samesite=lax`;
+        // Also remember it host-locally: the cookie above is scoped to .dicta.uz and
+        // is not readable on dicta.live, where the first-visit auto-pick checks this.
+        try { localStorage.setItem(cookie, code); } catch (e) {}
+      });
+    });
+  }
+</script>

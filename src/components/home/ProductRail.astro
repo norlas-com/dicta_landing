@@ -1,0 +1,217 @@
+---
+// The page's signature row: one tall card per product, scroll-snapped, with
+// arrow buttons (they swap sides and direction in RTL). Each card is a real
+// link to the product page, with the product's own UI at the bottom.
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/utils";
+import { HOME } from "../../i18n/pages/home";
+import { NAV } from "../../i18n/pages/nav";
+import { PRODUCTS } from "../../lib/products";
+import type { RailCard } from "../../lib/home-rail";
+import ProductIcon from "../kit/ProductIcon.astro";
+
+interface Props {
+  locale: Locale;
+  cards: RailCard[];
+}
+const { locale, cards } = Astro.props;
+const c = HOME[locale];
+const nav = NAV[locale];
+const entry = (key: RailCard["key"]) => PRODUCTS.find((p) => p.key === key)!;
+const arrow = "grid h-11 w-11 place-items-center rounded-pill border border-border-strong bg-surface text-foreground hover:bg-surface-2 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const keys = Array.from({ length: 10 });
+// The watch app has no Arabic yet and shows English (see the Apple Watch
+// product copy), so the Arabic page draws the English labels.
+const watchLabels = locale === "ar" ? { ...HOME.en.crops, lang: "en" } : { ...c.crops, lang: locale };
+---
+
+<section class="pt-6 pb-16 sm:pb-20" aria-labelledby="rail-title">
+  <div class="mx-auto flex max-w-7xl items-end justify-between gap-4 px-6 pb-5">
+    <h2 id="rail-title" class="font-display text-xl font-semibold tracking-[-0.01em] text-foreground sm:text-[1.375rem]">{c.rail.title}</h2>
+    <div class="flex items-center gap-2">
+      <a
+        href={localePath("/products", locale)}
+        data-analytics-event="nav_clicked"
+        data-analytics-item="products"
+        data-analytics-location="product_rail"
+        class="me-2 hidden min-h-[44px] items-center gap-1 text-[0.9375rem] font-semibold text-accent hover:text-accent-strong sm:inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        {c.rail.all}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="rtl:-scale-x-100"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <button type="button" data-rail-dir="-1" aria-controls="product-rail" aria-label={c.rail.prev} class={arrow}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="rtl:-scale-x-100"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+      </button>
+      <button type="button" data-rail-dir="1" aria-controls="product-rail" aria-label={c.rail.next} class={arrow}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="rtl:-scale-x-100"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <ul id="product-rail" data-product-rail class="product-rail flex snap-x snap-mandatory gap-4 overflow-x-auto pt-1 pb-3">
+    {
+      cards.map((card, i) => {
+        const e = entry(card.key);
+        const item = nav.items[card.key];
+        const v = card.visual;
+        return (
+          <li data-rail-card class="flex-none snap-start">
+            <a
+              href={card.href}
+              data-analytics-event="cta_clicked"
+              data-analytics-location="product_rail"
+              data-analytics-item={card.key}
+              class="group flex h-[26.25rem] w-[18rem] flex-col overflow-hidden rounded-[1.125rem] border border-border bg-surface text-foreground transition-colors duration-150 hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+            >
+              <div class="px-[1.375rem] pt-[1.375rem] pb-4">
+                <p class="text-[0.8125rem] font-semibold text-accent">{nav.groups[e.group]}</p>
+                <h3 class="mt-1.5 flex items-center gap-2 font-display text-[1.3125rem] font-semibold leading-tight tracking-[-0.01em] group-hover:text-accent">
+                  <ProductIcon name={e.icon} size={20} class="flex-none text-accent" />
+                  {item.name}
+                </h3>
+                <p class="mt-1.5 text-[0.9375rem] leading-[1.45] text-muted">{item.line}</p>
+              </div>
+              <div class="relative mt-auto h-[15.625rem] overflow-hidden bg-accent-soft" aria-hidden={v.kind === "live" || v.kind === "keyboard" || v.kind === "watch-ui" ? "true" : undefined}>
+                {(v.kind === "web" || v.kind === "desktop") && (
+                  <div class="absolute start-6 top-6 w-[28.75rem] overflow-hidden rounded-ss-[0.625rem] border border-border-strong bg-surface shadow-shot">
+                    {v.kind === "desktop" && (
+                      <div class="flex h-6 items-center gap-1.5 border-b border-border bg-surface-2 px-3" dir="ltr">
+                        <span class="h-2 w-2 rounded-full bg-border-strong" />
+                        <span class="h-2 w-2 rounded-full bg-border-strong" />
+                        <span class="h-2 w-2 rounded-full bg-border-strong" />
+                      </div>
+                    )}
+                    <img
+                      src={v.src}
+                      srcset={v.srcset}
+                      width={v.width}
+                      height={v.height}
+                      alt=""
+                      loading={i === 0 ? "eager" : "lazy"}
+                      fetchpriority={i === 0 ? "high" : undefined}
+                      decoding="async"
+                      class="block h-auto w-full max-w-none"
+                    />
+                  </div>
+                )}
+                {v.kind === "phone" && (
+                  <img
+                    src={v.src}
+                    srcset={v.srcset}
+                    width={v.width}
+                    height={v.height}
+                    alt=""
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchpriority={i === 0 ? "high" : undefined}
+                    decoding="async"
+                    class="absolute left-1/2 top-[1.375rem] h-auto w-[9.375rem] max-w-none -translate-x-1/2 rounded-[1.375rem] border-[5px] border-ink shadow-shot"
+                  />
+                )}
+                {v.kind === "watch" && (
+                  <img
+                    src={v.src}
+                    srcset={v.srcset}
+                    width={v.width}
+                    height={v.height}
+                    alt=""
+                    loading={i === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                    class="absolute left-1/2 top-[2.125rem] h-auto w-[9.375rem] max-w-none -translate-x-1/2 rounded-[2.5rem] border-[8px] border-ink bg-black shadow-shot"
+                  />
+                )}
+                {v.kind === "watch-ui" && (
+                  <div dir="ltr" lang={watchLabels.lang} class="absolute left-1/2 top-[2.125rem] flex h-[11.5rem] w-[9.375rem] -translate-x-1/2 flex-col items-center rounded-[2.5rem] border-[8px] border-ink bg-[oklch(0.16_0.004_278)] px-3 pt-4 text-[oklch(0.97_0.003_278)] shadow-shot">
+                    <span class="flex items-center gap-1 text-[0.6875rem] font-semibold text-[oklch(0.7_0.19_25)]">
+                      <span class="h-1.5 w-1.5 rounded-full bg-[oklch(0.7_0.19_25)]" />
+                      {watchLabels.watchRecording}
+                    </span>
+                    <span class="mt-1 text-[1.75rem] font-bold tabular-nums leading-none" dir="ltr">0:36</span>
+                    <span class="mt-2.5 flex h-4 items-center gap-[3px]" dir="ltr">
+                      {keys.map((_, k) => (
+                        <span class="w-[3px] rounded-full bg-[oklch(0.72_0.12_278)]" style={`height:${[6, 12, 9, 16, 8, 14, 10, 15, 7, 11][k]}px`} />
+                      ))}
+                    </span>
+                    <span class="mt-auto mb-3 flex w-full items-center justify-center gap-1.5 rounded-pill bg-[oklch(0.62_0.21_25)] py-1.5 text-[0.75rem] font-semibold text-[oklch(0.99_0.003_278)]">
+                      <span class="h-2 w-2 rounded-[2px] bg-[oklch(0.99_0.003_278)]" />
+                      {watchLabels.watchStop}
+                    </span>
+                  </div>
+                )}
+                {v.kind === "live" && (
+                  <div class="absolute inset-x-[1.375rem] top-6 bottom-6 flex flex-col justify-end gap-2 rounded-xl bg-ink p-3.5 text-ink-fg">
+                    <span class="self-start text-[0.6875rem] text-ink-muted">{c.crops.liveSpeaking}</span>
+                    <span class="rounded-lg bg-ink-2 px-2.5 py-2 text-[0.8125rem] leading-snug">{c.crops.liveLine}</span>
+                    <span class="flex flex-wrap gap-1.5">
+                      <span class="rounded-pill bg-accent px-2 py-0.5 text-[0.6875rem] font-semibold text-accent-fg">{c.crops.liveSubs}</span>
+                      <span class="rounded-pill bg-ink-2 px-2 py-0.5 text-[0.6875rem] text-ink-fg">{c.crops.liveVoice}</span>
+                    </span>
+                  </div>
+                )}
+                {v.kind === "keyboard" && (
+                  <div class="absolute left-1/2 top-[1.375rem] -bottom-2.5 flex w-[10.625rem] -translate-x-1/2 flex-col gap-1.5 rounded-t-[1.125rem] bg-surface-3 px-2.5 pt-3">
+                    <span class="rounded-lg bg-surface p-2 text-[0.75rem] leading-snug text-foreground">{c.crops.keyboardText}</span>
+                    <span class="grid grid-cols-5 gap-1">
+                      {keys.map(() => (
+                        <span class="h-[1.375rem] rounded-[5px] bg-surface" />
+                      ))}
+                    </span>
+                    <span class="mt-1 grid h-[2.875rem] w-[2.875rem] place-items-center self-center rounded-full bg-accent text-accent-fg">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+                    </span>
+                  </div>
+                )}
+              </div>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  /* Cards line up with the page container (max-w-7xl, 1.5rem gutter) and
+     the row still bleeds to the screen edge. */
+  .product-rail {
+    --rail-pad: max(1.5rem, calc((100% - 80rem) / 2 + 1.5rem));
+    padding-inline: var(--rail-pad);
+    scroll-padding-inline: var(--rail-pad);
+    scrollbar-width: none;
+  }
+  .product-rail::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  for (const rail of document.querySelectorAll<HTMLElement>("[data-product-rail]")) {
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>(`[data-rail-dir][aria-controls="${rail.id}"]`)];
+    const rtl = () => getComputedStyle(rail).direction === "rtl";
+    // scrollLeft runs 0 → negative in RTL; work with the distance from the start.
+    const offset = () => Math.abs(rail.scrollLeft);
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      for (const b of buttons) {
+        const off = Number(b.dataset.railDir) < 0 ? offset() <= 2 : offset() >= max;
+        if (off && document.activeElement === b) {
+          // A disabled button drops focus to <body>: hand it to the other arrow.
+          buttons.find((o) => o !== b)?.focus();
+        }
+        b.disabled = off;
+      }
+    };
+    for (const b of buttons) {
+      b.addEventListener("click", () => {
+        const card = rail.querySelector("li");
+        const step = card ? card.getBoundingClientRect().width + 16 : 304;
+        const page = Math.max(1, Math.floor((rail.clientWidth - 48) / step)) * step;
+        const dir = Number(b.dataset.railDir) * (rtl() ? -1 : 1);
+        rail.scrollBy({ left: dir * page, behavior: reduce.matches ? "auto" : "smooth" });
+      });
+    }
+    rail.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+</script>

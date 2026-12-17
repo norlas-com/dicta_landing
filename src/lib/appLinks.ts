@@ -1,6 +1,6 @@
 // Store listings for the Dicta mobile apps.
 //
-// Mirrors web/lib/appLinks.ts in the app repo — separate repos, no shared
+// Mirrors the same constants in the app repo — separate repos, no shared
 // package, so change both together. Kept as constants rather than inlined into
 // components because the same two URLs appear on the home page, the download
 // page, the footer and the /app redirect Function.

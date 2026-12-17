@@ -6,7 +6,7 @@
 // /.well-known/apple-app-site-association); this only affects web browsers.
 //
 // Two grammars, both claimed by the apps and both handed out as bare links —
-// they mirror ONLINE_CODE_RE / ROUNDTABLE_CODE_RE in web/lib/join/codeGrammar.ts:
+// they mirror the online and round table code patterns of the web app:
 //
 //   xxx-xxxx-xxx  an online call
 //   xxxx-xxxx     a roundtable

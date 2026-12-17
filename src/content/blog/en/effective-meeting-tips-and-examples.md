@@ -156,10 +156,10 @@ An example often cited in discussions about work habits: according to media repo
 The most routine part of an effective meeting is the minutes and the tasks. That is the part Dicta takes over:
 
 - **Recording and a transcript by speaker.** You can see who said what, and the text is searchable.
-- **[AI summary](/en/features/ai-summary/).** Topics, decisions and tasks in one document that takes about 2 minutes to read.
-- **[Automatic tasks](/en/features/tasks-integrations/).** They are assigned to participants and can go to Jira, Trello, Asana and ClickUp.
+- **[AI summary](/en/ai/summaries/).** Topics, decisions and tasks in one document that takes about 2 minutes to read.
+- **[Automatic tasks](/en/products/integrations/).** They are assigned to participants and can go to Jira, Trello, Asana and ClickUp.
 - **Summary in Telegram.** The results arrive where the team already is.
-- **Any meeting format.** Dicta's online meeting room, [a bot for Zoom, Google Meet and Teams](/en/use-cases/meeting-bot/), a desktop app, and [for in-person meetings](/en/use-cases/offline-meetings/), phone recording with speaker separation.
+- **Any meeting format.** Dicta's online meeting room, [a bot for Zoom, Google Meet and Teams](/en/solutions/meeting-bot/), a desktop app, and [for in-person meetings](/en/solutions/offline-meetings/), phone recording with speaker separation.
 - **Uzbek, Russian and English.** Transcription works in three languages.
 - **AI chat across past meetings.** You can ask: "What did we decide about the budget last week?"
 

@@ -1,0 +1,85 @@
+---
+// Tasks signature: tasks with owners and due dates on the left, the places they
+// land on the right (a Trello board column and a Hisobot assignment list).
+// Recreation of the web Tasks page and the exports; sample data, labelled as an
+// example. Product names are text, no third-party logos. Static markup.
+import type { TasksToTrelloCopy } from "../../../i18n/pages/products/ai-tasks";
+
+interface Props {
+  copy: TasksToTrelloCopy;
+}
+const { copy } = Astro.props;
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const COLORS = ["#4B4FC4", "#0F7B6C", "#B4532A"];
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="tasks-to-trello-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-[62ch]">
+      <p class="text-sm font-semibold text-accent">{copy.eyebrow}</p>
+      <h2 id="tasks-to-trello-title" class:list={["mt-2", h2]}>{copy.title}</h2>
+      <p class="mt-4 leading-relaxed text-muted">{copy.body}</p>
+    </div>
+
+    <div aria-hidden="true" class="mt-8 grid items-start gap-4 rounded-card border border-border bg-surface-2 p-4 sm:p-6 lg:grid-cols-[minmax(0,6fr)_auto_minmax(0,5fr)]">
+      <div class="min-w-0 rounded-card border border-border bg-surface px-5 pb-2 pt-4">
+        <p class="text-xs font-semibold uppercase tracking-wide text-accent">{copy.meetingLabel}</p>
+        <p class="mt-1 font-display text-lg font-semibold tracking-[-0.02em] text-foreground">{copy.meeting}</p>
+        <ul class="mt-3">
+          {
+            copy.tasks.map((t) => (
+              <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-border py-3">
+                <div class="min-w-0 flex-1 basis-52">
+                  <p class="text-[15px] leading-snug text-foreground">{t.text}</p>
+                  <p class="mt-1 text-[13px] text-muted">
+                    <span class="font-semibold text-accent">@{t.who}</span> · {t.due}
+                  </p>
+                </div>
+                <span class="rounded-pill border border-border-strong px-3 py-1 text-xs font-semibold text-foreground-soft">{copy.sendTo}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="flex items-center justify-center text-xl font-bold text-accent lg:h-full">
+        <span class="rtl:-scale-x-100 max-lg:rotate-90 max-lg:rtl:rotate-90">→</span>
+      </div>
+
+      <div class="flex min-w-0 flex-col gap-4">
+        <div class="rounded-card border border-border bg-surface p-4">
+          <p class="font-semibold text-foreground" dir="ltr" style="unicode-bidi:plaintext">{copy.trello.name}</p>
+          <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-muted">{copy.trello.column}</p>
+          <ul class="mt-2 space-y-2">
+            {
+              copy.tasks.map((t, i) => (
+                <li class="rounded-lg border border-border bg-surface-2 px-3 py-2.5 shadow-sm">
+                  <p class="text-sm leading-snug text-foreground">{t.text}</p>
+                  <span class="mt-2 grid h-6 w-6 place-items-center rounded-full text-[11px] font-semibold text-accent-fg" style={`background:${COLORS[i % COLORS.length]}`}>
+                    {Array.from(t.who)[0]}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="rounded-card border border-border bg-surface p-4">
+          <p class="font-semibold text-foreground" dir="ltr" style="unicode-bidi:plaintext">{copy.hisobot.name}</p>
+          <ul class="mt-2 divide-y divide-border">
+            {
+              copy.tasks.map((t) => (
+                <li class="py-2.5">
+                  <p class="text-sm leading-snug text-foreground-soft">{t.text}</p>
+                  <p class="mt-1 text-xs text-muted">
+                    {copy.hisobot.assignedTo}: <b class="font-semibold text-foreground">{t.who}</b>
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="mt-3 text-center text-sm text-muted">{copy.sample}</p>
+  </div>
+</section>

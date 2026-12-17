@@ -73,7 +73,7 @@ Agar uchrashuv Dicta'ning o'z xonasida (meet.dicta.uz) o'tsa, bot kerak emas: yo
 - mijoz bilan sotuv va demo qo'ng'iroqlari;
 - HR suhbatlari va onlayn intervyular;
 - hamkorlar bilan muzokaralar;
-- onlayn vebinar va treninglar (Dicta vebinarlari 600 ga yaqin ishtirokchigacha qo'llaydi).
+- onlayn vebinar va treninglar (Dicta vebinarlari 50 dan 500 tagacha ishtirokchini qo'llaydi, so'rov bo'yicha undan ham ko'p).
 
 ## Xulosa
 

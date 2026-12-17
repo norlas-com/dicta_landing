@@ -1,0 +1,215 @@
+---
+import { SITE } from "../../../site.config.mjs";
+import type { Locale } from "../../i18n/locales";
+import { localePath, appUrl } from "../../i18n/utils";
+import { comparePages, COMPARE_SLUGS, type CompareSlug } from "../../i18n/pages/compare";
+import { pricingPage } from "../../i18n/pages/pricing";
+import { docCopy } from "../../i18n/pages/doc";
+import { NAV } from "../../i18n/pages/nav";
+import { fetchCatalog } from "../../lib/catalog";
+import { postsFor, postPath } from "../../lib/blog";
+import { faqJsonLd } from "../../lib/faq";
+import { breadcrumbJsonLd } from "../../lib/jsonld";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import DocHero from "../doc/DocHero.astro";
+import FaqBlock from "../kit/FaqBlock.astro";
+import StepList from "../kit/StepList.astro";
+import FinalCta from "../kit/FinalCta.astro";
+
+interface Props {
+  locale: Locale;
+  /** Omitted for the /compare/ index. */
+  slug?: CompareSlug;
+}
+const { locale, slug } = Astro.props;
+const all = comparePages[locale];
+const d = docCopy[locale];
+const nav = NAV[locale];
+const p = pricingPage[locale];
+const detail = slug ? all[slug] : undefined;
+const path = slug ? `/compare/${slug}` : "/compare";
+
+// Blog write-ups that cover the same comparison (the posts stay as they are).
+const POST_KEY: Record<CompareSlug, string> = { zoom: "zoom-alternative", "aisha-ai": "comparison" };
+const posts = await postsFor(locale);
+const postFor = (s: CompareSlug) => posts.find((x) => x.data.translationKey === POST_KEY[s]);
+
+const crumbs = [
+  { name: d.home, path: "/" },
+  { name: nav.resourceItems.compare.name, path: "/compare" },
+  ...(detail ? [{ name: detail.crumb, path }] : []),
+];
+
+// "Price to start" for Dicta comes from the live catalog, in the site currency.
+const catalog = await fetchCatalog();
+const NBSP = " ";
+const money = (prices: { UZS: number; USD: number }) =>
+  SITE.id === "uz"
+    ? `${Math.round(prices.UZS / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, NBSP)}${NBSP}${p.uzsUnit}`
+    : `$${(prices.USD / 100).toFixed(2)}`;
+const free = catalog?.plans.find((x) => x.prices.USD === 0 && x.prices.UZS === 0);
+const paid = (catalog?.plans ?? []).filter((x) => x.prices.USD > 0);
+const cheapest = paid.sort((a, b) => a.prices.USD - b.prices.USD)[0];
+const startRow =
+  detail && free && cheapest
+    ? {
+        label: detail.start.label,
+        dicta: detail.start.dicta.replace("{n}", String(free.minutes)).replace("{price}", money(cheapest.prices)),
+        other: detail.start.other,
+      }
+    : undefined;
+
+const index = all.index;
+const meta = detail ?? index;
+const faq = (detail ?? index).faq.items;
+const jsonLd = [breadcrumbJsonLd(crumbs, locale), faqJsonLd(faq)];
+const post = slug ? postFor(slug) : undefined;
+const hasComparisonPosts = posts.some((x) => x.data.topic === "comparisons");
+const cardsEntries = COMPARE_SLUGS.map((s) => ({ slug: s, ...all[s] }));
+---
+
+<Layout title={`${meta.metaTitle} | Dicta`} description={meta.metaDescription} locale={locale} path={path} jsonLd={jsonLd}>
+  <Header locale={locale} path={path} />
+  <div class="flex-1" data-doc>
+    {
+      detail ? (
+        <>
+          <DocHero locale={locale} crumbs={crumbs} h1={detail.h1} sub={detail.sub} />
+
+          <section class="px-6 lg:px-10 pb-4">
+            <p class="mx-auto max-w-6xl rounded-card border border-border bg-surface-2 px-5 py-4 text-sm leading-relaxed text-muted">
+              {detail.disclosure}
+            </p>
+          </section>
+
+          <section class="px-6 lg:px-10 py-8 sm:py-12" aria-labelledby="table-title">
+            <div class="mx-auto max-w-6xl">
+              <h2 id="table-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+                {detail.tableTitle}
+              </h2>
+              <div class="scroll-cue-x mt-6 overflow-x-auto rounded-card border border-border bg-surface">
+                <table class="w-full min-w-[44rem] border-collapse text-start text-[15px] leading-relaxed">
+                  <caption class="sr-only">{detail.caption}</caption>
+                  <thead>
+                    <tr class="border-b border-border">
+                      <th scope="col" class="w-[18%] px-4 py-4 text-start font-semibold text-muted sm:px-5">{detail.cols.aspect}</th>
+                      <th scope="col" class="w-[41%] px-4 py-4 text-start font-semibold text-accent sm:px-5">{detail.cols.dicta}</th>
+                      <th scope="col" class="w-[41%] px-4 py-4 text-start font-semibold text-foreground sm:px-5">{detail.cols.other}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[...detail.rows, ...(startRow ? [startRow] : [])].map((r) => (
+                      <tr class="border-b border-border last:border-b-0 align-top">
+                        <th scope="row" class="px-4 py-4 text-start font-medium text-foreground-soft sm:px-5">{r.label}</th>
+                        <td class="px-4 py-4 text-foreground sm:px-5">{r.dicta}</td>
+                        <td class="px-4 py-4 text-muted sm:px-5">{r.other}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="px-6 lg:px-10 py-8 sm:py-12" aria-labelledby="choose-title">
+            <div class="mx-auto max-w-6xl">
+              <h2 id="choose-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+                {detail.chooseTitle}
+              </h2>
+              <div class="mt-6 grid gap-4 md:grid-cols-2">
+                {[detail.chooseDicta, detail.chooseOther].map((col) => (
+                  <div class="rounded-card border border-border bg-surface p-6">
+                    <h3 class="font-display text-lg font-semibold tracking-[-0.02em] text-foreground">{col.title}</h3>
+                    <ul class="mt-4 grid gap-3">
+                      {col.items.map((it) => (
+                        <li class="flex gap-2.5 leading-relaxed text-muted">
+                          <span aria-hidden="true" class="font-bold text-accent">✓</span>
+                          <span>{it}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section class="px-6 lg:px-10 py-8 sm:py-12">
+            <div class="mx-auto max-w-3xl">
+              <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{detail.nextTitle}</h2>
+              <p class="mt-4 max-w-[62ch] text-base leading-relaxed text-muted">{detail.nextBody}</p>
+              {post && (
+                <p class="mt-4">
+                  <a href={postPath(post)} class="inline-flex min-h-[44px] items-center font-medium text-accent hover:text-accent-strong">{detail.postLabel}</a>
+                </p>
+              )}
+            </div>
+          </section>
+
+          <FaqBlock title={detail.faq.title} items={detail.faq.items} />
+          <FinalCta
+            title={detail.cta.title}
+            body={detail.cta.body}
+            cta={{ label: detail.cta.label, href: appUrl("/sign-up"), analytics: "signup_start_click", location: "compare_detail_footer" }}
+            secondary={{ label: d.seePricing, href: localePath("/pricing", locale) }}
+          />
+        </>
+      ) : (
+        <>
+          <DocHero locale={locale} crumbs={crumbs} h1={index.h1} sub={index.sub} />
+
+          <section class="px-6 lg:px-10 py-6 sm:py-10" aria-labelledby="cards-title">
+            <div class="mx-auto max-w-6xl">
+              <h2 id="cards-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground">{index.cardsTitle}</h2>
+              <ul class="mt-6 grid gap-4 md:grid-cols-2">
+                {cardsEntries.map((c) => (
+                  <li>
+                    <a
+                      href={localePath(`/compare/${c.slug}`, locale)}
+                      class="group flex h-full min-h-[44px] flex-col gap-2 rounded-card border border-border bg-surface p-6 hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <span class="font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{c.crumb}</span>
+                      <span class="leading-relaxed text-muted">{c.card}</span>
+                      <span class="mt-2 text-sm font-semibold text-accent group-hover:text-accent-strong">{index.read}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section class="px-6 lg:px-10 py-8 sm:py-12" aria-labelledby="method-title">
+            <div class="mx-auto max-w-3xl">
+              <h2 id="method-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{index.methodTitle}</h2>
+              <ul class="mt-6 grid gap-3">
+                {index.method.map((m) => (
+                  <li class="flex gap-2.5 leading-relaxed text-muted">
+                    <span aria-hidden="true" class="font-bold text-accent">✓</span>
+                    <span>{m}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <StepList title={index.testTitle} steps={index.testSteps} />
+          {hasComparisonPosts && (
+            <p class="mx-auto max-w-6xl px-6 pb-4 lg:px-10">
+              <a href={localePath("/blog/topic/comparisons", locale)} class="inline-flex min-h-[44px] items-center font-medium text-accent hover:text-accent-strong">{index.blogLabel}</a>
+            </p>
+          )}
+          <FaqBlock title={index.faq.title} items={index.faq.items} />
+          <FinalCta
+            title={index.cta.title}
+            body={index.cta.body}
+            cta={{ label: index.cta.label, href: appUrl("/sign-up"), analytics: "signup_start_click", location: "compare_index_footer" }}
+            secondary={{ label: d.seePricing, href: localePath("/pricing", locale) }}
+          />
+        </>
+      )
+    }
+  </div>
+  <Footer locale={locale} path={path} />
+</Layout>

@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from "astro";
+import { DEFAULT_LOCALE } from "../../i18n/locales";
+import { AI_SLUGS, type PageKey } from "../../lib/products";
+import ProductPage from "../../components/pages/ProductPage.astro";
+
+export const getStaticPaths = (() => AI_SLUGS.map((slug) => ({ params: { slug } }))) satisfies GetStaticPaths;
+
+const { slug } = Astro.params;
+---
+
+<ProductPage locale={DEFAULT_LOCALE} key={`ai/${slug}` as PageKey} />

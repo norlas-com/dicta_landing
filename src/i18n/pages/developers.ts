@@ -31,7 +31,7 @@ export const developersPage: Record<Locale, DevelopersPageCopy> = {
   en: {
     metaTitle: "Dicta integrations and API: Trello, Telegram and more | Dicta",
     metaDescription:
-      "Send action items from your meetings to Trello, Jira, ClickUp, Asana or Hisobot, get recaps in Telegram, and ask us about API access for sending recordings and getting transcripts back.",
+      "Send meeting action items to Trello, Jira, ClickUp, Asana or Hisobot, get recaps in Telegram, and request API access for recordings and transcripts.",
     breadcrumbHome: "Home",
     h1: "Dicta integrations and API access",
     intro:
@@ -80,7 +80,7 @@ export const developersPage: Record<Locale, DevelopersPageCopy> = {
   ru: {
     metaTitle: "Интеграции и API Dicta: Trello, Telegram и другое | Dicta",
     metaDescription:
-      "Отправляйте задачи со встреч в Trello, Jira, ClickUp, Asana или Hisobot, получайте резюме в Telegram и запросите доступ к API, чтобы отправлять записи и получать расшифровки.",
+      "Отправляйте задачи со встреч в Trello, Jira, ClickUp, Asana или Hisobot, получайте резюме в Telegram и запросите доступ к API для записей и расшифровок.",
     breadcrumbHome: "Главная",
     h1: "Интеграции и доступ к API Dicta",
     intro:
@@ -129,7 +129,7 @@ export const developersPage: Record<Locale, DevelopersPageCopy> = {
   uz: {
     metaTitle: "Dicta integratsiyalari va API: Trello, Telegram va boshqalar | Dicta",
     metaDescription:
-      "Uchrashuvlardagi vazifalarni Trello, Jira, ClickUp, Asana yoki Hisobotga yuboring, xulosalarni Telegramda oling va yozuv yuborib, transkripsiya olish uchun API ruxsatini soʻrang.",
+      "Uchrashuv vazifalarini Trello, Jira, ClickUp, Asana yoki Hisobotga yuboring, xulosalarni Telegramda oling, yozuvlar uchun API ruxsatini soʻrang.",
     breadcrumbHome: "Bosh sahifa",
     h1: "Dicta integratsiyalari va API ruxsati",
     intro:
@@ -153,7 +153,7 @@ export const developersPage: Record<Locale, DevelopersPageCopy> = {
         },
         {
           name: "Telegram",
-          body: "Telegram akkauntingizni bogʻlang — Dicta har bir uchrashuv xulosasini yuboradi: asosiy qarorlar, mavzular va vazifalar.",
+          body: "Telegram akkauntingizni bogʻlang, Dicta har bir uchrashuv xulosasini yuboradi: asosiy qarorlar, mavzular va vazifalar.",
         },
         {
           name: "AI yordamchilar (MCP)",
@@ -178,7 +178,7 @@ export const developersPage: Record<Locale, DevelopersPageCopy> = {
   ar: {
     metaTitle: "تكاملات Dicta وواجهة API: Trello وTelegram وغيرها | Dicta",
     metaDescription:
-      "أرسل مهام اجتماعاتك إلى Trello أو Jira أو ClickUp أو Asana أو Hisobot، واستلم الملخصات في Telegram، واطلب الوصول إلى واجهة API لإرسال التسجيلات واستلام النصوص.",
+      "أرسل مهام اجتماعاتك إلى Trello أو Jira أو ClickUp أو Asana أو Hisobot، واستلم الملخصات في Telegram، واطلب الوصول إلى API لإرسال التسجيلات واستلام النصوص.",
     breadcrumbHome: "الرئيسية",
     h1: "تكاملات Dicta والوصول إلى واجهة API",
     intro:

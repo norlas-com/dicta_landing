@@ -30,7 +30,7 @@ faq:
 
 Bu holat tanish. Mijoz qoʻngʻiroqqa kiradi, «Yozuv boti uchrashuvga qoʻshildi» degan yozuvni koʻradi va kayfiyat oʻzgaradi. Kimdir uni kim taklif qilganini soʻraydi. Boshqasi yozuv qayoqqa ketishini bilmoqchi boʻladi. Suhbat ortiqcha taranglik bilan boshlanadi.
 
-**Dictaning kompyuter ilovasi buni uchrashuvni oʻz kompyuteringizdan yozib olish bilan hal qiladi.** Qoʻngʻiroqqa bot kirmaydi, xonada ortiqcha ishtirokchi paydo boʻlmaydi, uchrashuvdan keyin esa spikerlar boʻyicha transkripsiya va AI xulosani olasiz. [Ilova](/features/desktop-app/) **macOS va Windows** uchun mavjud, **Zoom, Google Meet va Microsoft Teams** bilan ishlaydi va qoʻngʻiroqni oʻzi aniqlaydi.
+**Dictaning kompyuter ilovasi buni uchrashuvni oʻz kompyuteringizdan yozib olish bilan hal qiladi.** Qoʻngʻiroqqa bot kirmaydi, xonada ortiqcha ishtirokchi paydo boʻlmaydi, uchrashuvdan keyin esa spikerlar boʻyicha transkripsiya va AI xulosani olasiz. [Ilova](/products/apps/) **macOS va Windows** uchun mavjud, **Zoom, Google Meet va Microsoft Teams** bilan ishlaydi va qoʻngʻiroqni oʻzi aniqlaydi.
 
 ## Botsiz uchrashuv yozish nima
 

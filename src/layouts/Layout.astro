@@ -1,13 +1,13 @@
 ---
 import "../styles/global.css";
 import { LOCALES, DEFAULT_LOCALE, dirFor, type Locale } from "../i18n/ui";
-import type { VisitTopic } from "../i18n/pages/meeting-ui";
 import { SITE } from "../../site.config.mjs";
 import { localePath, switchLocalePath } from "../i18n/utils";
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import interCyr from "@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url";
+import interTightLatin from "@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url";
+import interTightCyr from "@fontsource-variable/inter-tight/files/inter-tight-cyrillic-wght-normal.woff2?url";
 import literataLatin from "@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2?url";
-import literataCyr from "@fontsource-variable/literata/files/literata-cyrillic-opsz-normal.woff2?url";
 
 interface Props {
   title: string;
@@ -24,8 +24,6 @@ interface Props {
    *  default "same bare path in every locale" hreflang set. */
   alternates?: Partial<Record<Locale, string>>;
   ogType?: "website" | "article";
-  /** What this page is about, for the visit recap ("Looked at: Pricing"). */
-  visitTopic?: VisitTopic;
   /** The page's LCP image (a blog cover), fetched from <head> instead of when
    *  the parser reaches it ~40 KB into the body. */
   preloadImage?: string;
@@ -41,7 +39,6 @@ const {
   noindex = false,
   alternates,
   ogType = "website",
-  visitTopic,
   preloadImage,
 } = Astro.props;
 
@@ -105,14 +102,16 @@ const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID ?? "2903159800040870";
 
 const ymScript = `window.__ymId=${ymNum};(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${ymNum},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});`;
 
-// Preload only the font subsets the first paint of this locale uses. Arabic
-// pages resolve Noto Sans Arabic through unicode-range, so nothing is guessed.
+// Preload only the font subsets the first paint of this locale uses: Inter
+// (body), Inter Tight (headings) and the Latin Literata of the "Dicta"
+// wordmark. Arabic pages resolve Noto Sans Arabic through unicode-range, so
+// nothing is guessed.
 const preloadFonts =
   locale === "ru"
-    ? [interCyr, literataCyr]
+    ? [interCyr, interTightCyr, literataLatin]
     : locale === "ar"
       ? []
-      : [interLatin, literataLatin];
+      : [interLatin, interTightLatin, literataLatin];
 
 // Site-wide entities, emitted on the home page of each locale.
 const siteJsonLd =
@@ -313,7 +312,7 @@ const siteJsonLd =
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#1A1922" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#F7F7FA" media="(prefers-color-scheme: light)" />
 
     {
       [...siteJsonLd, ...jsonLd].map((obj) => (
@@ -324,17 +323,14 @@ const siteJsonLd =
       ))
     }
   </head>
-  <body class="font-sans" data-fp={noindex ? "0" : "1"} data-visit-topic={visitTopic}>
+  <body class="font-sans" data-fp={noindex ? "0" : "1"}>
     <main class="min-h-screen bg-background text-foreground flex flex-col">
       <slot />
     </main>
 
     <script>
-      // Scroll-reveal: elements with .reveal rise in on first intersection;
-      // .notes-in lines of the meeting notes write themselves in the same way.
-      // Lines tied to a scene ([data-notes-scene], the home page) are written
-      // by their scene instead: see MeetingScenes.astro.
-      const revealables = document.querySelectorAll(".reveal, .reveal-shot, .notes-in:not([data-notes-scene])");
+      // Scroll-reveal: elements with .reveal rise in on first intersection.
+      const revealables = document.querySelectorAll(".reveal, .reveal-shot");
       if (revealables.length) {
         const io = new IntersectionObserver(
           (entries) => {

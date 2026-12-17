@@ -1,0 +1,58 @@
+---
+// Apps hero: copy and a row of platform chips on one side, the web app
+// capture with the phone capture overlapping it on the other. A phone from
+// another language is never shown: without one the web capture stands alone.
+import type { HeroProps } from "./types";
+import type { AppsSignatureCopy } from "../../i18n/pages/products/apps";
+import { hasOwnShot } from "../../lib/product-shots";
+import Breadcrumbs from "../kit/Breadcrumbs.astro";
+import LocalShot from "../kit/LocalShot.astro";
+
+type Props = HeroProps;
+const { locale, copy, crumbs, crumbsLabel, cta, secondary } = Astro.props;
+const hero = (copy.signature as unknown as AppsSignatureCopy).hero;
+const phone = copy.heroPhoneShot && copy.heroPhoneAlt && hasOwnShot(copy.heroPhoneShot, locale) ? { name: copy.heroPhoneShot, alt: copy.heroPhoneAlt } : null;
+---
+
+<section class="overflow-hidden border-b border-border bg-surface px-6 lg:px-10 pt-8">
+  <div class="mx-auto max-w-6xl">
+    <Breadcrumbs locale={locale} crumbs={crumbs} label={crumbsLabel} />
+    <div class="mt-6 grid items-end gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
+      <div class="pb-2 lg:pb-16">
+        <h1 class="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold tracking-[-0.02em] leading-[1.08] text-foreground text-balance">{copy.h1}</h1>
+        <p class="mt-5 max-w-[56ch] text-base sm:text-lg leading-relaxed text-muted">{copy.sub}</p>
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label={hero.platformsLabel}>
+          {hero.platforms.map((p) => <li class="inline-flex min-h-[32px] items-center rounded-pill border border-border-strong bg-surface-2 px-3 text-sm font-medium text-foreground-soft">{p}</li>)}
+        </ul>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={cta.href}
+            data-analytics-event={cta.analytics}
+            data-analytics-location={cta.location}
+            class="inline-flex min-h-[44px] items-center rounded-lg bg-accent px-5 text-sm font-semibold text-accent-fg hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {cta.label}
+          </a>
+          <a
+            href={secondary.href}
+            class="inline-flex min-h-[44px] items-center rounded-lg border border-border-strong px-5 text-sm font-semibold text-foreground hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {secondary.label}
+          </a>
+        </div>
+      </div>
+
+      <div class="relative rounded-t-card bg-surface-2 px-4 pt-6 sm:px-6 lg:pt-9">
+        <LocalShot name={copy.heroShot!} locale={locale} alt={copy.heroShotAlt} sizes="(min-width: 1152px) 620px, 100vw" eager class="w-full" />
+        {
+          phone && (
+            <div class="mx-auto mt-4 w-[180px] lg:absolute lg:bottom-0 lg:end-6 lg:mt-0 lg:w-[190px]">
+              <LocalShot name={phone.name} locale={locale} alt={phone.alt} sizes="190px" mobile class="w-full" />
+            </div>
+          )
+        }
+        <div class="h-6 lg:h-9"></div>
+      </div>
+    </div>
+  </div>
+</section>

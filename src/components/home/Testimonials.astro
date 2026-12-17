@@ -1,0 +1,56 @@
+---
+// "What our clients say": real quotes only, from TESTIMONIALS in
+// src/i18n/pages/home.ts. Renders nothing while that list is empty.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { Locale } from "../../i18n/locales";
+import { HOME, TESTIMONIALS } from "../../i18n/pages/home";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = HOME[locale].testimonials;
+const avatars = import.meta.glob<ImageMetadata>("../../assets/testimonials/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" });
+const avatarFor = (name?: string) => {
+  if (!name) return undefined;
+  const hit = Object.entries(avatars).find(([k]) => k.replace(/\.[a-z]+$/, "").endsWith(`/testimonials/${name}`));
+  return hit?.[1];
+};
+const items = TESTIMONIALS.map((q) => ({ ...q, img: avatarFor(q.avatar) }));
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("");
+---
+
+{
+  items.length > 0 && (
+    <section data-testimonials class="px-6 pb-24" aria-labelledby="testimonials-title">
+      <div class="mx-auto max-w-7xl">
+        <p class="text-sm font-semibold text-accent">{c.kicker}</p>
+        <h2 id="testimonials-title" class="mt-2 font-display text-[clamp(1.875rem,3vw,2.625rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground">{c.title}</h2>
+        <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((q) => (
+            <figure class="flex min-w-0 flex-col gap-5 rounded-[1.125rem] border border-border bg-surface p-7">
+              <blockquote class="text-lg leading-relaxed text-foreground">{q.quote[locale]}</blockquote>
+              <figcaption class="mt-auto flex items-center gap-3 border-t border-border pt-4">
+                {q.img ? (
+                  <Image src={q.img} alt="" width={44} height={44} densities={[1, 2]} format="webp" loading="lazy" class="h-11 w-11 flex-none rounded-full object-cover" />
+                ) : (
+                  <span aria-hidden="true" class="grid h-11 w-11 flex-none place-items-center rounded-full bg-accent-soft font-semibold text-accent">{initials(q.name)}</span>
+                )}
+                <span class="min-w-0">
+                  <span class="block text-[0.9375rem] font-semibold text-foreground">{q.name}</span>
+                  <span class="block text-sm text-muted">{q.role[locale]}, {q.company}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

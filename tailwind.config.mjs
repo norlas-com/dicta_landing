@@ -1,6 +1,6 @@
 /**
  * Dicta design tokens, ported from the app (web/tailwind.config.ts and
- * web/DESIGN.md): warm paper + indigo ink, Literata display over Inter UI.
+ * web/DESIGN.md): cool neutrals + indigo ink, Inter Tight headings over Inter UI.
  * Colors resolve to CSS variables in src/styles/global.css; the `.light` /
  * `.dark` class on <html> drives the theme switch. No gradients: the old
  * violet → cyan brand gradient is retired.
@@ -96,15 +96,19 @@ export default {
           "Roboto",
           "sans-serif",
         ],
+        // Headings: Inter Tight 600. The serif survives only in the "Dicta"
+        // wordmark (Logo.astro uses font-serif).
         display: [
-          "var(--font-serif)",
+          "var(--font-display)",
           "var(--font-arabic)",
-          "Literata",
-          "ui-serif",
-          "Georgia",
-          "Cambria",
-          "Times New Roman",
-          "serif",
+          "Inter Tight",
+          "Inter",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "sans-serif",
         ],
         serif: ["var(--font-serif)", "var(--font-arabic)", "Literata", "ui-serif", "Georgia", "serif"],
         // No Arabic face here (see .meeting-label in global.css): Arabic

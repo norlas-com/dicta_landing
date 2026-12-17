@@ -81,7 +81,7 @@ Anthropic MCPni 2024-yil 25-noyabrda taqdim etgan. OpenAI uni 2025-yil martida q
 
 Dicta MCPni qoʻllab-quvvatlaydi: [dasturchilar sahifasiga](/developers/) koʻra, Dictani MCP ni qoʻllaydigan AI yordamchilarga ulash va uchrashuvlaringiz bilan oʻzingiz ishlatadigan yordamchidan ishlash mumkin.
 
-Bu muhim, chunki uchrashuvlarda koʻp qarorlar boʻladi, ular aks holda yozuvlar va qaydlarda qolib ketadi. Dicta allaqachon uchrashuvlarni yozib oladi, ularni spikerlar boʻyicha oʻzbek, rus va ingliz tillarida matnga aylantiradi va qarorlar hamda [vazifalar](/features/tasks-integrations/) bilan [AI xulosa](/features/ai-summary/) tayyorlaydi. MCP — yordamchi bu bilimlarga qoʻlda koʻchirmasdan murojaat qilishi uchun koʻprik.
+Bu muhim, chunki uchrashuvlarda koʻp qarorlar boʻladi, ular aks holda yozuvlar va qaydlarda qolib ketadi. Dicta allaqachon uchrashuvlarni yozib oladi, ularni spikerlar boʻyicha oʻzbek, rus va ingliz tillarida matnga aylantiradi va qarorlar hamda [vazifalar](/products/integrations/) bilan [AI xulosa](/ai/summaries/) tayyorlaydi. MCP — yordamchi bu bilimlarga qoʻlda koʻchirmasdan murojaat qilishi uchun koʻprik.
 
 ## MCP xavfsizmi
 

@@ -1,0 +1,38 @@
+---
+// Visible FAQ on native <details>/<summary>. The FAQPage JSON-LD comes from
+// faqJsonLd() in src/lib/faq.ts, passed to Layout by the page.
+interface Props {
+  title: string;
+  items: { q: string; a: string; key?: string }[];
+  /** When set, each question emits faq_opened with data-analytics-question
+   *  = item.key, or `${analyticsPrefix}_${index}` when the item has no key. */
+  analyticsPrefix?: string;
+}
+const { title, items, analyticsPrefix } = Astro.props;
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14">
+  <div class="mx-auto max-w-3xl">
+    <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{title}</h2>
+    <div class="mt-6 rounded-card border border-border bg-surface px-5 sm:px-7">
+      {
+        items.map((item, i) => (
+          <details class="group border-b border-border last:border-b-0">
+            <summary
+              data-analytics-event={analyticsPrefix ? "faq_opened" : undefined}
+              data-analytics-question={analyticsPrefix ? (item.key ?? `${analyticsPrefix}_${i}`) : undefined}
+              class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-start font-display text-lg font-medium leading-snug text-foreground hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+              <span>{item.q}</span>
+              <span aria-hidden="true" class="grid h-6 w-6 flex-none place-items-center text-accent transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M6 1.5v9M1.5 6h9" />
+                </svg>
+              </span>
+            </summary>
+            <p class="pb-5 leading-relaxed text-muted">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

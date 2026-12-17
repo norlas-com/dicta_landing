@@ -1,0 +1,93 @@
+---
+import { SITE } from "../../../site.config.mjs";
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/utils";
+import { faqJsonLd } from "../../lib/faq";
+import { breadcrumbJsonLd } from "../../lib/jsonld";
+import { enterprisePage } from "../../i18n/pages/enterprise";
+import { USE_CASES } from "../../i18n/pages/use-cases";
+import { docCopy } from "../../i18n/pages/doc";
+import { NAV } from "../../i18n/pages/nav";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import DocHero from "../doc/DocHero.astro";
+import BenefitGrid from "../kit/BenefitGrid.astro";
+import StepList from "../kit/StepList.astro";
+import FaqBlock from "../kit/FaqBlock.astro";
+import ActionLink from "../company/ActionLink.astro";
+import CtaBand from "../company/CtaBand.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = enterprisePage[locale];
+const d = docCopy[locale];
+const path = "/enterprise";
+const crumbs = [
+  { name: d.home, path: "/" },
+  { name: NAV[locale].sizes.enterprise, path },
+];
+const jsonLd = [breadcrumbJsonLd(crumbs, locale), faqJsonLd(c.faq)];
+const contact = localePath("/contact-sales", locale);
+const where = (w: string) => ({ "data-analytics-event": "cta_clicked", "data-analytics-location": w, "data-analytics-target": "contact_sales" });
+const solutions = ["government", "education", "sales-calls", "hr-interviews", "online-meetings"] as const;
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+---
+
+<Layout title={`${c.metaTitle} | Dicta`} description={c.metaDescription} locale={locale} path={path} jsonLd={jsonLd}>
+  <Header locale={locale} path={path} />
+  <div class="flex-1" data-doc>
+    <DocHero locale={locale} crumbs={crumbs} h1={c.h1} sub={c.sub}>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <ActionLink href={contact} attrs={where("enterprise_hero")}>{c.ctaPrimary}</ActionLink>
+        <ActionLink href={localePath("/security", locale)} variant="secondary">{c.ctaSecondary}</ActionLink>
+      </div>
+    </DocHero>
+
+    <BenefitGrid title={c.benefitsTitle} items={c.benefits} />
+    <StepList title={c.stepsTitle} steps={c.steps} />
+
+    <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="users-title">
+      <div class="mx-auto max-w-6xl">
+        <h2 id="users-title" class={h2}>{c.usersTitle}</h2>
+        <p class="mt-4 max-w-[62ch] leading-relaxed text-muted">{c.usersBody}</p>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          {
+            solutions.map((s) => (
+              <li>
+                <a
+                  href={localePath(`/solutions/${s}`, locale)}
+                  class="inline-flex min-h-[44px] items-center rounded-pill border border-border bg-surface px-4 text-sm font-medium text-foreground hover:border-border-strong hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {USE_CASES[s][locale].name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="data-title">
+      <div class="mx-auto max-w-3xl">
+        <h2 id="data-title" class={h2}>{c.dataTitle}</h2>
+        <p class="mt-4 max-w-[62ch] leading-relaxed text-muted">{c.dataBody}</p>
+        {SITE.id === "uz" && <p class="mt-3 max-w-[62ch] leading-relaxed text-muted">{c.itPark}</p>}
+        <p class="mt-5">
+          <ActionLink href={localePath("/security", locale)} variant="secondary">{c.dataLink}</ActionLink>
+        </p>
+      </div>
+    </section>
+
+    <FaqBlock title={c.faqTitle} items={c.faq} analyticsPrefix="enterprise" />
+    <CtaBand
+      title={c.ctaTitle}
+      body={c.ctaBody}
+      cta={{ label: c.ctaPrimary, href: contact, attrs: where("enterprise_cta") }}
+      secondary={{ label: d.seePricing, href: localePath("/pricing", locale) }}
+    />
+  </div>
+  <Footer locale={locale} path={path} />
+</Layout>

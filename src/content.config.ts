@@ -1,6 +1,7 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 import { TOPICS } from "./lib/blog-topics";
+import { PRODUCTS, type PageKey } from "./lib/products";
 
 // Blog posts live in src/content/blog/<lang>/<slug>.md (see docs/blog-authoring.md).
 // `slug` becomes the entry id, so it must be unique across ALL languages; use a
@@ -20,6 +21,8 @@ const blog = defineCollection({
     slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase latin letters, digits and dashes only"),
     translationKey: z.string(),
     topic: z.enum(TOPICS),
+    // Product page the post points to; else derived from topic and tags (productForPost).
+    product: z.enum(PRODUCTS.map((p) => p.key) as [PageKey, ...PageKey[]]).optional(),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),

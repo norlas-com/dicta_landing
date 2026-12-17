@@ -1,151 +1,276 @@
 ---
 import { SITE } from "../../../site.config.mjs";
-import type { Locale } from "../../i18n/ui";
-import { t, localePath, appUrl } from "../../i18n/utils";
-import { pricingPage } from "../../i18n/pages/pricing";
-import { fetchCatalog } from "../../lib/catalog";
+import type { Locale } from "../../i18n/locales";
+import { localePath, appUrl } from "../../i18n/utils";
+import { pricingPage, type PricingFeature } from "../../i18n/pages/pricing";
+import { docCopy } from "../../i18n/pages/doc";
+import { NAV } from "../../i18n/pages/nav";
+import { fetchCatalog, type CatalogPrices } from "../../lib/catalog";
+import { breadcrumbJsonLd, absoluteUrl } from "../../lib/jsonld";
+import { faqJsonLd } from "../../lib/faq";
 import Layout from "../../layouts/Layout.astro";
-import Header from "../Header.astro";
-import Footer from "../Footer.astro";
-import Pricing from "../Pricing.astro";
-import { meetingUi } from "../../i18n/pages/meeting-ui";
-import Room from "../meeting/Room.astro";
-import NotesCard from "../meeting/NotesCard.astro";
-import NotesItem from "../meeting/NotesItem.astro";
-import ClosingRoom from "../meeting/ClosingRoom.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import DocHero from "../doc/DocHero.astro";
+import FaqBlock from "../kit/FaqBlock.astro";
+import FinalCta from "../kit/FinalCta.astro";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const c = pricingPage[locale];
-const k = c.compare;
-const p = t(locale).pricing;
-const m = meetingUi(locale);
+const d = docCopy[locale];
+const nav = NAV[locale];
 const catalog = await fetchCatalog();
+const plans = (catalog?.plans ?? []).filter((p) => p.id !== "custom");
+const packs = catalog?.packs ?? [];
 
-const home = localePath("/", locale);
-const homeBase = home === "/" ? "" : home;
-const contactHref = `${homeBase}/#contact`;
-
+// so'm on dicta.uz, US dollars on dicta.live. The switch below changes it.
+type Cur = "UZS" | "USD";
+const defaultCur: Cur = SITE.id === "uz" ? "UZS" : "USD";
+const NBSP = " ";
 const group = (n: number) =>
   Math.round(n)
     .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-const uzs = (minor: number) => (minor === 0 ? k.free : `${group(minor / 100)} ${k.uzsUnit}`);
-const usd = (minor: number) => (minor === 0 ? k.free : `$${(minor / 100).toFixed(2)}`);
+    .replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+const amount = (prices: CatalogPrices, cur: Cur) => {
+  const minor = prices[cur];
+  if (cur === "USD") return minor === 0 ? "$0" : `$${(minor / 100).toFixed(2)}`;
+  return `${group(minor / 100)}${NBSP}${c.uzsUnit}`;
+};
+const both = (prices: CatalogPrices) => ({ UZS: amount(prices, "UZS"), USD: amount(prices, "USD") });
+const fill = (s: string, vars: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 
-const plans = catalog?.plans ?? [];
-const rows = catalog
-  ? [
-      { label: k.priceUzs, cells: plans.map((x) => uzs(x.prices.UZS)), strong: true },
-      { label: k.priceUsd, cells: plans.map((x) => usd(x.prices.USD)), strong: true },
-      { label: k.minutes, cells: plans.map((x) => `${x.minutes} ${k.minutesSuffix}`) },
-      { label: k.storage, cells: plans.map((x) => `${x.storage_gb} ${k.storageSuffix}`) },
-      {
-        label: k.retention,
-        cells: plans.map((x) =>
-          x.retention_days == null ? k.retentionForever : k.retentionDays.replace("{days}", String(x.retention_days)),
-        ),
-      },
-      { label: k.support, cells: plans.map((x) => p.support[x.support]) },
-      { label: k.noCard, cells: plans.map((x) => (x.prices.USD === 0 && x.prices.UZS === 0 ? k.no : "")) },
-    ]
-  : [];
-const packs = (catalog?.packs ?? []).map((pk) =>
-  k.packsLine
-    .replace("{min}", String(pk.minutes))
-    .replace("{uzs}", `${group(pk.prices.UZS / 100)} ${k.uzsUnit}`)
-    .replace("{usd}", usd(pk.prices.USD)),
-);
+const FEATURE_ORDER: PricingFeature[] = ["ask_ai", "live_translation", "follow_ups", "integrations", "webinars", "same_room"];
+const isFree = (p: { prices: CatalogPrices }) => p.prices.USD === 0 && p.prices.UZS === 0;
+const history = (p: { retention_days: number | null }) =>
+  p.retention_days == null ? c.compare.historyForever : fill(c.compare.historyDays, { days: p.retention_days });
+const members = (p: { max_members?: number | null }) =>
+  p.max_members === undefined ? null : p.max_members === null ? c.compare.membersUnlimited : String(p.max_members);
 
-const origin = SITE.url;
+const cards = plans.map((p) => {
+  const bullets = [
+    c.bullets.meetings,
+    fill(c.bullets.storage, { gb: p.storage_gb }),
+    p.retention_days == null ? c.bullets.historyForever : fill(c.bullets.historyDays, { days: p.retention_days }),
+    c.support[p.support],
+  ];
+  if (p.max_members === null) bullets.push(c.bullets.membersUnlimited);
+  if (!isFree(p) && (p.features ?? []).length > 0) bullets.push(c.bullets.features);
+  return {
+    p,
+    bullets,
+    price: {
+      UZS: { num: group(p.prices.UZS / 100), unit: c.uzsUnit },
+      USD: { num: p.prices.USD === 0 ? "$0" : `$${(p.prices.USD / 100).toFixed(2)}`, unit: "" },
+    },
+  };
+});
+
+const rows: { label: string; cells: { text?: string; both?: { UZS: string; USD: string }; strong?: boolean }[] }[] = [
+  { label: c.compare.price, cells: plans.map((p) => ({ both: both(p.prices), strong: true })) },
+  { label: c.compare.minutes, cells: plans.map((p) => ({ text: group(p.minutes) })) },
+  { label: c.compare.meetings, cells: plans.map(() => ({ text: c.compare.meetingsValue })) },
+  { label: c.compare.storage, cells: plans.map((p) => ({ text: `${p.storage_gb}${NBSP}GB` })) },
+  { label: c.compare.history, cells: plans.map((p) => ({ text: history(p) })) },
+  ...(plans.every((p) => p.max_members !== undefined)
+    ? [{ label: c.compare.members, cells: plans.map((p) => ({ text: members(p)! })) }]
+    : []),
+  { label: c.compare.support, cells: plans.map((p) => ({ text: c.support[p.support] })) },
+];
+const featureRows = FEATURE_ORDER.filter((f) => plans.some((p) => p.features?.includes(f))).map((f) => ({
+  label: c.featureNames[f],
+  // Ask AI has a small trial allowance on Free, so it is not shown as "not included" there.
+  cells: plans.map((p) => {
+    const on = !!p.features?.includes(f);
+    return { on, trial: f === "ask_ai" && !on && isFree(p) };
+  }),
+}));
+
+const crumbs = [
+  { name: d.home, path: "/" },
+  { name: nav.pricing, path: "/pricing" },
+];
+const faq = c.faq.items;
 const productLd = plans.map((x) => ({
   "@context": "https://schema.org",
   "@type": "Product",
   name: `Dicta ${x.name}`,
-  description: `${k.minutes}: ${x.minutes}. ${k.storage}: ${x.storage_gb} ${k.storageSuffix}.`,
+  description: fill(c.minutesLine, { n: x.minutes }),
   brand: { "@type": "Brand", name: "Dicta" },
   offers: (["UZS", "USD"] as const).map((cur) => ({
     "@type": "Offer",
     price: (x.prices[cur] / 100).toFixed(2),
     priceCurrency: cur,
     availability: "https://schema.org/InStock",
-    url: `${origin}${localePath("/pricing", locale)}`,
+    url: absoluteUrl("/pricing", locale),
   })),
 }));
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: c.billing.items.map((i) => ({
-    "@type": "Question",
-    name: i.q,
-    acceptedAnswer: { "@type": "Answer", text: i.a },
-  })),
-};
-const crumbLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: c.breadcrumbHome, item: `${origin}${home}` },
-    { "@type": "ListItem", position: 2, name: p.navLabel, item: `${origin}${localePath("/pricing", locale)}` },
-  ],
-};
+const jsonLd = [...productLd, breadcrumbJsonLd(crumbs, locale), faqJsonLd(faq)];
+const signup = appUrl("/sign-up");
+const btnBase =
+  "inline-flex min-h-[44px] w-full items-center justify-center rounded-lg px-5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 ---
 
-<Layout
-  title={c.metaTitle}
-  description={c.metaDescription}
-  locale={locale}
-  path="/pricing"
-  jsonLd={[...productLd, faqLd, crumbLd]}
-  visitTopic="pricing"
->
+<Layout title={`${c.metaTitle} | Dicta`} description={c.metaDescription} locale={locale} path="/pricing" jsonLd={jsonLd}>
   <Header locale={locale} path="/pricing" />
-  <div class="relative flex-1">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 pt-8 lg:pt-12">
-      <Room variant="compact" as="div">
-        <p class="meeting-label text-ink-muted" data-ui-label>{m.topics.pricing}</p>
-        <h1 class="font-display text-ink-fg mt-4 text-[clamp(2.1rem,5.4vw,3.4rem)] leading-[1.04] tracking-[-0.03em] font-medium text-balance">
-          {c.h1}
-        </h1>
-        <p class="mt-5 max-w-[56ch] text-base sm:text-lg text-ink-muted leading-relaxed">{c.intro}</p>
-      </Room>
-    </div>
-
-    {catalog && <Pricing locale={locale} catalog={catalog} />}
-
-    <section class="relative scroll-mt-20" aria-labelledby="compare-title">
-      <div class="max-w-6xl mx-auto px-6 lg:px-10 pb-16 lg:pb-24">
-        <p class="text-sm font-medium text-accent mb-4">{k.eyebrow}</p>
-        <h2 id="compare-title" class="font-display text-[2rem] sm:text-[2.6rem] font-semibold tracking-[-0.02em] leading-[1.1] text-foreground text-balance">
-          {k.title}
-        </h2>
-        <p class="text-base text-muted mt-4 max-w-[60ch] leading-relaxed">{k.sub}</p>
-
+  <div class="flex-1" data-doc data-pricing data-default-cur={defaultCur}>
+    <DocHero locale={locale} crumbs={crumbs} h1={c.h1} sub={c.sub} center>
+      <div role="group" aria-label={c.currencyLabel} class="mt-8 inline-flex gap-1 rounded-pill border border-border bg-surface-2 p-1">
         {
-          catalog ? (
-            <>
-              <div class="scroll-cue-x mt-8 overflow-x-auto rounded-card border border-border bg-surface shadow-card">
-                <table class="w-full min-w-[36rem] sm:min-w-[40rem] text-sm text-start border-collapse">
-                  <caption class="sr-only">{k.caption}</caption>
+          (["UZS", "USD"] as const).map((cur) => (
+            <button
+              type="button"
+              data-cur-btn={cur}
+              aria-pressed={cur === defaultCur ? "true" : "false"}
+              class="min-h-[44px] rounded-pill px-5 text-sm font-semibold text-muted transition-colors hover:text-foreground aria-pressed:bg-surface aria-pressed:text-foreground aria-pressed:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {cur === "UZS" ? c.currencyUzs : c.currencyUsd}
+            </button>
+          ))
+        }
+      </div>
+    </DocHero>
+
+    {
+      catalog ? (
+        <>
+          <section class="px-6 lg:px-10 pb-8" aria-label={c.compare.title}>
+            <div class="mx-auto max-w-6xl">
+              <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {cards.map(({ p, bullets, price }) => (
+                  <li
+                    id={p.id}
+                    class:list={[
+                      "flex scroll-mt-24 flex-col rounded-card bg-surface p-6",
+                      p.popular ? "border-2 border-accent" : "border border-border",
+                    ]}
+                  >
+                    <div class="flex min-h-[28px] items-center justify-between gap-2">
+                      <h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{p.name}</h2>
+                      {p.popular && (
+                        <span class="rounded-pill bg-accent px-2.5 py-1 text-xs font-semibold text-accent-fg">{c.mostPopular}</span>
+                      )}
+                    </div>
+                    <p class="mt-4 flex flex-wrap items-baseline gap-x-1.5">
+                      <span dir="ltr" data-price data-uzs={price.UZS.num} data-usd={price.USD.num} class="font-display text-4xl font-semibold tracking-[-0.02em] tabular-nums text-foreground">
+                        {price[defaultCur].num}
+                      </span>
+                      <span data-price data-uzs={price.UZS.unit} data-usd={price.USD.unit} class="text-base font-medium text-muted">
+                        {price[defaultCur].unit}
+                      </span>
+                      {!isFree(p) && <span class="text-sm text-muted">{c.perMonth}</span>}
+                    </p>
+                    <p class="mt-1.5 text-sm font-semibold tabular-nums text-foreground-soft">{fill(c.minutesLine, { n: group(p.minutes) })}</p>
+                    <a
+                      href={signup}
+                      data-analytics-event="pricing_plan_selected"
+                      data-analytics-plan={p.id}
+                      class:list={[
+                        btnBase,
+                        "mt-5",
+                        p.popular
+                          ? "bg-accent text-accent-fg hover:bg-accent-strong"
+                          : "border border-border-strong bg-surface text-foreground hover:bg-surface-2",
+                      ]}
+                    >
+                      {isFree(p) ? c.ctaFree : fill(c.ctaPaid, { name: p.name })}
+                    </a>
+                    <ul class="mt-6 grid gap-2.5 border-t border-border pt-5">
+                      {bullets.map((b) => (
+                        <li class="flex gap-2.5 text-sm leading-snug text-foreground-soft">
+                          <span aria-hidden="true" class="font-bold text-accent">
+                            ✓
+                          </span>
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-5 rounded-card bg-ink px-6 py-6 sm:px-8">
+                <div class="min-w-0">
+                  <h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink-fg">{c.enterprise.name}</h2>
+                  <p class="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-ink-muted">{c.enterprise.body}</p>
+                </div>
+                <a
+                  href={localePath("/contact-sales", locale)}
+                  data-analytics-event="cta_clicked"
+                  data-analytics-location="pricing_enterprise"
+                  class="inline-flex min-h-[44px] items-center rounded-lg bg-surface px-5 text-sm font-semibold text-foreground hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-accent"
+                >
+                  {c.enterprise.cta}
+                </a>
+              </div>
+              <p class="mt-5 text-center text-sm text-muted">{c.reassurance}</p>
+            </div>
+          </section>
+
+          <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="compare-title">
+            <div class="mx-auto max-w-5xl">
+              <h2 id="compare-title" class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+                {c.compare.title}
+              </h2>
+              <div class="scroll-cue-x mt-6 overflow-x-auto rounded-card border border-border bg-surface">
+                <table class="w-full min-w-[40rem] border-collapse text-start text-[15px]">
+                  <caption class="sr-only">{c.compare.caption}</caption>
                   <thead>
                     <tr class="border-b border-border">
-                      <th scope="col" class="sticky start-0 z-10 bg-surface text-start font-medium text-muted-soft px-4 sm:px-5 py-4 w-[9.5rem] sm:w-auto">{k.featureCol}</th>
-                      {plans.map((x) => (
-                        <th scope="col" class:list={["text-start font-semibold px-4 sm:px-5 py-4", x.popular ? "text-accent" : "text-foreground"]}>
-                          {x.name}
+                      <th scope="col" class="sticky start-0 z-10 bg-surface px-4 py-4 text-start font-semibold text-muted sm:px-5">
+                        {c.compare.feature}
+                      </th>
+                      {plans.map((p) => (
+                        <th scope="col" class="px-4 py-4 text-start font-semibold text-foreground sm:px-5">
+                          {p.name}
                         </th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {rows.map((r) => (
-                      <tr class="border-b border-border last:border-b-0">
-                        <th scope="row" class="sticky start-0 z-10 bg-surface text-start font-medium text-foreground-soft px-4 sm:px-5 py-4 shadow-[1px_0_0_var(--color-border)] sm:shadow-none">{r.label}</th>
+                      <tr class="border-b border-border">
+                        <th scope="row" class="sticky start-0 z-10 bg-surface px-4 py-4 text-start font-medium text-foreground-soft sm:px-5">
+                          {r.label}
+                        </th>
                         {r.cells.map((cell) => (
-                          <td class:list={["px-4 sm:px-5 py-4 tabular-nums", r.strong ? "font-semibold text-foreground" : "text-foreground-soft"]}>
-                            {cell === "" ? "—" : cell}
+                          <td class:list={["px-4 py-4 tabular-nums sm:px-5", cell.strong ? "font-semibold text-foreground" : "text-foreground-soft"]}>
+                            {cell.both ? (
+                              <span dir="ltr" data-price data-uzs={cell.both.UZS} data-usd={cell.both.USD}>
+                                {cell.both[defaultCur]}
+                              </span>
+                            ) : (
+                              cell.text
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                    {featureRows.length > 0 && (
+                    <tr class="border-b border-border bg-surface-2">
+                      <th scope="rowgroup" colspan={plans.length + 1} class="px-4 py-3 text-start text-sm font-semibold text-muted sm:px-5">
+                        {c.compare.featuresGroup}
+                      </th>
+                    </tr>
+                    )}
+                    {featureRows.map((r) => (
+                      <tr class="border-b border-border last:border-b-0">
+                        <th scope="row" class="sticky start-0 z-10 bg-surface px-4 py-4 text-start font-medium text-foreground-soft sm:px-5">
+                          {r.label}
+                        </th>
+                        {r.cells.map(({ on, trial }) => (
+                          <td class:list={["px-4 py-4 sm:px-5", on ? "font-bold text-accent" : "text-muted"]}>
+                            {trial ? (
+                              <span class="text-sm">{c.compare.trial}</span>
+                            ) : (
+                              <>
+                                <span aria-hidden="true">{on ? "✓" : "–"}</span>
+                                <span class="sr-only">{on ? c.compare.included : c.compare.notIncluded}</span>
+                              </>
+                            )}
                           </td>
                         ))}
                       </tr>
@@ -153,81 +278,76 @@ const crumbLd = {
                   </tbody>
                 </table>
               </div>
-              <p class="text-sm text-muted mt-5 max-w-[70ch] leading-relaxed">{k.limitsNote}</p>
-              {packs.length > 0 && (
-                <NotesCard class="mt-8 max-w-3xl" label={`${m.dicta} · ${m.notesLive}`}>
-                  <h3 class="font-display text-xl font-semibold text-foreground">{k.packsTitle}</h3>
-                  <ul class="mt-4 grid gap-3">
-                    {packs.map((line) => (
-                      <NotesItem kind="check" as="li">{line}</NotesItem>
-                    ))}
+              <p class="mt-4 max-w-[75ch] text-sm leading-relaxed text-muted">{c.compare.note}</p>
+            </div>
+          </section>
+
+          {packs.length > 0 && (
+            <section class="px-6 lg:px-10 py-6 sm:py-10" aria-labelledby="packs-title">
+              <div class="mx-auto max-w-5xl rounded-card border border-border bg-surface-2 p-6 sm:p-9">
+                <div class="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+                  <div>
+                    <h2 id="packs-title" class="font-display text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground">
+                      {c.packs.title}
+                    </h2>
+                    <p class="mt-2 text-base leading-relaxed text-muted">{c.packs.sub}</p>
+                  </div>
+                  <ul class="grid gap-3 sm:grid-cols-3">
+                    {packs.map((k) => {
+                      const price = both(k.prices);
+                      return (
+                        <li class="rounded-card border border-border bg-surface p-4 text-center">
+                          <p class="font-display text-lg font-semibold text-foreground tabular-nums">{fill(c.packs.minutes, { n: k.minutes })}</p>
+                          <p dir="ltr" data-price data-uzs={price.UZS} data-usd={price.USD} class="mt-2 text-base font-semibold tabular-nums text-foreground-soft">
+                            {price[defaultCur]}
+                          </p>
+                        </li>
+                      );
+                    })}
                   </ul>
-                </NotesCard>
-              )}
-              <p class="text-xs text-muted-soft mt-6">{p.vatNote}</p>
-            </>
-          ) : (
-            <p class="mt-8 text-muted">{k.noCatalog}</p>
-          )
-        }
-      </div>
-    </section>
-
-    <section class="relative" aria-labelledby="billing-title">
-      <div class="max-w-3xl mx-auto px-6 lg:px-10 pb-16 lg:pb-24">
-        <p class="text-sm font-medium text-accent mb-4">{c.billing.eyebrow}</p>
-        <h2 id="billing-title" class="font-display text-[2rem] sm:text-[2.6rem] font-semibold tracking-[-0.02em] leading-[1.1] text-foreground text-balance">
-          {c.billing.title}
-        </h2>
-        <NotesCard class="mt-8" label={`${m.dicta} · ${m.notesLive}`}>
-          {
-            c.billing.items.map((item, i) => (
-              <details class="group border-b border-dashed border-border last:border-b-0">
-                <summary
-                  class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-start font-display text-lg font-medium leading-snug text-foreground hover:text-accent transition-colors duration-150 ease-out-expo [&::-webkit-details-marker]:hidden"
-                  data-analytics-event="faq_opened"
-                  data-analytics-question={`billing_${i}`}
-                >
-                  <span>{item.q}</span>
-                  <span aria-hidden="true" class="shrink-0 grid place-items-center w-6 h-6 rounded-[6px] border border-border-strong text-accent transition-transform duration-200 ease-out-expo group-open:rotate-45">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9" /></svg>
-                  </span>
-                </summary>
-                <div class="pb-5 text-muted leading-relaxed">
-                  <p>{item.a}</p>
                 </div>
-              </details>
-            ))
-          }
-        </NotesCard>
-        <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-          <a href={localePath("/faq", locale)} class="text-accent hover:text-accent-strong font-medium">{c.links.faq}</a>
-          <a href={localePath("/developers", locale)} class="text-accent hover:text-accent-strong font-medium">{c.links.developers}</a>
-        </p>
-      </div>
-    </section>
+              </div>
+            </section>
+          )}
+        </>
+      ) : (
+        <p class="mx-auto max-w-3xl px-6 py-10 text-center text-muted">{c.compare.noCatalog}</p>
+      )
+    }
 
-    {/* Contact sales leads, as it did before the redesign; signing up stays
-        the secondary action. */}
-    <ClosingRoom
-      locale={locale}
-      headingId="enterprise-title"
-      title={c.enterprise.title}
-      sub={c.enterprise.body}
-      primary={{
-        href: contactHref,
-        label: c.enterprise.cta,
-        attrs: { "data-analytics-event": "cta_clicked", "data-analytics-location": "pricing_enterprise" },
-      }}
-      secondary={[
-        {
-          href: appUrl("/sign-up"),
-          label: c.enterprise.secondary,
-          attrs: { "data-analytics-event": "signup_start_click", "data-analytics-location": "pricing_page_bottom" },
-        },
-      ]}
-      class="mb-3 sm:mb-5"
+    <FaqBlock title={c.faq.title} items={faq} analyticsPrefix="billing" />
+    <p class="mx-auto flex max-w-3xl flex-wrap gap-x-6 px-6 pb-14 lg:px-10">
+      <a href={localePath("/help", locale)} class="inline-flex min-h-[44px] items-center font-medium text-accent hover:text-accent-strong">{c.links.help}</a>
+      <a href={localePath("/developers", locale)} class="inline-flex min-h-[44px] items-center font-medium text-accent hover:text-accent-strong">{c.links.developers}</a>
+    </p>
+    <FinalCta
+      title={c.closing.title}
+      body={c.closing.body}
+      cta={{ label: c.ctaFree, href: appUrl("/sign-up"), analytics: "signup_start_click", location: "pricing_page_bottom" }}
+      secondary={{ label: NAV[locale].contactSales, href: localePath("/contact-sales", locale) }}
     />
   </div>
-  <Footer locale={locale} />
+  <Footer locale={locale} path="/pricing" />
 </Layout>
+
+<script>
+  import { track } from "../../lib/analytics";
+  const root = document.querySelector<HTMLElement>("[data-pricing]");
+  if (root) {
+    const btns = root.querySelectorAll<HTMLButtonElement>("[data-cur-btn]");
+    const apply = (cur: string) => {
+      const key = cur === "UZS" ? "uzs" : "usd";
+      root.querySelectorAll<HTMLElement>("[data-price]").forEach((el) => {
+        el.textContent = el.getAttribute(`data-${key}`) ?? el.textContent;
+      });
+      btns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.curBtn === cur ? "true" : "false"));
+    };
+    btns.forEach((b) =>
+      b.addEventListener("click", () => {
+        const cur = b.dataset.curBtn ?? "UZS";
+        apply(cur);
+        track("pricing_currency_toggled", { currency: cur.toLowerCase() });
+      }),
+    );
+  }
+</script>

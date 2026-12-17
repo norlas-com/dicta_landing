@@ -1,0 +1,43 @@
+---
+// The closing band: Start free and Contact sales on the accent fill. Kept
+// apart from the kit's quiet FinalCta because the home page closes on the one
+// bold band (and its links carry the "closing" analytics location).
+import type { Locale } from "../../i18n/locales";
+import { t, appUrl, localePath } from "../../i18n/utils";
+import { HOME } from "../../i18n/pages/home";
+import { NAV } from "../../i18n/pages/nav";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const c = HOME[locale].final;
+const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fg dark:focus-visible:outline-accent";
+---
+
+<section class="px-6 pb-20 sm:pb-24" aria-labelledby="closing-title">
+  <div class="mx-auto max-w-7xl rounded-[1.75rem] bg-accent px-6 py-16 text-center text-accent-fg dark:bg-accent-soft dark:text-foreground sm:px-8 sm:py-[4.5rem]">
+    <h2 id="closing-title" class="mx-auto max-w-[22ch] font-display text-[clamp(2rem,3.6vw,3.125rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-balance">{c.title}</h2>
+    <p class="mt-3.5 text-lg">{d.home.hero.note}</p>
+    <div class="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+      <a
+        href={appUrl("/sign-up")}
+        data-analytics-event="signup_start_click"
+        data-analytics-location="closing"
+        class:list={["inline-flex min-h-[52px] items-center justify-center rounded-control bg-surface px-7 font-semibold text-accent-strong hover:bg-surface-2 dark:bg-accent dark:text-accent-fg dark:hover:bg-accent-strong", ring]}
+      >
+        {d.home.startFree}
+      </a>
+      <a
+        href={localePath("/contact-sales", locale)}
+        data-analytics-event="cta_clicked"
+        data-analytics-item="contact_sales"
+        data-analytics-location="closing"
+        class:list={["inline-flex min-h-[52px] items-center justify-center rounded-control border border-accent-fg/50 px-6 font-semibold text-accent-fg hover:bg-accent-strong dark:border-border-strong dark:text-foreground dark:hover:bg-surface-2", ring]}
+      >
+        {NAV[locale].contactSales}
+      </a>
+    </div>
+  </div>
+</section>

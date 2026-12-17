@@ -30,7 +30,7 @@ faq:
 
 You know the moment. A client joins the call, sees "Meeting Recorder Bot has joined", and the mood changes. Someone asks who invited it. Someone else asks whether the call is being sent somewhere. Ten minutes of trust-building start from a small deficit.
 
-**Dicta's desktop app solves this by recording the meeting from your own computer.** No bot joins the call, no extra participant appears in the room, and you still get a transcript by speaker and an AI summary afterwards. The [desktop app](/en/features/desktop-app/) is available for **macOS and Windows**, works with **Zoom, Google Meet and Microsoft Teams**, and detects your call automatically.
+**Dicta's desktop app solves this by recording the meeting from your own computer.** No bot joins the call, no extra participant appears in the room, and you still get a transcript by speaker and an AI summary afterwards. The [desktop app](/en/products/apps/) is available for **macOS and Windows**, works with **Zoom, Google Meet and Microsoft Teams**, and detects your call automatically.
 
 ## What is botless meeting recording?
 

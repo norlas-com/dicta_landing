@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from "astro";
+import ComparePage from "../../components/pages/ComparePage.astro";
+import { DEFAULT_LOCALE } from "../../i18n/locales";
+import { COMPARE_SLUGS, type CompareSlug } from "../../i18n/pages/compare";
+
+export const getStaticPaths = (() => COMPARE_SLUGS.map((slug) => ({ params: { slug } }))) satisfies GetStaticPaths;
+
+const { slug } = Astro.params;
+---
+
+<ComparePage locale={DEFAULT_LOCALE} slug={slug as CompareSlug} />

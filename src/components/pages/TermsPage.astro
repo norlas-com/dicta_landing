@@ -1,9 +1,7 @@
 ---
 import type { Locale } from "../../i18n/ui";
 import { t, localePath } from "../../i18n/utils";
-import Layout from "../../layouts/Layout.astro";
-import Header from "../Header.astro";
-import Footer from "../Footer.astro";
+import LegalLayout from "../doc/LegalLayout.astro";
 
 interface Props {
   locale: Locale;
@@ -15,19 +13,9 @@ const support = "info@dicta.uz";
 const legal = "legal@dicta.uz";
 // The money terms live in full in the public offer; Terms only summarises them.
 const offerHref = localePath("/offer", locale);
-const prose = "legal-prose max-w-3xl w-full mx-auto px-6 py-16 space-y-6";
 ---
 
-<Layout
-  title={`${L.termsTitle} — Dicta`}
-  description={tm.intro}
-  locale={locale}
-  path="/terms"
->
-  <Header locale={locale} path="/terms" />
-  <article class={prose}>
-    <h1>{L.termsTitle}</h1>
-    <p class="legal-date meeting-label">{L.termsUpdated}</p>
+<LegalLayout locale={locale} path="/terms" title={L.termsTitle} updated={L.termsUpdated} description={tm.intro}>
 
     <p>{tm.intro}</p>
 
@@ -64,6 +52,4 @@ const prose = "legal-prose max-w-3xl w-full mx-auto px-6 py-16 space-y-6";
 
     <h2>{tm.contact.title}</h2>
     <p>{tm.contact.legalLabel}<a href={`mailto:${legal}`}>{legal}</a>.</p>
-  </article>
-  <Footer locale={locale} />
-</Layout>
+</LegalLayout>

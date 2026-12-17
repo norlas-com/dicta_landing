@@ -156,10 +156,10 @@ Ish odatlari haqidagi muhokamalarda tez-tez keltiriladigan misol: ommaviy axboro
 Samarali majlisning eng rutin qismi — xulosa va vazifalar. Aynan shuni Dicta zimmasiga oladi:
 
 - **Spikerlar boʻyicha yozuv va transkripsiya.** Kim nima degani koʻrinadi, matndan esa qidirish mumkin.
-- **[AI xulosa](/features/ai-summary/).** Mavzular, qarorlar va vazifalar bitta hujjatda, uni oʻqish taxminan 2 daqiqa oladi.
-- **[Avtomatik vazifalar](/features/tasks-integrations/).** Ular ishtirokchilarga biriktiriladi va Jira, Trello, Asana hamda ClickUp'ga uzatilishi mumkin.
+- **[AI xulosa](/ai/summaries/).** Mavzular, qarorlar va vazifalar bitta hujjatda, uni oʻqish taxminan 2 daqiqa oladi.
+- **[Avtomatik vazifalar](/products/integrations/).** Ular ishtirokchilarga biriktiriladi va Jira, Trello, Asana hamda ClickUp'ga uzatilishi mumkin.
 - **Telegramda xulosa.** Natijalar jamoa ulanib turadigan joyga keladi.
-- **Har qanday uchrashuv formati.** Dictaning onlayn xonasi, [Zoom, Google Meet va Teams uchun bot](/use-cases/meeting-bot/), kompyuter ilovasi, [yuzma-yuz majlislar](/use-cases/offline-meetings/) uchun esa spikerlarni ajratadigan telefon yozuvi.
+- **Har qanday uchrashuv formati.** Dictaning onlayn xonasi, [Zoom, Google Meet va Teams uchun bot](/solutions/meeting-bot/), kompyuter ilovasi, [yuzma-yuz majlislar](/solutions/offline-meetings/) uchun esa spikerlarni ajratadigan telefon yozuvi.
 - **Oʻzbek, rus va ingliz tillari.** Transkripsiya uch tilda ishlaydi.
 - **Oldingi uchrashuvlar boʻyicha AI chat.** Savol berishingiz mumkin: «Oʻtgan hafta byudjet boʻyicha nima qaror qildik?»
 

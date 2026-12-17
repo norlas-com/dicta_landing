@@ -13,7 +13,7 @@ export function absoluteUrl(path: string, locale: Locale): string {
 
 export interface Crumb {
   name: string;
-  /** Bare route ("/features/ai-chat"); the locale prefix is added here. */
+  /** Bare route ("/ai/ask"); the locale prefix is added here. */
   path: string;
 }
 

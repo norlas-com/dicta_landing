@@ -17,7 +17,7 @@ faq:
   - q: "Do attendees have to register?"
     a: "The host decides. If registration is on in Dicta, attendees enter their name and email, and you can require the email to be confirmed with a one-time code. No Dicta account is needed."
   - q: "How many people can attend a webinar in Dicta?"
-    a: "Up to about 600 attendees."
+    a: "From 50 to 500 attendees, more on request."
   - q: "Is the webinar recorded and transcribed?"
     a: "Yes. With recording on, Dicta produces the recording, a transcript and an AI summary of the session."
 ---
@@ -31,22 +31,22 @@ Webinars are commonly used for online classes, product presentations, open sessi
 ## Webinar vs. regular meeting: what's the difference
 
 - **A webinar** is for a large audience: mostly the host speaks, and everyone else listens and asks questions.
-- **An online meeting** is for a small group where everyone takes part in the conversation. Dicta has a [meeting room](/en/features/meeting-room/) for that.
+- **An online meeting** is for a small group where everyone takes part in the conversation. Dicta has a [meeting room](/en/products/meetings/) for that.
 - **A recorded video lesson** is watched later, while in a webinar you can get an answer to your question on the spot.
 
 ## What Dicta is and how it helps with webinars
 
 **Dicta** is a platform for meetings and webinars: it records the session, turns speech into text and prepares an AI summary. For webinars, Dicta gives you:
 
-- room for **up to about 600 attendees**;
+- room for **50 to 500 attendees, more on request**;
 - attendees join **from a browser or the apps** (macOS, Windows, iOS and Android), without a Dicta account;
 - **chat, moderated Q&A, polls and raise hand** during the broadcast;
 - automatic **reminders** to registrants: a day before, an hour before and at the start;
-- the session's **recording, [transcript](/en/features/transcription/) and [AI summary](/en/features/ai-summary/)**;
+- the session's **recording, [transcript](/en/products/transcribe/) and [AI summary](/en/ai/summaries/)**;
 - **full-text search** across the result, or **questions in the AI chat**;
 - transcription in **Uzbek, Russian and English**.
 
-[More about webinars in Dicta →](/en/features/webinars/)
+[More about webinars in Dicta →](/en/products/webinars/)
 
 ## How to run a webinar
 
@@ -73,14 +73,14 @@ A device with an internet connection. Attendees usually need only the link: they
 The host decides. If registration is on in Dicta, attendees enter their name and email, and you can require the email to be confirmed with a one-time code. No Dicta account is needed.
 
 **How many people can attend a webinar in Dicta?**
-Up to about 600 attendees.
+From 50 to 500 attendees, more on request.
 
 **Is the webinar recorded and transcribed?**
 Yes. With recording on, Dicta produces the recording, a transcript and an AI summary of the session.
 
 ## Run your next webinar in Dicta
 
-Up to about 600 attendees, with Q&A and polls, plus a recording, transcript and AI summary in Uzbek, Russian and English.
+For 50 to 500 attendees (more on request), with Q&A and polls, plus a recording, transcript and AI summary in Uzbek, Russian and English.
 
 Right now every webinar is **10% off**, applied automatically at checkout.
 

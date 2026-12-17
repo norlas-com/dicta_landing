@@ -1,0 +1,82 @@
+---
+// Summaries signature: an hour of transcript on the left collapsing into the
+// one-page summary on the right (summary, decisions, tasks with owners,
+// topics). Sample data, labelled as an example; a recreation of the recap in
+// the web app. Static markup, nothing here is interactive.
+import type { HourToPageCopy } from "../../../i18n/pages/products/ai-summaries";
+
+interface Props {
+  copy: HourToPageCopy;
+}
+const { copy } = Astro.props;
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const p = copy.page;
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="hour-to-page-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-[62ch]">
+      <p class="text-sm font-semibold text-accent">{copy.eyebrow}</p>
+      <h2 id="hour-to-page-title" class:list={["mt-2", h2]}>{copy.title}</h2>
+      <p class="mt-4 leading-relaxed text-muted">{copy.body}</p>
+    </div>
+
+    <div aria-hidden="true" class="mt-8 grid items-stretch gap-4 rounded-card border border-border bg-surface-2 p-4 sm:p-6 lg:grid-cols-[minmax(0,5fr)_auto_minmax(0,6fr)]">
+      <div class="min-w-0 rounded-card border border-border bg-surface p-5">
+        <p class="font-semibold text-foreground">{copy.hourLabel}</p>
+        <p class="mt-0.5 text-sm text-muted">{copy.transcriptLabel}</p>
+        <ul class="mt-4 space-y-2.5">
+          {
+            copy.lines.map((l, i) => (
+              <li class="text-sm leading-snug text-foreground-soft" style={`opacity:${Math.max(0.35, 1 - i * 0.12)}`}>
+                {l}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-2.5 text-sm text-muted" dir="ltr">…</p>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 text-sm font-semibold text-accent lg:flex-col">
+        <span class="rounded-pill bg-accent-soft px-3 py-1 text-foreground-soft">{copy.arrow}</span>
+        <span class="text-xl rtl:-scale-x-100 max-lg:rotate-90 max-lg:rtl:rotate-90">→</span>
+      </div>
+
+      <div class="min-w-0 rounded-card border border-border bg-surface p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-accent">{p.label}</p>
+        <p class="mt-1 font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{p.title}</p>
+        <p class="mt-3 text-[15px] leading-relaxed text-foreground-soft">{p.summary}</p>
+
+        <p class="mt-5 text-sm font-semibold text-foreground">{p.decisionsLabel}</p>
+        <ul class="mt-2 space-y-1.5 text-sm text-foreground-soft">
+          {
+            p.decisions.map((d) => (
+              <li class="flex gap-2">
+                <span class="font-bold text-accent">✓</span>
+                <span>{d}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-5 text-sm font-semibold text-foreground">{p.tasksLabel}</p>
+        <ul class="mt-2 divide-y divide-border text-sm">
+          {
+            p.tasks.map((t) => (
+              <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
+                <span class="min-w-0 flex-1 basis-48 text-foreground-soft">{t.text}</span>
+                <span class="rounded-pill bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-foreground-soft">{t.who}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-5 text-sm font-semibold text-foreground">{p.topicsLabel}</p>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {p.topics.map((t) => <li class="rounded-pill bg-surface-2 px-2.5 py-1 text-xs font-semibold text-foreground-soft">{t}</li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="mt-3 text-center text-sm text-muted">{copy.sample}</p>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+---
+// Dictation keyboard signature: the same message typed on a letter keyboard
+// and spoken into the Dicta Voice keyboard, side by side inside a messenger.
+// HTML and CSS only: there is no keyboard screenshot. Static, nothing moves.
+import type { TypeVsSpeakCopy } from "../../../i18n/pages/products/dictation-keyboard";
+
+interface Props {
+  copy: TypeVsSpeakCopy;
+}
+const { copy } = Astro.props;
+const ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+const typed = Array.from(copy.message).slice(0, Math.ceil(Array.from(copy.message).length * 0.55)).join("");
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="type-speak-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-2xl">
+      <p class="text-sm font-semibold text-accent">{copy.eyebrow}</p>
+      <h2 id="type-speak-title" class:list={["mt-2", h2]}>{copy.title}</h2>
+      <p class="mt-4 max-w-[56ch] leading-relaxed text-muted">{copy.body}</p>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="min-w-0 rounded-card border border-border bg-surface-2 p-4 sm:p-6">
+        <p class="text-sm font-semibold text-foreground">{copy.typeLabel}</p>
+        <div aria-hidden="true" class="mt-3 overflow-hidden rounded-card border border-border bg-background">
+          <div class="flex min-h-[44px] items-center border-b border-border bg-surface px-4 text-[14px] text-foreground">
+            <span dir="auto">{typed}</span><span class="ms-0.5 inline-block h-4 w-px bg-foreground"></span>
+          </div>
+          <div class="space-y-1.5 bg-surface-2 p-2.5" style="direction:ltr">
+            {
+              ROWS.map((row) => (
+                <div class="flex justify-center gap-1">
+                  {Array.from(row).map((k) => (
+                    <span class="grid h-8 w-[8.4%] min-w-[20px] place-items-center rounded-md border border-border bg-surface text-[12px] uppercase text-foreground-soft">{k}</span>
+                  ))}
+                </div>
+              ))
+            }
+            <div class="flex justify-center"><span class="h-8 w-1/2 rounded-md border border-border bg-surface"></span></div>
+          </div>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-muted">{copy.typeNote}</p>
+      </div>
+
+      <div class="min-w-0 rounded-card border border-accent/40 bg-surface-2 p-4 sm:p-6">
+        <p class="text-sm font-semibold text-foreground">{copy.speakLabel}</p>
+        <div aria-hidden="true" class="mt-3 overflow-hidden rounded-card border border-border bg-background">
+          <div class="flex min-h-[44px] items-center border-b border-border bg-surface px-4 text-[14px] text-foreground">
+            <span dir="auto">{copy.message}</span>
+          </div>
+          <div class="bg-surface-2 px-4 pb-4 pt-3">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span class="font-semibold text-foreground-soft">{copy.keyboard}</span>
+              <span>{copy.hint}</span>
+            </div>
+            <div class="mt-3 flex items-center justify-center gap-4">
+              <div class="flex items-center gap-1" style="direction:ltr">
+                {[8, 16, 10, 22, 14].map((h) => <span class="w-1 rounded-full bg-accent/50" style={`height:${h}px`}></span>)}
+              </div>
+              <span class="grid h-14 w-14 place-items-center rounded-full bg-accent text-accent-fg ring-4 ring-accent/20">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+              </span>
+              <div class="flex items-center gap-1" style="direction:ltr">
+                {[14, 22, 10, 16, 8].map((h) => <span class="w-1 rounded-full bg-accent/50" style={`height:${h}px`}></span>)}
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-muted">{copy.speakNote}</p>
+      </div>
+    </div>
+    <p class="mt-3 text-center text-sm text-muted">{copy.sample}</p>
+  </div>
+</section>

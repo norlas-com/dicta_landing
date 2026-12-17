@@ -1,0 +1,38 @@
+---
+import type { Locale } from "../../i18n/locales";
+import type { ShotName } from "../../lib/shot-names";
+import ShotStage from "./ShotStage.astro";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  body: string;
+  points?: string[];
+  shot: ShotName;
+  shotAlt: string;
+  flip?: boolean;
+}
+const { locale, title, body, points, shot, shotAlt, flip = false } = Astro.props;
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+    <div class:list={[flip && "lg:order-2"]}>
+      <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{title}</h2>
+      <p class="mt-4 max-w-[56ch] leading-relaxed text-muted">{body}</p>
+      {
+        points && points.length > 0 && (
+          <ul class="mt-5 space-y-2.5">
+            {points.map((p) => (
+              <li class="flex gap-3 leading-relaxed text-foreground-soft">
+                <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent" />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+    <ShotStage name={shot} locale={locale} alt={shotAlt} sizes="(min-width: 1024px) 560px, 100vw" class:list={[flip && "lg:order-1"]} />
+  </div>
+</section>

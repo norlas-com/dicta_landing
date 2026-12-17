@@ -1,0 +1,40 @@
+---
+// Visible breadcrumb trail. The BreadcrumbList JSON-LD comes from
+// breadcrumbJsonLd() in src/lib/jsonld.ts (same crumb array), passed to Layout by the page.
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/utils";
+
+import type { Crumb } from "../../lib/jsonld";
+
+interface Props {
+  locale: Locale;
+  crumbs: Crumb[];
+  label: string;
+}
+const { locale, crumbs, label } = Astro.props;
+---
+
+<nav aria-label={label} class="text-sm text-muted">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {
+      crumbs.map((c, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && (
+            <span aria-hidden="true" class="text-muted-soft rtl:-scale-x-100">
+              /
+            </span>
+          )}
+          {i < crumbs.length - 1 ? (
+            <a href={localePath(c.path, locale)} class="inline-flex min-h-[44px] items-center hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              {c.name}
+            </a>
+          ) : (
+            <span aria-current="page" class="text-foreground">
+              {c.name}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

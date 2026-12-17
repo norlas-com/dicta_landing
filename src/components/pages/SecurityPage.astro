@@ -1,0 +1,119 @@
+---
+import { SITE } from "../../../site.config.mjs";
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/utils";
+import { faqJsonLd } from "../../lib/faq";
+import { breadcrumbJsonLd } from "../../lib/jsonld";
+import { securityPage } from "../../i18n/pages/security";
+import { docCopy } from "../../i18n/pages/doc";
+import { NAV } from "../../i18n/pages/nav";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import DocHero from "../doc/DocHero.astro";
+import BenefitGrid from "../kit/BenefitGrid.astro";
+import StepList from "../kit/StepList.astro";
+import FaqBlock from "../kit/FaqBlock.astro";
+import ActionLink from "../company/ActionLink.astro";
+import CtaBand from "../company/CtaBand.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = securityPage[locale];
+const d = docCopy[locale];
+const path = "/security";
+const crumbs = [
+  { name: d.home, path: "/" },
+  { name: NAV[locale].resourceItems.security.name, path },
+];
+const jsonLd = [breadcrumbJsonLd(crumbs, locale), faqJsonLd(c.faq)];
+const contact = localePath("/contact-sales", locale);
+const where = (w: string) => ({ "data-analytics-event": "cta_clicked", "data-analytics-location": w, "data-analytics-target": "contact_sales" });
+
+// Who can do what, in the order of `roleRows` in the copy. Owner, admin, member.
+// Matches the backend: member management is owner or admin, deleting someone
+// else's meeting and handing over or deleting the workspace are owner only,
+// and owners and admins see every meeting in the workspace.
+const ROLE_ROWS: [boolean, boolean, boolean][] = [
+  [true, true, true],
+  [true, true, false],
+  [true, true, false],
+  [true, true, false],
+  [true, false, false],
+  [true, true, true],
+  [true, false, false],
+];
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+---
+
+<Layout title={`${c.metaTitle} | Dicta`} description={c.metaDescription} locale={locale} path={path} jsonLd={jsonLd}>
+  <Header locale={locale} path={path} />
+  <div class="flex-1" data-doc>
+    <DocHero locale={locale} crumbs={crumbs} h1={c.h1} sub={c.sub}>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <ActionLink href={contact} attrs={where("security_hero")}>{c.ctaPrimary}</ActionLink>
+        <ActionLink href={localePath("/privacy", locale)} variant="secondary">{c.ctaSecondary}</ActionLink>
+      </div>
+    </DocHero>
+
+    <BenefitGrid title={c.benefitsTitle} items={c.benefits} />
+
+    <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="roles-title">
+      <div class="mx-auto max-w-6xl">
+        <h2 id="roles-title" class={h2}>{c.rolesTitle}</h2>
+        <p class="mt-4 max-w-[62ch] leading-relaxed text-muted">{c.rolesIntro}</p>
+        <div class="scroll-cue-x mt-6 overflow-x-auto rounded-card border border-border bg-surface">
+          <table class="w-full min-w-[34rem] border-collapse text-start text-[15px] leading-relaxed">
+            <caption class="sr-only">{c.rolesCaption}</caption>
+            <thead>
+              <tr class="border-b border-border">
+                <th scope="col" class="w-[46%] px-4 py-4 text-start font-semibold text-muted sm:px-5">{c.rolesCols.action}</th>
+                <th scope="col" class="px-4 py-4 text-start font-semibold text-foreground sm:px-5">{c.rolesCols.owner}</th>
+                <th scope="col" class="px-4 py-4 text-start font-semibold text-foreground sm:px-5">{c.rolesCols.admin}</th>
+                <th scope="col" class="px-4 py-4 text-start font-semibold text-foreground sm:px-5">{c.rolesCols.member}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                c.roleRows.map((label, i) => (
+                  <tr class="border-b border-border align-top last:border-b-0">
+                    <th scope="row" class="px-4 py-4 text-start font-medium text-foreground-soft sm:px-5">{label}</th>
+                    {ROLE_ROWS[i].map((on) => (
+                      <td class:list={["px-4 py-4 sm:px-5", on ? "font-medium text-foreground" : "text-muted"]}>{on ? c.yes : c.no}</td>
+                    ))}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <StepList title={c.deleteTitle} steps={c.deleteSteps} />
+
+    <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="leaves-title">
+      <div class="mx-auto max-w-3xl">
+        <h2 id="leaves-title" class={h2}>{c.leavesTitle}</h2>
+        <div class="mt-4 grid max-w-[62ch] gap-3 leading-relaxed text-muted">
+          {c.leaves.map((p) => <p>{p}</p>)}
+          {SITE.id === "uz" && <p>{c.itPark}</p>}
+        </div>
+        <p class="mt-5">
+          <ActionLink href={localePath("/privacy", locale)} variant="secondary">{c.leavesLink}</ActionLink>
+        </p>
+      </div>
+    </section>
+
+    <FaqBlock title={c.faqTitle} items={c.faq} analyticsPrefix="security" />
+    <CtaBand
+      title={c.ctaTitle}
+      body={c.ctaBody}
+      cta={{ label: c.ctaPrimary, href: contact, attrs: where("security_cta") }}
+      secondary={{ label: c.ctaSecondary, href: localePath("/privacy", locale) }}
+    />
+  </div>
+  <Footer locale={locale} path={path} />
+</Layout>

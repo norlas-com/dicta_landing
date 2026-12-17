@@ -24,6 +24,9 @@ const LIMITS = { name: 100, phone: 32, email: 160, company: 120, message: 2000, 
 // Deliberately loose: the browser already checked type=email; this only keeps
 // obvious junk out of the chat.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Company size buckets offered by the contact-sales form; anything else is dropped.
+const COMPANY_SIZES = new Set(["1-10", "11-50", "51-200", "201-1000", "1000+"]);
+const MAX_INTEREST = 60;
 const SITES = new Set(["uz", "global"]);
 const LOCALES = new Set(["uz", "ru", "en", "ar"]);
 // The locale each site serves without a URL prefix (site.config.mjs).
@@ -42,9 +45,9 @@ const clean = (v) =>
     : "";
 
 /** Where a no-JS form post lands afterwards: the thank-you anchor, same locale. */
-function thanksUrl(site, locale) {
+function thanksUrl(site, locale, salesPage) {
   const prefix = DEFAULT_LOCALE[site] === locale || !LOCALES.has(locale) ? "" : `/${locale}`;
-  return `${prefix}/#contact-sent`;
+  return `${prefix}${salesPage ? "/contact-sales" : ""}/#contact-sent`;
 }
 
 async function readBody(request) {
@@ -92,7 +95,7 @@ export async function onRequestPost({ request, env }) {
   const site = SITES.has(data.site) ? data.site : "unknown";
   const locale = LOCALES.has(data.locale) ? data.locale : "unknown";
   const ok = () =>
-    form ? new Response(null, { status: 303, headers: { location: thanksUrl(site, locale) } }) : json(200, { ok: true });
+    form ? new Response(null, { status: 303, headers: { location: thanksUrl(site, locale, clean(data.form) === "sales") } }) : json(200, { ok: true });
 
   // Honeypot: real visitors never see this field.
   if (clean(data.website) !== "") return ok();
@@ -115,6 +118,8 @@ export async function onRequestPost({ request, env }) {
   const email = clean(data.email);
   const company = clean(data.company);
   const message = clean(data.message);
+  const companySize = COMPANY_SIZES.has(clean(data.company_size)) ? clean(data.company_size) : "";
+  const interest = clean(data.interest).slice(0, MAX_INTEREST);
   const phoneOk = !phone || (/^[+\d\s().-]+$/.test(phone) && phone.length <= LIMITS.phone && phone.replace(/\D/g, "").length >= 7);
   const emailOk = !email || (email.length <= LIMITS.email && EMAIL_RE.test(email));
   if (
@@ -154,6 +159,8 @@ export async function onRequestPost({ request, env }) {
     `Phone: ${phone || "-"}`,
     `Email: ${email || "-"}`,
     `Company: ${company || "-"}`,
+    ...(companySize ? [`Company size: ${companySize}`] : []),
+    ...(interest ? [`Interest: ${interest}`] : []),
     `Message: ${message || "-"}`,
   ]
     .join("\n")

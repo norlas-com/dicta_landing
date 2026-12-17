@@ -1,344 +1,465 @@
-// Copy for /pricing. Facts come from the live billing catalog (plan numbers)
-// and the existing FAQ/offer wording (payment methods); nothing is invented here.
+// Copy for /pricing. Plan numbers (price, minutes, storage, history, members,
+// features) come from the live billing catalog at build time; nothing about a
+// plan is written here, so the page cannot disagree with the product.
 import type { Locale } from "../locales";
+
+export type PricingFeature = "ask_ai" | "live_translation" | "follow_ups" | "integrations" | "webinars" | "same_room";
 
 export interface PricingPageCopy {
   metaTitle: string;
   metaDescription: string;
-  breadcrumbHome: string;
   h1: string;
-  intro: string;
-  compare: {
-    eyebrow: string;
-    title: string;
-    sub: string;
-    featureCol: string;
-    caption: string;
-    price: string;
-    priceUzs: string;
-    priceUsd: string;
-    minutes: string;
-    minutesSuffix: string;
+  sub: string;
+  currencyLabel: string;
+  currencyUzs: string;
+  currencyUsd: string;
+  uzsUnit: string;
+  perMonth: string;
+  minutesLine: string;
+  mostPopular: string;
+  ctaFree: string;
+  ctaPaid: string;
+  bullets: {
+    meetings: string;
     storage: string;
-    storageSuffix: string;
-    retention: string;
-    retentionForever: string;
-    retentionDays: string;
+    historyDays: string;
+    historyForever: string;
+    membersUnlimited: string;
+    features: string;
+  };
+  support: { community: string; standard: string; priority: string };
+  enterprise: { name: string; body: string; cta: string };
+  reassurance: string;
+  compare: {
+    title: string;
+    caption: string;
+    feature: string;
+    price: string;
+    minutes: string;
+    meetings: string;
+    meetingsValue: string;
+    storage: string;
+    history: string;
+    historyForever: string;
+    historyDays: string;
+    members: string;
+    membersUnlimited: string;
     support: string;
-    noCard: string;
-    no: string;
-    free: string;
-    uzsUnit: string;
-    packsTitle: string;
-    packsLine: string;
-    limitsNote: string;
+    featuresGroup: string;
+    included: string;
+    notIncluded: string;
+    /** Ask AI on Free: a small trial allowance, not "not included". */
+    trial: string;
+    note: string;
     noCatalog: string;
   };
-  billing: {
-    eyebrow: string;
-    title: string;
-    items: { q: string; a: string }[];
-  };
-  enterprise: {
-    title: string;
-    body: string;
-    cta: string;
-    secondary: string;
-  };
-  links: { faq: string; developers: string; signup: string };
+  featureNames: Record<PricingFeature, string>;
+  packs: { title: string; sub: string; minutes: string };
+  faq: { title: string; items: { q: string; a: string }[] };
+  links: { help: string; developers: string };
+  /** Closing block at the bottom of the page: sign up, or talk to sales. */
+  closing: { title: string; body: string };
 }
 
 export const pricingPage: Record<Locale, PricingPageCopy> = {
   en: {
-    metaTitle: "Dicta pricing: free plan, Pro, Business and Top | Dicta",
+    metaTitle: "Dicta pricing: Free, Pro, Business and Top plans",
     metaDescription:
-      "Compare Dicta plans for AI meeting notes: monthly transcription minutes, storage, history and support. Start free, pay in Uzbek sum by card or e-wallet, or in USD through the app stores.",
-    breadcrumbHome: "Home",
-    h1: "Dicta pricing: pick a plan by minutes, storage and history",
-    intro:
-      "Every plan records, transcribes and summarizes your meetings. The plans differ in how many minutes you get each month, how much storage you have and how long your history is kept. Start free, no card needed.",
+      "Meetings are free on every plan. Pick a plan by monthly minutes of recording and AI, storage and history. Pay in so'm or US dollars. Start free, no card.",
+    h1: "Dicta pricing: meetings are free, you pay only for minutes",
+    sub: "Every plan includes unlimited meetings. Plans differ in the minutes of recording, transcription and AI you get each month, plus storage and history.",
+    currencyLabel: "Currency",
+    currencyUzs: "So'm",
+    currencyUsd: "USD",
+    uzsUnit: "so'm",
+    perMonth: "/ month",
+    minutesLine: "{n} min of recording and AI / month",
+    mostPopular: "Most popular",
+    ctaFree: "Start free",
+    ctaPaid: "Get {name}",
+    bullets: {
+      meetings: "Meetings: free, unlimited",
+      storage: "{gb} GB storage",
+      historyDays: "{days}-day history",
+      historyForever: "History kept forever",
+      membersUnlimited: "Unlimited team members",
+      features: "Ask AI, live translation, webinars and more",
+    },
+    support: { community: "Community support", standard: "Standard support", priority: "Priority support" },
+    enterprise: {
+      name: "Enterprise",
+      body: "Custom minutes, unlimited team members, dedicated support and invoicing for your organisation.",
+      cta: "Contact sales",
+    },
+    reassurance: "Every plan starts free, no card required. Prices are VAT-exempt: the seller is an IT Park resident.",
     compare: {
-      eyebrow: "Compare plans",
-      title: "What each plan includes",
-      sub: "The limits below are exactly the ones applied to your account. Figures come straight from our live plan catalog.",
-      featureCol: "Plan limits",
-      caption: "Comparison of Dicta plans: price, monthly minutes, storage, history and support",
+      title: "Compare plans",
+      caption: "Dicta plans compared: price, monthly minutes, storage, history, team members, support and premium features",
+      feature: "Plan",
       price: "Price per month",
-      priceUzs: "In Uzbek sum",
-      priceUsd: "In US dollars",
-      minutes: "Transcription minutes per month",
-      minutesSuffix: "min",
-      storage: "Storage for recordings",
-      storageSuffix: "GB",
-      retention: "History kept",
-      retentionForever: "Forever",
-      retentionDays: "{days} days",
+      minutes: "Recording and AI minutes per month",
+      meetings: "Meetings",
+      meetingsValue: "Unlimited",
+      storage: "Storage",
+      history: "History",
+      historyForever: "Forever",
+      historyDays: "{days} days",
+      members: "Team members",
+      membersUnlimited: "Unlimited",
       support: "Support",
-      noCard: "Card required to start",
-      no: "No",
-      free: "Free",
-      uzsUnit: "sum",
-      packsTitle: "Extra minute packs",
-      packsLine: "{min} minutes: {uzs} or {usd}",
-      limitsNote:
-        "Minutes are counted per month across every way of using Dicta: online meetings, the meeting bot, offline recordings and uploaded files. Storage is the total size of the recordings you keep.",
+      featuresGroup: "Premium features",
+      included: "Included",
+      notIncluded: "Not included",
+      trial: "Trial",
+      note: "Minutes are counted per month across online meetings, the meeting bot, offline recordings and uploaded files. Storage is the total size of the recordings you keep. A dash means the feature is not part of that plan.",
       noCatalog: "Live prices are temporarily unavailable. Please check back shortly or contact us.",
     },
-    billing: {
-      eyebrow: "Billing",
-      title: "Billing questions",
+    featureNames: {
+      ask_ai: "Ask AI",
+      live_translation: "Live translation",
+      follow_ups: "Follow-ups",
+      integrations: "Integrations and export",
+      webinars: "Webinars",
+      same_room: "Same room",
+    },
+    packs: {
+      title: "Need more minutes?",
+      sub: "One-time packs on top of any plan. They never expire.",
+      minutes: "{n} minutes",
+    },
+    faq: {
+      title: "Pricing questions",
       items: [
         {
-          q: "How do I pay from Uzbekistan?",
-          a: "Paid plans are paid online in Uzbek sum (UZS), by bank card or from an Uzbek e-wallet (Payme, Click, Uzum, Alif, Anorbank, Xazna) through the Multicard gateway. Dicta never sees or stores your card details, and a fiscal receipt is issued for every payment.",
+          q: "Do I need a card to start?",
+          a: "No. Every account starts on the Free plan, which needs no card. You pay only when you choose a paid plan.",
         },
         {
-          q: "How do I pay from outside Uzbekistan?",
-          a: "Outside Uzbekistan, subscribe in the Dicta iOS or Android app: payment goes through the App Store or Google Play in-app purchase, in US dollars. Stripe is not available.",
+          q: "What uses my minutes?",
+          a: "Recording, transcription and AI summaries. Holding a meeting in Dicta costs nothing and has no time limit. Minutes are counted per month across online meetings, the meeting bot, offline recordings and uploaded files.",
         },
         {
-          q: "Does my plan renew automatically?",
-          a: "Renewal is manual, with no auto-renewal for payments made in Uzbek sum: when the paid period ends the account returns to the free plan, and we email a reminder first.",
+          q: "What happens when I run out of minutes?",
+          a: "Meetings stay free. New recordings, uploads and bot sessions wait until your minutes renew, or until you add a one-time minute pack or move to a bigger plan.",
+        },
+        {
+          q: "Do minute packs expire?",
+          a: "No. A pack adds minutes that stay on your workspace until you use them. Your monthly plan minutes are spent first, then the pack minutes.",
+        },
+        {
+          q: "Can I pay in dollars?",
+          a: "Yes. Prices are shown in so'm and in US dollars. In Uzbekistan you pay in so'm by card or e-wallet. Elsewhere you subscribe in the iOS or Android app, and the store bills you in dollars.",
         },
         {
           q: "Are the prices with VAT?",
           a: "Prices are shown without VAT: the seller is a resident of IT Park of Uzbekistan and no VAT is added at checkout.",
         },
-        {
-          q: "Can I get a refund?",
-          a: "A refund is made only for a duplicate or erroneous charge, or where a plan was paid for but never activated. The free plan lets you try the service in full before you pay. The full procedure is in the public offer.",
-        },
-        {
-          q: "My company needs a contract. What do I do?",
-          a: "Write to legal@dicta.uz and request a separate contract, or use the contact form on our home page.",
-        },
       ],
     },
-    enterprise: {
-      title: "Need more, or a contract for your team?",
-      body: "For larger teams, special requirements or an invoice and contract, tell us what you need and our team will get back to you.",
-      cta: "Contact us",
-      secondary: "Start free",
+    links: { help: "More answers in Help", developers: "Integrations and API" },
+    closing: {
+      title: "Start on the free plan today",
+      body: "Hold meetings for free with no time limit, and try recording, transcripts and AI summaries before you pay.",
     },
-    links: { faq: "Read the full FAQ", developers: "Integrations and API", signup: "Start free" },
-  },
-  ru: {
-    metaTitle: "Тарифы Dicta: бесплатный, Pro, Business и Top | Dicta",
-    metaDescription:
-      "Сравните тарифы Dicta для ИИ-протоколов встреч: минуты транскрибации в месяц, хранилище, история и поддержка. Начните бесплатно, оплата в сумах картой или кошельком, в USD через магазины приложений.",
-    breadcrumbHome: "Главная",
-    h1: "Тарифы Dicta: выберите план по минутам, хранилищу и истории",
-    intro:
-      "На любом тарифе Dicta записывает, расшифровывает и резюмирует ваши встречи. Тарифы отличаются количеством минут в месяц, объёмом хранилища и сроком хранения истории. Начните бесплатно, карта не нужна.",
-    compare: {
-      eyebrow: "Сравнение тарифов",
-      title: "Что входит в каждый тариф",
-      sub: "Лимиты ниже — именно те, что действуют на вашем аккаунте. Цифры берутся напрямую из актуального каталога тарифов.",
-      featureCol: "Лимиты тарифа",
-      caption: "Сравнение тарифов Dicta: цена, минуты в месяц, хранилище, история и поддержка",
-      price: "Цена в месяц",
-      priceUzs: "В узбекских сумах",
-      priceUsd: "В долларах США",
-      minutes: "Минуты транскрибации в месяц",
-      minutesSuffix: "мин",
-      storage: "Хранилище для записей",
-      storageSuffix: "ГБ",
-      retention: "Срок хранения истории",
-      retentionForever: "Бессрочно",
-      retentionDays: "{days} дней",
-      support: "Поддержка",
-      noCard: "Нужна ли карта для старта",
-      no: "Нет",
-      free: "Бесплатно",
-      uzsUnit: "сум",
-      packsTitle: "Дополнительные пакеты минут",
-      packsLine: "{min} минут: {uzs} или {usd}",
-      limitsNote:
-        "Минуты считаются за месяц по всем способам использования Dicta: онлайн-встречи, бот, офлайн-записи и загруженные файлы. Хранилище — общий размер записей, которые вы храните.",
-      noCatalog: "Актуальные цены временно недоступны. Загляните позже или свяжитесь с нами.",
-    },
-    billing: {
-      eyebrow: "Оплата",
-      title: "Вопросы об оплате",
-      items: [
-        {
-          q: "Как оплатить из Узбекистана?",
-          a: "Платные тарифы оплачиваются онлайн в узбекских сумах (UZS) банковской картой или из узбекского электронного кошелька (Payme, Click, Uzum, Alif, Anorbank, Xazna) через платёжный шлюз Multicard. Dicta не видит и не хранит данные вашей карты, а за каждый платёж выдаётся фискальный чек.",
-        },
-        {
-          q: "Как оплатить из-за пределов Узбекистана?",
-          a: "За пределами Узбекистана оформите подписку в приложении Dicta для iOS или Android: оплата проходит через встроенные покупки App Store или Google Play в долларах США. Stripe недоступен.",
-        },
-        {
-          q: "Продлевается ли тариф автоматически?",
-          a: "Для платежей в узбекских сумах продление ручное, автопродления нет: когда оплаченный период заканчивается, аккаунт возвращается на бесплатный тариф, а перед этим мы отправляем напоминание по почте.",
-        },
-        {
-          q: "Цены указаны с НДС?",
-          a: "Цены указаны без НДС: продавец является резидентом IT Park Узбекистана, и НДС при оплате не добавляется.",
-        },
-        {
-          q: "Можно ли вернуть деньги?",
-          a: "Возврат делается только за повторное или ошибочное списание либо если тариф оплачен, но не активирован. Бесплатный тариф позволяет полностью попробовать сервис до оплаты. Порядок возврата описан в публичной оферте.",
-        },
-        {
-          q: "Нашей компании нужен договор. Что делать?",
-          a: "Напишите на legal@dicta.uz и запросите отдельный договор или воспользуйтесь формой связи на главной странице.",
-        },
-      ],
-    },
-    enterprise: {
-      title: "Нужно больше или договор для команды?",
-      body: "Для больших команд, особых требований, счёта и договора расскажите, что вам нужно, и мы свяжемся с вами.",
-      cta: "Связаться с нами",
-      secondary: "Начать бесплатно",
-    },
-    links: { faq: "Все вопросы и ответы", developers: "Интеграции и API", signup: "Начать бесплатно" },
   },
   uz: {
-    metaTitle: "Dicta narxlari: bepul, Pro, Business va Top rejalar | Dicta",
+    metaTitle: "Dicta narxlari: Free, Pro, Business va Top rejalar",
     metaDescription:
-      "Uchrashuv yozuvlari uchun Dicta rejalarini solishtiring: oyiga transkripsiya daqiqalari, xotira, tarix va qoʻllab-quvvatlash. Bepul boshlang, soʻmda karta yoki hamyon bilan, USD da ilova doʻkonlari orqali toʻlang.",
-    breadcrumbHome: "Bosh sahifa",
-    h1: "Dicta narxlari: rejani daqiqa, xotira va tarix boʻyicha tanlang",
-    intro:
-      "Har qanday rejada Dicta uchrashuvlaringizni yozib oladi, matnga aylantiradi va qisqacha xulosa qiladi. Rejalar oyiga necha daqiqa berilishi, xotira hajmi va tarix qancha saqlanishi bilan farq qiladi. Bepul boshlang, karta shart emas.",
-    compare: {
-      eyebrow: "Rejalarni solishtirish",
-      title: "Har bir rejaga nimalar kiradi",
-      sub: "Quyidagi cheklovlar hisobingizda aynan shunday amal qiladi. Raqamlar bevosita joriy reja katalogidan olinadi.",
-      featureCol: "Reja cheklovlari",
-      caption: "Dicta rejalarini solishtirish: narx, oylik daqiqalar, xotira, tarix va qoʻllab-quvvatlash",
-      price: "Oyiga narxi",
-      priceUzs: "Oʻzbek soʻmida",
-      priceUsd: "AQSh dollarida",
-      minutes: "Oyiga transkripsiya daqiqalari",
-      minutesSuffix: "daqiqa",
-      storage: "Yozuvlar uchun xotira",
-      storageSuffix: "GB",
-      retention: "Tarix saqlanish muddati",
-      retentionForever: "Doimiy",
-      retentionDays: "{days} kun",
-      support: "Qoʻllab-quvvatlash",
-      noCard: "Boshlash uchun karta kerakmi",
-      no: "Yoʻq",
-      free: "Bepul",
-      uzsUnit: "soʻm",
-      packsTitle: "Qoʻshimcha daqiqa paketlari",
-      packsLine: "{min} daqiqa: {uzs} yoki {usd}",
-      limitsNote:
-        "Daqiqalar oy davomida Dicta ishlatishning barcha usullari boʻyicha hisoblanadi: onlayn uchrashuvlar, bot, oflayn yozuvlar va yuklangan fayllar. Xotira — saqlayotgan yozuvlaringizning umumiy hajmi.",
-      noCatalog: "Joriy narxlar vaqtincha mavjud emas. Birozdan soʻng qaytib koʻring yoki biz bilan bogʻlaning.",
+      "Uchrashuvlar har bir rejada bepul. Rejani oylik yozuv va AI daqiqalari, xotira va tarixga qarab tanlang. Soʻm yoki dollarda toʻlang. Karta shart emas.",
+    h1: "Dicta narxlari: uchrashuvlar bepul, faqat daqiqalar uchun toʻlaysiz",
+    sub: "Har bir rejada uchrashuvlar cheksiz. Rejalar oyiga beriladigan yozuv, transkripsiya va AI daqiqalari, shuningdek xotira va tarix bilan farq qiladi.",
+    currencyLabel: "Valyuta",
+    currencyUzs: "Soʻm",
+    currencyUsd: "USD",
+    uzsUnit: "soʻm",
+    perMonth: "/ oy",
+    minutesLine: "Oyiga {n} daqiqa yozuv va AI",
+    mostPopular: "Eng mashhur",
+    ctaFree: "Bepul boshlash",
+    ctaPaid: "{name} olish",
+    bullets: {
+      meetings: "Uchrashuvlar: bepul, cheksiz",
+      storage: "{gb} GB xotira",
+      historyDays: "{days} kunlik tarix",
+      historyForever: "Tarix doim saqlanadi",
+      membersUnlimited: "Cheksiz jamoa aʼzolari",
+      features: "AIʼdan soʻrash, jonli tarjima, vebinarlar va boshqalar",
     },
-    billing: {
-      eyebrow: "Toʻlov",
-      title: "Toʻlov boʻyicha savollar",
+    support: { community: "Hamjamiyat yordami", standard: "Oddiy yordam", priority: "Ustuvor yordam" },
+    enterprise: {
+      name: "Enterprise",
+      body: "Tashkilotingiz uchun individual daqiqalar, cheksiz jamoa aʼzolari, alohida yordam va hisob-faktura.",
+      cta: "Savdo boʻlimiga yozish",
+    },
+    reassurance: "Har bir reja bepul boshlanadi, karta shart emas. Narxlar QQSsiz: sotuvchi IT Park rezidenti.",
+    compare: {
+      title: "Rejalarni solishtirish",
+      caption: "Dicta rejalari taqqosi: narx, oylik daqiqalar, xotira, tarix, jamoa aʼzolari, yordam va premium funksiyalar",
+      feature: "Reja",
+      price: "Oylik narx",
+      minutes: "Oyiga yozuv va AI daqiqalari",
+      meetings: "Uchrashuvlar",
+      meetingsValue: "Cheksiz",
+      storage: "Xotira",
+      history: "Tarix",
+      historyForever: "Doimiy",
+      historyDays: "{days} kun",
+      members: "Jamoa aʼzolari",
+      membersUnlimited: "Cheksiz",
+      support: "Yordam",
+      featuresGroup: "Premium funksiyalar",
+      included: "Kiradi",
+      notIncluded: "Kirmaydi",
+      trial: "Sinov",
+      note: "Daqiqalar oy davomida onlayn uchrashuvlar, uchrashuv boti, oflayn yozuvlar va yuklangan fayllar boʻyicha hisoblanadi. Xotira: saqlayotgan yozuvlaringizning umumiy hajmi. Chiziq funksiya bu rejaga kirmasligini bildiradi.",
+      noCatalog: "Joriy narxlar vaqtincha mavjud emas. Birozdan keyin qayta tekshiring yoki biz bilan bogʻlaning.",
+    },
+    featureNames: {
+      ask_ai: "AIʼdan soʻrash",
+      live_translation: "Jonli tarjima",
+      follow_ups: "Ochiq masalalar",
+      integrations: "Integratsiyalar va eksport",
+      webinars: "Vebinarlar",
+      same_room: "Bir xonada",
+    },
+    packs: {
+      title: "Koʻproq daqiqa kerakmi?",
+      sub: "Istalgan rejaga bir martalik paketlar. Ular hech qachon tugamaydi.",
+      minutes: "{n} daqiqa",
+    },
+    faq: {
+      title: "Narxlar haqida savollar",
       items: [
         {
-          q: "Oʻzbekistondan qanday toʻlayman?",
-          a: "Pullik rejalar onlayn, oʻzbek soʻmida (UZS), bank kartasi yoki oʻzbek elektron hamyoni (Payme, Click, Uzum, Alif, Anorbank, Xazna) orqali Multicard shlyuzi bilan toʻlanadi. Dicta karta maʼlumotlaringizni koʻrmaydi va saqlamaydi, har bir toʻlov uchun fiskal chek beriladi.",
+          q: "Boshlash uchun karta kerakmi?",
+          a: "Yoʻq. Har bir akkaunt kartasiz Free rejada boshlanadi. Pul faqat pullik rejani tanlaganingizda toʻlanadi.",
         },
         {
-          q: "Oʻzbekistondan tashqarida qanday toʻlayman?",
-          a: "Oʻzbekistondan tashqarida Dicta iOS yoki Android ilovasida obuna boʻling: toʻlov App Store yoki Google Play ilova ichidagi xarid orqali AQSh dollarida amalga oshadi. Stripe mavjud emas.",
+          q: "Daqiqalar nimaga sarflanadi?",
+          a: "Yozib olish, transkripsiya va AI xulosalariga. Dictada uchrashuv oʻtkazish bepul va vaqt chegarasiz. Daqiqalar oy davomida onlayn uchrashuvlar, bot, oflayn yozuvlar va yuklangan fayllar boʻyicha hisoblanadi.",
         },
         {
-          q: "Reja avtomatik yangilanadimi?",
-          a: "Soʻmdagi toʻlovlar uchun yangilash qoʻlda, avtomatik yangilanish yoʻq: toʻlangan davr tugagach hisob bepul rejaga qaytadi, bundan oldin esa pochtaga eslatma yuboramiz.",
+          q: "Daqiqalarim tugasa nima boʻladi?",
+          a: "Uchrashuvlar bepul qoladi. Yangi yozuvlar, yuklashlar va bot sessiyalari daqiqalaringiz yangilanguncha, yoki bir martalik paket qoʻshguncha, yoki kattaroq rejaga oʻtguncha kutadi.",
+        },
+        {
+          q: "Daqiqa paketlari muddati tugaydimi?",
+          a: "Yoʻq. Paket qoʻshgan daqiqalar ishlatmaguningizcha workspaceʼingizda turadi. Avval oylik reja daqiqalari, keyin paket daqiqalari sarflanadi.",
+        },
+        {
+          q: "Dollarda toʻlasa boʻladimi?",
+          a: "Ha. Narxlar soʻmda ham, AQSh dollarida ham koʻrsatilgan. Oʻzbekistonda karta yoki elektron hamyon orqali soʻmda toʻlaysiz. Boshqa joylarda iOS yoki Android ilovasida obuna boʻlasiz va doʻkon dollarda hisoblaydi.",
         },
         {
           q: "Narxlar QQS bilanmi?",
           a: "Narxlar QQSsiz koʻrsatilgan: sotuvchi Oʻzbekiston IT Park rezidenti, toʻlovda QQS qoʻshilmaydi.",
         },
+      ],
+    },
+    links: { help: "Yordamda koʻproq javoblar", developers: "Integratsiyalar va API" },
+    closing: {
+      title: "Bugun bepul rejadan boshlang",
+      body: "Uchrashuvlarni vaqt chegarasisiz bepul oʻtkazing, yozuv, transkripsiya va AI xulosani esa pul toʻlashdan oldin sinab koʻring.",
+    },
+  },
+  ru: {
+    metaTitle: "Цены Dicta: тарифы Free, Pro, Business и Top",
+    metaDescription:
+      "Встречи бесплатны на любом тарифе. Выберите тариф по минутам записи и ИИ в месяц, хранилищу и истории. Оплата в сумах или долларах. Карта не нужна.",
+    h1: "Тарифы Dicta: встречи бесплатны, платите только за минуты",
+    sub: "Во всех тарифах встречи без ограничений. Тарифы различаются минутами записи, расшифровки и ИИ в месяц, а также хранилищем и историей.",
+    currencyLabel: "Валюта",
+    currencyUzs: "Сум",
+    currencyUsd: "USD",
+    uzsUnit: "сум",
+    perMonth: "/ мес.",
+    minutesLine: "{n} мин записи и ИИ в месяц",
+    mostPopular: "Самый популярный",
+    ctaFree: "Начать бесплатно",
+    ctaPaid: "Выбрать {name}",
+    bullets: {
+      meetings: "Встречи: бесплатно, без ограничений",
+      storage: "{gb} ГБ хранилища",
+      historyDays: "История за {days} дней",
+      historyForever: "История хранится всегда",
+      membersUnlimited: "Любое число участников команды",
+      features: "Спросить ИИ, живой перевод, вебинары и другое",
+    },
+    support: { community: "Поддержка сообщества", standard: "Стандартная поддержка", priority: "Приоритетная поддержка" },
+    enterprise: {
+      name: "Enterprise",
+      body: "Индивидуальные минуты, неограниченное число участников, выделенная поддержка и счета для вашей организации.",
+      cta: "Связаться с отделом продаж",
+    },
+    reassurance: "Любой тариф начинается бесплатно, карта не нужна. Цены без НДС: продавец является резидентом IT Park.",
+    compare: {
+      title: "Сравнение тарифов",
+      caption: "Сравнение тарифов Dicta: цена, минуты в месяц, хранилище, история, участники команды, поддержка и премиум-функции",
+      feature: "Тариф",
+      price: "Цена в месяц",
+      minutes: "Минуты записи и ИИ в месяц",
+      meetings: "Встречи",
+      meetingsValue: "Без ограничений",
+      storage: "Хранилище",
+      history: "История",
+      historyForever: "Всегда",
+      historyDays: "{days} дней",
+      members: "Участники команды",
+      membersUnlimited: "Без ограничений",
+      support: "Поддержка",
+      featuresGroup: "Премиум-функции",
+      included: "Входит",
+      notIncluded: "Не входит",
+      trial: "Пробный",
+      note: "Минуты считаются за месяц по онлайн-встречам, боту на встречах, офлайн-записям и загруженным файлам. Хранилище: общий размер сохранённых записей. Прочерк означает, что функции нет в этом тарифе.",
+      noCatalog: "Актуальные цены временно недоступны. Загляните позже или свяжитесь с нами.",
+    },
+    featureNames: {
+      ask_ai: "Спросить ИИ",
+      live_translation: "Живой перевод",
+      follow_ups: "Открытые вопросы",
+      integrations: "Интеграции и экспорт",
+      webinars: "Вебинары",
+      same_room: "В одной комнате",
+    },
+    packs: {
+      title: "Нужно больше минут?",
+      sub: "Разовые пакеты к любому тарифу. Они не сгорают.",
+      minutes: "{n} минут",
+    },
+    faq: {
+      title: "Вопросы о ценах",
+      items: [
         {
-          q: "Pulni qaytarib olish mumkinmi?",
-          a: "Pul faqat takroriy yoki xato yechilgan toʻlov uchun, yoki reja toʻlangan-u, faollashmagan boʻlsa qaytariladi. Bepul reja toʻlovdan oldin xizmatni toʻliq sinab koʻrish imkonini beradi. Tartib ommaviy oferta matnida bayon etilgan.",
+          q: "Нужна ли карта, чтобы начать?",
+          a: "Нет. Каждый аккаунт начинается с тарифа Free, для которого карта не нужна. Вы платите, только когда выбираете платный тариф.",
         },
         {
-          q: "Kompaniyamizga shartnoma kerak. Nima qilish kerak?",
-          a: "legal@dicta.uz manziliga yozib, alohida shartnoma soʻrang yoki bosh sahifadagi aloqa formasidan foydalaning.",
+          q: "На что тратятся минуты?",
+          a: "На запись, расшифровку и ИИ-итоги. Проводить встречи в Dicta бесплатно и без ограничений по времени. Минуты считаются за месяц по онлайн-встречам, боту, офлайн-записям и загруженным файлам.",
+        },
+        {
+          q: "Что будет, когда минуты закончатся?",
+          a: "Встречи остаются бесплатными. Новые записи, загрузки и сессии бота ждут, пока минуты обновятся, пока вы не добавите разовый пакет или не перейдёте на больший тариф.",
+        },
+        {
+          q: "Пакеты минут сгорают?",
+          a: "Нет. Пакет добавляет минуты, которые остаются в вашем рабочем пространстве, пока вы их не потратите. Сначала расходуются минуты тарифа за месяц, потом минуты пакета.",
+        },
+        {
+          q: "Можно ли платить в долларах?",
+          a: "Да. Цены указаны в сумах и в долларах США. В Узбекистане вы платите в сумах картой или электронным кошельком. В других странах оформите подписку в приложении для iOS или Android, и магазин спишет оплату в долларах.",
+        },
+        {
+          q: "Цены указаны с НДС?",
+          a: "Цены указаны без НДС: продавец является резидентом IT Park Узбекистана, и НДС при оплате не добавляется.",
         },
       ],
     },
-    enterprise: {
-      title: "Koʻproq narsa yoki jamoa uchun shartnoma kerakmi?",
-      body: "Katta jamoalar, maxsus talablar, hisob-faktura va shartnoma uchun nima kerakligini yozing, jamoamiz siz bilan bogʻlanadi.",
-      cta: "Biz bilan bogʻlanish",
-      secondary: "Bepul boshlash",
+    links: { help: "Больше ответов в разделе помощи", developers: "Интеграции и API" },
+    closing: {
+      title: "Начните с бесплатного тарифа уже сегодня",
+      body: "Проводите встречи бесплатно и без ограничения по времени, а запись, расшифровку и ИИ-резюме попробуйте до оплаты.",
     },
-    links: { faq: "Barcha savol-javoblar", developers: "Integratsiyalar va API", signup: "Bepul boshlash" },
   },
   ar: {
-    metaTitle: "أسعار Dicta: الباقة المجانية وPro وBusiness وTop | Dicta",
+    metaTitle: "أسعار Dicta: باقات Free وPro وBusiness وTop",
     metaDescription:
-      "قارن باقات Dicta لمحاضر الاجتماعات بالذكاء الاصطناعي: دقائق التفريغ شهريًا والتخزين والسجل والدعم. ابدأ مجانًا، وادفع بالسوم الأوزبكي ببطاقة أو محفظة، أو بالدولار عبر متجري التطبيقات.",
-    breadcrumbHome: "الرئيسية",
-    h1: "أسعار Dicta: اختر الباقة حسب الدقائق والتخزين والسجل",
-    intro:
-      "في كل الباقات يسجّل Dicta اجتماعاتك ويفرّغها ويلخّصها. وتختلف الباقات في عدد الدقائق الشهرية وحجم التخزين ومدة حفظ السجل. ابدأ مجانًا دون بطاقة.",
-    compare: {
-      eyebrow: "مقارنة الباقات",
-      title: "ما الذي تتضمنه كل باقة",
-      sub: "الحدود أدناه هي نفسها المطبّقة على حسابك. والأرقام مأخوذة مباشرة من كتالوج الباقات الحالي.",
-      featureCol: "حدود الباقة",
-      caption: "مقارنة باقات Dicta: السعر والدقائق الشهرية والتخزين والسجل والدعم",
-      price: "السعر شهريًا",
-      priceUzs: "بالسوم الأوزبكي",
-      priceUsd: "بالدولار الأمريكي",
-      minutes: "دقائق التفريغ شهريًا",
-      minutesSuffix: "دقيقة",
-      storage: "مساحة تخزين التسجيلات",
-      storageSuffix: "غيغابايت",
-      retention: "مدة حفظ السجل",
-      retentionForever: "دائمًا",
-      retentionDays: "{days} يومًا",
-      support: "الدعم",
-      noCard: "هل تلزم بطاقة للبدء",
-      no: "لا",
-      free: "مجانًا",
-      uzsUnit: "سوم",
-      packsTitle: "حزم دقائق إضافية",
-      packsLine: "{min} دقيقة: {uzs} أو {usd}",
-      limitsNote:
-        "تُحتسب الدقائق شهريًا عبر كل طرق استخدام Dicta: الاجتماعات عبر الإنترنت والبوت والتسجيلات الميدانية والملفات المرفوعة. أما التخزين فهو الحجم الإجمالي للتسجيلات التي تحتفظ بها.",
-      noCatalog: "الأسعار الحالية غير متاحة مؤقتًا. تفقّد الصفحة لاحقًا أو تواصل معنا.",
+      "الاجتماعات مجانية في كل باقة. اختر باقتك حسب دقائق التسجيل والذكاء الاصطناعي الشهرية والتخزين والسجل. ادفع بالسوم أو بالدولار. ابدأ مجانًا دون بطاقة.",
+    h1: "أسعار Dicta: الاجتماعات مجانية وتدفع مقابل الدقائق فقط",
+    sub: "كل باقة تتضمن اجتماعات غير محدودة. تختلف الباقات في دقائق التسجيل والتفريغ والذكاء الاصطناعي كل شهر، وفي التخزين والسجل.",
+    currencyLabel: "العملة",
+    currencyUzs: "السوم",
+    currencyUsd: "USD",
+    uzsUnit: "سوم",
+    perMonth: "/ شهريًا",
+    minutesLine: "{n} دقيقة تسجيل وذكاء اصطناعي شهريًا",
+    mostPopular: "الأكثر شيوعًا",
+    ctaFree: "ابدأ مجانًا",
+    ctaPaid: "احصل على {name}",
+    bullets: {
+      meetings: "الاجتماعات: مجانية وغير محدودة",
+      storage: "تخزين {gb} غيغابايت",
+      historyDays: "سجل لمدة {days} يومًا",
+      historyForever: "السجل محفوظ دائمًا",
+      membersUnlimited: "أعضاء فريق بلا حد",
+      features: "اسأل الذكاء الاصطناعي، الترجمة الفورية، الندوات والمزيد",
     },
-    billing: {
-      eyebrow: "الدفع",
-      title: "أسئلة عن الدفع",
+    support: { community: "دعم المجتمع", standard: "دعم عادي", priority: "دعم ذو أولوية" },
+    enterprise: {
+      name: "Enterprise",
+      body: "دقائق مخصصة، وأعضاء فريق بلا حد، ودعم مخصص، وفواتير لمؤسستك.",
+      cta: "تواصل مع المبيعات",
+    },
+    reassurance: "كل باقة تبدأ مجانًا دون بطاقة. الأسعار معفاة من ضريبة القيمة المضافة: فالبائع مقيم في IT Park.",
+    compare: {
+      title: "مقارنة الباقات",
+      caption: "مقارنة باقات Dicta: السعر والدقائق الشهرية والتخزين والسجل وأعضاء الفريق والدعم والميزات المتقدمة",
+      feature: "الباقة",
+      price: "السعر شهريًا",
+      minutes: "دقائق التسجيل والذكاء الاصطناعي شهريًا",
+      meetings: "الاجتماعات",
+      meetingsValue: "غير محدودة",
+      storage: "التخزين",
+      history: "السجل",
+      historyForever: "دائم",
+      historyDays: "{days} يومًا",
+      members: "أعضاء الفريق",
+      membersUnlimited: "غير محدود",
+      support: "الدعم",
+      featuresGroup: "الميزات المتقدمة",
+      included: "مشمولة",
+      notIncluded: "غير مشمولة",
+      trial: "تجريبي",
+      note: "تُحتسب الدقائق شهريًا عبر الاجتماعات عبر الإنترنت وروبوت الاجتماعات والتسجيلات دون اتصال والملفات المرفوعة. التخزين هو الحجم الإجمالي للتسجيلات التي تحتفظ بها. الشرطة تعني أن الميزة ليست ضمن هذه الباقة.",
+      noCatalog: "الأسعار الحالية غير متاحة مؤقتًا. حاول لاحقًا أو تواصل معنا.",
+    },
+    featureNames: {
+      ask_ai: "اسأل الذكاء الاصطناعي",
+      live_translation: "الترجمة الفورية",
+      follow_ups: "المتابعات",
+      integrations: "التكاملات والتصدير",
+      webinars: "الندوات عبر الإنترنت",
+      same_room: "في نفس الغرفة",
+    },
+    packs: {
+      title: "هل تحتاج دقائق أكثر؟",
+      sub: "حزم لمرة واحدة فوق أي باقة. لا تنتهي صلاحيتها أبدًا.",
+      minutes: "{n} دقيقة",
+    },
+    faq: {
+      title: "أسئلة عن الأسعار",
       items: [
         {
-          q: "كيف أدفع من داخل أوزبكستان؟",
-          a: "تُدفع الباقات المدفوعة عبر الإنترنت بالسوم الأوزبكي (UZS) ببطاقة مصرفية أو من محفظة أوزبكية إلكترونية (Payme أو Click أو Uzum أو Alif أو Anorbank أو Xazna) من خلال بوابة Multicard. ولا يطّلع Dicta على بيانات بطاقتك ولا يخزّنها، ويُصدر إيصالًا ضريبيًا عن كل دفعة.",
+          q: "هل أحتاج إلى بطاقة للبدء؟",
+          a: "لا. يبدأ كل حساب بالباقة المجانية التي لا تحتاج إلى بطاقة. تدفع فقط عندما تختار باقة مدفوعة.",
         },
         {
-          q: "كيف أدفع من خارج أوزبكستان؟",
-          a: "خارج أوزبكستان، اشترك من تطبيق Dicta على iOS أو Android: يتم الدفع عبر الشراء داخل التطبيق من App Store أو Google Play بالدولار الأمريكي. خدمة Stripe غير متاحة.",
+          q: "ما الذي يستهلك دقائقي؟",
+          a: "التسجيل والتفريغ والملخصات بالذكاء الاصطناعي. عقد الاجتماع في Dicta مجاني وبلا حد زمني. تُحتسب الدقائق شهريًا عبر الاجتماعات عبر الإنترنت والروبوت والتسجيلات دون اتصال والملفات المرفوعة.",
         },
         {
-          q: "هل تتجدد الباقة تلقائيًا؟",
-          a: "التجديد يدوي للمدفوعات بالسوم، ولا يوجد تجديد تلقائي: عند انتهاء المدة المدفوعة يعود الحساب إلى الباقة المجانية، ونرسل تذكيرًا بالبريد قبل ذلك.",
+          q: "ماذا يحدث عندما تنتهي دقائقي؟",
+          a: "تبقى الاجتماعات مجانية. تنتظر التسجيلات الجديدة وعمليات الرفع وجلسات الروبوت حتى تتجدد دقائقك، أو حتى تضيف حزمة دقائق لمرة واحدة أو تنتقل إلى باقة أكبر.",
+        },
+        {
+          q: "هل تنتهي صلاحية حزم الدقائق؟",
+          a: "لا. تضيف الحزمة دقائق تبقى في مساحة عملك حتى تستخدمها. تُستهلك دقائق باقتك الشهرية أولًا ثم دقائق الحزمة.",
+        },
+        {
+          q: "هل يمكنني الدفع بالدولار؟",
+          a: "نعم. الأسعار معروضة بالسوم وبالدولار الأمريكي. في أوزبكستان تدفع بالسوم ببطاقة أو محفظة إلكترونية. وفي أماكن أخرى تشترك من تطبيق iOS أو Android ويحاسبك المتجر بالدولار.",
         },
         {
           q: "هل الأسعار شاملة ضريبة القيمة المضافة؟",
           a: "الأسعار معروضة دون ضريبة القيمة المضافة: فالبائع مقيم في IT Park بأوزبكستان ولا تُضاف الضريبة عند الدفع.",
         },
-        {
-          q: "هل يمكنني استرداد المبلغ؟",
-          a: "يُردّ المبلغ فقط عن الخصم المكرر أو الخاطئ، أو إذا دُفعت قيمة باقة ولم تُفعَّل. وتتيح لك الباقة المجانية تجربة الخدمة كاملة قبل الدفع. وتفاصيل الإجراء في العرض العام.",
-        },
-        {
-          q: "شركتنا تحتاج إلى عقد. ماذا أفعل؟",
-          a: "اكتب إلى legal@dicta.uz واطلب عقدًا مستقلًا، أو استخدم نموذج التواصل في الصفحة الرئيسية.",
-        },
       ],
     },
-    enterprise: {
-      title: "تحتاج إلى أكثر، أو إلى عقد لفريقك؟",
-      body: "للفرق الكبيرة أو المتطلبات الخاصة أو الفاتورة والعقد، أخبرنا بما تحتاج وسيتواصل معك فريقنا.",
-      cta: "تواصل معنا",
-      secondary: "ابدأ مجانًا",
+    links: { help: "مزيد من الإجابات في المساعدة", developers: "التكاملات وواجهة API" },
+    closing: {
+      title: "ابدأ بالباقة المجانية اليوم",
+      body: "أجرِ الاجتماعات مجانًا ودون حد زمني، وجرّب التسجيل والتفريغ النصي والملخصات الذكية قبل أن تدفع.",
     },
-    links: { faq: "اقرأ الأسئلة الشائعة كاملة", developers: "التكاملات وواجهة API", signup: "ابدأ مجانًا" },
   },
 };

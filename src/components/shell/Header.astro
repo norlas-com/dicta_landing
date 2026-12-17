@@ -1,0 +1,157 @@
+---
+// Site header: logo · Products ▾ · AI ▾ · Solutions ▾ · Pricing · Resources ▾
+// … language · Sign in · Contact sales · Start free. Below lg the menus move
+// into the full-height mobile <dialog> (MobileMenu.astro).
+import type { Locale } from "../../i18n/ui";
+import { localePath, appUrl, t } from "../../i18n/utils";
+import { NAV } from "../../i18n/pages/nav";
+import { navMenus, type NavMenu } from "../../lib/nav-model";
+import Logo from "../Logo.astro";
+import LanguageSwitcher from "../LanguageSwitcher.astro";
+import MegaMenu from "./MegaMenu.astro";
+import MobileMenu from "./MobileMenu.astro";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  /** Per-locale targets for pages that do not exist in every locale (blog
+   *  topics); a locale missing here falls back to the same bare path. */
+  switchPaths?: Partial<Record<Locale, string>>;
+  /** The page's own path when `path` is its section's (a blog post passes
+   *  path="/blog" so the language switcher lands on each blog index): the
+   *  nav then marks Blog as the current section, not as this page. */
+  pagePath?: string;
+}
+const { locale, path, switchPaths, pagePath } = Astro.props;
+const d = t(locale);
+const n = NAV[locale];
+const home = localePath("/", locale);
+const menus = navMenus(locale);
+const [products, ai, solutions, resources] = menus;
+
+// The section the page is in: the page itself, or any page under it.
+const bare = (pagePath ?? path).replace(/\/+$/, "") || "/";
+const under = (route: string) => bare === route || bare.startsWith(`${route}/`);
+const inMenu = (m: NavMenu) => m.owns.some(under);
+const pricing = localePath("/pricing", locale);
+const here = localePath(pagePath ?? path, locale);
+---
+
+<header data-header class="sticky top-0 z-40 w-full border-b border-border bg-background">
+  <div class="relative max-w-7xl mx-auto ps-4 pe-2 sm:px-6 lg:max-xl:px-4 h-16 flex items-center gap-2 lg:gap-3 xl:gap-6">
+    <a
+      href={home}
+      data-analytics-event="nav_clicked"
+      data-analytics-item="logo"
+      aria-label="Dicta"
+      class="inline-flex flex-none items-center min-h-11 text-foreground hover:text-accent transition-colors [&_img]:max-[399px]:h-[1.35rem] [&_span]:max-[399px]:text-[1.35rem] [&>span]:max-[399px]:gap-1.5"
+    >
+      <Logo />
+    </a>
+
+    <nav aria-label={n.mainNav} class="hidden lg:flex items-center gap-0.5">
+      <MegaMenu menu={products} locale={locale} current={inMenu(products)} here={here} />
+      <MegaMenu menu={ai} locale={locale} current={inMenu(ai)} here={here} />
+      <MegaMenu menu={solutions} locale={locale} current={inMenu(solutions)} here={here} />
+      <a
+        href={pricing}
+        data-analytics-event="nav_clicked"
+        data-analytics-item="pricing"
+        aria-current={under("/pricing") ? "page" : undefined}
+        class="inline-flex items-center h-11 px-3 lg:max-xl:px-2 rounded-lg text-[15px] font-medium whitespace-nowrap text-foreground-soft hover:text-foreground hover:bg-surface-2 aria-[current]:text-foreground transition-colors duration-150"
+      >
+        {n.pricing}
+      </a>
+      <MegaMenu menu={resources} locale={locale} current={inMenu(resources)} here={here} />
+    </nav>
+
+    <div class="ms-auto flex flex-none items-center gap-1 xl:gap-2">
+      <div class="hidden lg:block">
+        <LanguageSwitcher locale={locale} path={path} switchPaths={switchPaths} />
+      </div>
+      <a
+        href={appUrl("/sign-in")}
+        data-analytics-event="login_click"
+        data-analytics-location="header"
+        class="hidden lg:inline-flex items-center justify-center h-11 min-w-11 xl:px-3 rounded-lg text-[15px] font-medium whitespace-nowrap text-foreground-soft hover:text-foreground hover:bg-surface-2 xl:hover:bg-transparent transition-colors duration-150"
+      >
+        {/* 1024-1279px: an icon, so Contact sales fits beside it in every
+            locale; the label stays the accessible name. */}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="xl:hidden rtl:-scale-x-100">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path>
+        </svg>
+        <span class="sr-only xl:not-sr-only">{n.signIn}</span>
+      </a>
+      <a
+        href={localePath("/contact-sales", locale)}
+        data-analytics-event="cta_clicked"
+        data-analytics-item="contact_sales"
+        data-analytics-location="header"
+        class="hidden lg:inline-flex items-center h-11 px-4 lg:max-xl:px-3 rounded-control border border-border-strong bg-surface text-[15px] font-medium whitespace-nowrap text-foreground hover:border-foreground/40 transition-colors duration-150"
+      >
+        {n.contactSales}
+      </a>
+      <a
+        href={appUrl("/sign-up")}
+        data-analytics-event="signup_start_click"
+        data-analytics-location="header"
+        class="inline-flex items-center h-11 px-4 max-[399px]:px-3 max-[399px]:text-[13px] sm:px-5 lg:max-xl:px-4 rounded-control bg-accent text-accent-fg text-[15px] font-semibold whitespace-nowrap hover:bg-accent-strong transition-colors duration-150"
+      >
+        {d.home.startFree}
+      </a>
+      <button
+        type="button"
+        data-menu-open
+        aria-haspopup="dialog"
+        aria-label={n.menu}
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-foreground hover:bg-surface-2 transition-colors"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<MobileMenu locale={locale} path={path} switchPaths={switchPaths} pagePath={pagePath} />
+
+<style is:global>
+  .mega-panel {
+    animation: mega-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes mega-in {
+    from { opacity: 0; transform: translateY(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mega-panel { animation: none; }
+  }
+</style>
+
+<script>
+  // The menus are plain <details>, so they open without JS. With JS: one open
+  // at a time, and a click outside, Escape or tabbing away closes them.
+  const menus = Array.from(document.querySelectorAll<HTMLDetailsElement>("details[data-mega]"));
+  const closeAll = (except?: HTMLDetailsElement) => menus.forEach((m) => m !== except && (m.open = false));
+  menus.forEach((m) => {
+    m.addEventListener("toggle", () => m.open && closeAll(m));
+    // Only when focus moves to a known element outside: Safari leaves
+    // relatedTarget null on a mouse click, and closing then would swallow the
+    // click on a menu link.
+    m.addEventListener("focusout", (e) => {
+      const to = (e as FocusEvent).relatedTarget as Node | null;
+      if (to && !m.contains(to)) m.open = false;
+    });
+  });
+  document.addEventListener("click", (e) => {
+    const target = e.target as Node;
+    menus.forEach((m) => m.open && !m.contains(target) && (m.open = false));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const open = menus.find((m) => m.open);
+    if (!open) return;
+    open.open = false;
+    open.querySelector("summary")?.focus();
+  });
+</script>

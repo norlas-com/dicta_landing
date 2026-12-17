@@ -1,0 +1,21 @@
+---
+// A screenshot on a quiet bordered stage. Real product UI only.
+import type { Locale } from "../../i18n/locales";
+import type { ShotName } from "../../lib/shot-names";
+import LocalShot from "./LocalShot.astro";
+
+interface Props {
+  name: ShotName;
+  locale: Locale;
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+const { name, locale, alt, sizes, eager, class: className } = Astro.props;
+const mobile = name.startsWith("m-") || name === "watch";
+---
+
+<div class:list={["rounded-card border border-border bg-surface-2 p-4 sm:p-6", mobile && "flex justify-center", className]}>
+  <LocalShot name={name} locale={locale} alt={alt} sizes={sizes} eager={eager} mobile={mobile} class={mobile ? "w-full max-w-[280px]" : "w-full"} />
+</div>

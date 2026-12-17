@@ -1,0 +1,56 @@
+---
+// The language edge: the languages this site serves, mixed in one meeting
+// (dicta.uz: Uzbek, Russian, English; dicta.live: English, Arabic, Russian),
+// beside a real transcript in the page's language.
+import { SITE } from "../../../site.config.mjs";
+import type { Locale } from "../../i18n/locales";
+import { HOME, LANG_ROWS, type SiteId } from "../../i18n/pages/home";
+import { pickShot } from "../../lib/product-shots";
+import LocalShot from "../kit/LocalShot.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const site = (SITE.id === "global" ? "global" : "uz") as SiteId;
+const c = HOME[locale].languages;
+const copy = c[site];
+const rows = LANG_ROWS[site];
+const shot = pickShot("m-transcript", locale);
+const phone = shot.startsWith("m-");
+---
+
+<section data-languages class="px-6 py-20 sm:py-[6.5rem]" aria-labelledby="languages-title">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14">
+    <div>
+      <h2 id="languages-title" class="font-display text-[clamp(2rem,3.4vw,2.875rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-foreground text-balance">
+        {copy.title} {copy.titleAccent}
+      </h2>
+      <p class="mt-5 max-w-[35rem] text-lg leading-relaxed text-muted">{copy.body}</p>
+      <ul class="mt-8 max-w-[35rem] space-y-2.5">
+        {
+          rows.map((r) => (
+            <li class="flex items-center gap-3.5 rounded-xl border border-border bg-surface px-4 py-3.5">
+              <span data-lang-code class="w-7 flex-none text-xs font-bold text-accent">{r.code}</span>
+              <span class="w-16 flex-none text-sm text-muted">{r.who}</span>
+              <span dir="auto" lang={r.code.toLowerCase()} class="min-w-0 text-foreground">{r.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    {
+      phone ? (
+        <div class="relative h-[28rem] overflow-hidden rounded-[1.5rem] bg-accent-soft sm:h-[32.5rem]">
+          <div class="absolute left-1/2 top-11 w-[15.625rem] -translate-x-1/2">
+            <LocalShot name={shot} locale={locale} alt={c.shotAlt} sizes="250px" mobile />
+          </div>
+        </div>
+      ) : (
+        <div class="h-[22rem] overflow-hidden rounded-[1.5rem] bg-accent-soft ps-6 pt-6 sm:h-[32.5rem] sm:ps-10 sm:pt-10">
+          <LocalShot name={shot} locale={locale} alt={c.shotAlt} sizes="760px" class="w-[47.5rem] max-w-none" />
+        </div>
+      )
+    }
+  </div>
+</section>

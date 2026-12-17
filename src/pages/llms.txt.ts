@@ -9,6 +9,9 @@ import { SITE } from "../../site.config.mjs";
 import { LOCALES, type Locale } from "../i18n/locales";
 import { t, localePath, APP_URL } from "../i18n/utils";
 import { fetchCatalog } from "../lib/catalog";
+import { PRODUCTS, productRoute } from "../lib/products";
+import { NAV } from "../i18n/pages/nav";
+import { USE_CASE_SLUGS } from "../i18n/pages/use-cases";
 
 const LANGUAGE_NAME: Record<Locale, string> = {
   uz: "Uzbek",
@@ -19,6 +22,7 @@ const LANGUAGE_NAME: Record<Locale, string> = {
 
 export const GET: APIRoute = async () => {
   const d = t("en");
+  const nav = NAV.en;
   const catalog = await fetchCatalog();
   const abs = (path: string, locale: Locale) => new URL(localePath(path, locale), SITE.url).toString();
   const locales = LOCALES as readonly Locale[];
@@ -38,21 +42,38 @@ export const GET: APIRoute = async () => {
     "- Round table: one room, many phones. Each person records on their own phone and Dicta merges the tracks.",
     "- Upload recordings: upload an audio or video file to get a transcript and summary.",
     "- Desktop app (macOS and Windows): records meetings on the computer automatically.",
-    "- Webinars: up to about 600 participants.",
+    "- Webinars: 50 to 500 seats, more on request.",
     "- AI chat: ask questions across your past meetings.",
-    "- Tasks and follow-ups: action items extracted from meetings, exported to Trello and other task trackers; recaps can be delivered through Telegram.",
+    "- Tasks and follow-ups: action items extracted from meetings, sent to Hisobot, Trello, Jira, ClickUp or Asana, by hand or automatically; recaps can be delivered through Telegram.",
     "- Languages: Uzbek, Russian, English and Arabic.",
     "- Apps: web, iOS, Android and desktop.",
+    "",
+    "## Products",
+    "",
+    ...PRODUCTS.map((p) => `- [${nav.items[p.key].name}](${abs(productRoute(p.key), "en")}): ${nav.items[p.key].line}`),
+    "",
+    "## Solutions",
+    "",
+    ...USE_CASE_SLUGS.map((s) => `- [${nav.solutionNames[s]}](${abs(`/solutions/${s}`, "en")})`),
     "",
     "## Main pages",
     "",
     ...locales.map((l) => `- [Home (${LANGUAGE_NAME[l]})](${abs("/", l)})`),
-    ...(catalog ? [`- [Pricing](${abs("/", "en")}#pricing): ${d.pricing.sub}`] : []),
+    `- [All products](${abs("/products", "en")})`,
+    `- [Pricing](${abs("/pricing", "en")})${catalog ? `: ${d.pricing.sub}` : ""}`,
     `- [Download](${abs("/download", "en")}): ${d.download.sub}`,
+    `- [Contact sales](${abs("/contact-sales", "en")})`,
+    `- [Enterprise](${abs("/enterprise", "en")})`,
+    `- [Security](${abs("/security", "en")})`,
+    `- [About](${abs("/about", "en")})`,
+    `- [Compare](${abs("/compare", "en")})`,
+    `- [What's new](${abs("/whats-new", "en")})`,
+    `- [Developers](${abs("/developers", "en")})`,
+    `- [Blog](${abs("/blog", "en")})`,
     "",
     "## Help",
     "",
-    ...locales.map((l) => `- [FAQ (${LANGUAGE_NAME[l]})](${abs("/faq", l)}): ${d.faq.pageSub}`),
+    ...locales.map((l) => `- [Help (${LANGUAGE_NAME[l]})](${abs("/help", l)}): ${d.faq.pageSub}`),
     "",
     "## Legal",
     "",

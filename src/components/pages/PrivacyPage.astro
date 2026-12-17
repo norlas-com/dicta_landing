@@ -1,9 +1,7 @@
 ---
 import type { Locale } from "../../i18n/ui";
 import { t, localePath } from "../../i18n/utils";
-import Layout from "../../layouts/Layout.astro";
-import Header from "../Header.astro";
-import Footer from "../Footer.astro";
+import LegalLayout from "../doc/LegalLayout.astro";
 
 interface Props {
   locale: Locale;
@@ -12,20 +10,9 @@ const { locale } = Astro.props;
 const L = t(locale).legal;
 const p = L.privacy;
 const email = "info@dicta.uz";
-const prose = "legal-prose max-w-3xl w-full mx-auto px-6 py-16 space-y-6";
 ---
 
-<Layout
-  title={`${L.privacyTitle} — Dicta`}
-  description={p.intro}
-  locale={locale}
-  path="/privacy"
-  noindex={false}
->
-  <Header locale={locale} path="/privacy" />
-  <article class={prose}>
-    <h1>{L.privacyTitle}</h1>
-    <p class="legal-date meeting-label">{L.privacyUpdated}</p>
+<LegalLayout locale={locale} path="/privacy" title={L.privacyTitle} updated={L.privacyUpdated} description={p.intro}>
 
     <p>{p.intro}</p>
 
@@ -81,6 +68,4 @@ const prose = "legal-prose max-w-3xl w-full mx-auto px-6 py-16 space-y-6";
 
     <h2>{p.contact.title}</h2>
     <p>{p.contact.bodyBefore}<a href={`mailto:${email}`}>{email}</a>{p.contact.bodyAfter}</p>
-  </article>
-  <Footer locale={locale} />
-</Layout>
+</LegalLayout>

@@ -21,6 +21,10 @@ export interface CatalogPlan {
   retention_days: number | null; // null = forever
   support: "community" | "standard" | "priority";
   popular: boolean;
+  /** Premium feature keys the plan unlocks (ask_ai, live_translation, ...). */
+  features?: string[];
+  /** Team members allowed; null = unlimited. */
+  max_members?: number | null;
 }
 
 export interface CatalogPack {

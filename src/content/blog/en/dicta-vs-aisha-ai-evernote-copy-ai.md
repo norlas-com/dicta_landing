@@ -80,3 +80,5 @@ If you work outside the Uzbek-language context, Otter, Fireflies, tl;dv, and Zoo
 - **Marketing copy or emails:** a text generator such as Copy AI.
 
 The most reliable method is to test with your own audio. Run the same 10-minute meeting recording through two or three tools and compare Uzbek accuracy, speaker separation, and summary quality. Signing up for Dicta is free, so you lose nothing by trying it.
+
+See Dicta and Aisha AI [side by side in a table](/en/compare/aisha-ai/).

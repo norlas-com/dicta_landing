@@ -1,0 +1,84 @@
+---
+import { SITE } from "../../../site.config.mjs";
+import type { Locale } from "../../i18n/locales";
+import { appUrl, localePath } from "../../i18n/utils";
+import { faqJsonLd } from "../../lib/faq";
+import { breadcrumbJsonLd } from "../../lib/jsonld";
+import { aboutPage } from "../../i18n/pages/about";
+import { docCopy } from "../../i18n/pages/doc";
+import { NAV } from "../../i18n/pages/nav";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import DocHero from "../doc/DocHero.astro";
+import BenefitGrid from "../kit/BenefitGrid.astro";
+import FaqBlock from "../kit/FaqBlock.astro";
+import ProductChips from "../company/ProductChips.astro";
+import ActionLink from "../company/ActionLink.astro";
+import CtaBand from "../company/CtaBand.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = aboutPage[locale];
+const d = docCopy[locale];
+const path = "/about";
+const crumbs = [
+  { name: d.home, path: "/" },
+  { name: NAV[locale].about, path },
+];
+const jsonLd = [breadcrumbJsonLd(crumbs, locale), faqJsonLd(c.faq)];
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+---
+
+<Layout title={`${c.metaTitle} | Dicta`} description={c.metaDescription} locale={locale} path={path} jsonLd={jsonLd}>
+  <Header locale={locale} path={path} />
+  <div class="flex-1" data-doc>
+    <DocHero locale={locale} crumbs={crumbs} h1={c.h1} sub={c.sub} />
+
+    <section class="px-6 lg:px-10 py-8 sm:py-12" aria-labelledby="what-title">
+      <div class="mx-auto max-w-3xl">
+        <h2 id="what-title" class={h2}>{c.whatTitle}</h2>
+        <div class="mt-5 grid gap-4 leading-relaxed text-muted">
+          {c.what.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <ProductChips locale={locale} title={c.productsTitle} keys={["meetings", "notetaker", "recorder", "transcribe", "ai", "apps"]} />
+    <BenefitGrid title={c.principlesTitle} items={c.principles} />
+
+    <section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="who-title">
+      <div class="mx-auto max-w-3xl">
+        <h2 id="who-title" class={h2}>{c.whoTitle}</h2>
+        <p class="mt-4 max-w-[62ch] leading-relaxed text-muted">{SITE.id === "uz" ? c.whoUz : c.who}</p>
+        <h2 class:list={["mt-10", h2]}>{c.contactTitle}</h2>
+        <p class="mt-4 max-w-[62ch] leading-relaxed text-muted">{c.contactBody}</p>
+        <p class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a
+            href="mailto:info@dicta.uz"
+            data-analytics-event="outbound_click"
+            data-analytics-url="mailto:info@dicta.uz"
+            class="inline-flex min-h-[44px] items-center font-semibold text-accent hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            dir="ltr">info@dicta.uz</a>
+          <a
+            href={localePath("/contact-sales", locale)}
+            data-analytics-event="cta_clicked"
+            data-analytics-location="about_contact"
+            data-analytics-target="contact_sales"
+            class="inline-flex min-h-[44px] items-center font-semibold text-accent hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{NAV[locale].contactSales}</a>
+        </p>
+      </div>
+    </section>
+
+    <FaqBlock title={c.faqTitle} items={c.faq} analyticsPrefix="about" />
+    <CtaBand
+      title={c.ctaTitle}
+      body={c.ctaBody}
+      cta={{ label: d.startFree, href: appUrl("/sign-up"), attrs: { "data-analytics-event": "signup_start_click", "data-analytics-location": "about_cta" } }}
+      secondary={{ label: d.seePricing, href: localePath("/pricing", locale) }}
+    />
+  </div>
+  <Footer locale={locale} path={path} />
+</Layout>

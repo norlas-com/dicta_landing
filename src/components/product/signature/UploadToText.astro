@@ -1,0 +1,82 @@
+---
+// Transcribe signature: a file going in, a transcript with speakers coming
+// out. Accepted types and the size limit come from the upload service (audio and
+// video files, 4 GiB) and the web uploads page. Stage names match the
+// web app's upload queue. Static markup, nothing here is interactive.
+import type { UploadToTextCopy } from "../../../i18n/pages/products/transcribe";
+
+interface Props {
+  copy: UploadToTextCopy;
+}
+const { copy } = Astro.props;
+const COLORS = ["#4B4FC4", "#0F7B6C", "#B4532A"];
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="upload-to-text-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-[62ch]">
+      <p class="text-sm font-semibold text-accent">{copy.eyebrow}</p>
+      <h2 id="upload-to-text-title" class:list={["mt-2", h2]}>{copy.title}</h2>
+      <p class="mt-4 leading-relaxed text-muted">{copy.body}</p>
+    </div>
+
+    <div aria-hidden="true" class="mt-8 grid gap-4 rounded-card border border-border bg-surface-2 p-4 sm:p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div class="flex min-w-0 flex-col gap-4">
+        <div class="rounded-card border border-dashed border-border-strong bg-surface p-5 text-center">
+          <p class="font-semibold text-foreground">{copy.dropTitle}</p>
+          <p class="mt-1 text-sm text-muted" dir="auto">{copy.formats}</p>
+          <p class="mt-1 text-sm font-semibold text-foreground-soft" dir="auto">{copy.limit}</p>
+        </div>
+        <div class="rounded-card border border-border bg-surface p-5">
+          <div class="flex items-center justify-between gap-3">
+            <p class="min-w-0 truncate text-sm font-semibold text-foreground" dir="ltr">{copy.file.name}</p>
+            <span class="flex-none text-xs text-muted" dir="ltr">{copy.file.size}</span>
+          </div>
+          <ol class="mt-4 space-y-2.5">
+            {
+              copy.stages.map((s) => (
+                <li class="flex items-center gap-3 text-sm text-foreground-soft">
+                  <span class="grid h-5 w-5 flex-none place-items-center rounded-full bg-accent text-[11px] font-bold text-accent-fg">✓</span>
+                  {s}
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+
+      <div class="min-w-0 rounded-card border border-border bg-surface px-5 pb-2 pt-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="font-semibold text-foreground">{copy.transcript}</p>
+          <span class="inline-flex items-center gap-1.5 rounded-pill bg-accent-soft px-2.5 py-1 text-xs font-semibold text-foreground-soft">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            {copy.speakers}
+          </span>
+        </div>
+        <ul class="mt-3">
+          {
+            copy.lines.map((l, i) => (
+              <li class="flex gap-3 border-t border-border py-3">
+                <span class="grid h-[30px] w-[30px] flex-none place-items-center rounded-full text-[13px] font-semibold text-accent-fg" style={`background:${COLORS[i % COLORS.length]}`}>
+                  {Array.from(l.who)[0]}
+                </span>
+                <div class="min-w-0">
+                  <p class="text-[13px] text-muted">
+                    <b class="font-semibold text-foreground">{l.who}</b> · <span dir="ltr">{l.time}</span>
+                  </p>
+                  <p class="mt-0.5 text-[15px] leading-snug text-foreground-soft">{l.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="border-t border-border py-3">
+          <p class="text-sm font-semibold text-foreground">{copy.summary}</p>
+          <p class="mt-1 text-sm text-foreground-soft">{copy.summaryLine}</p>
+        </div>
+      </div>
+    </div>
+    <p class="mt-3 text-center text-sm text-muted">{copy.sample}</p>
+  </div>
+</section>

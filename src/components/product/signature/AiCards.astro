@@ -1,0 +1,47 @@
+---
+// AI overview signature: the three AI pages as cards that link to them. Names
+// come from nav.ts so they cannot drift from the menu.
+import type { Locale } from "../../../i18n/locales";
+import type { AiCardsCopy } from "../../../i18n/pages/products/ai-overview";
+import { NAV } from "../../../i18n/pages/nav";
+import { PRODUCTS, productRoute } from "../../../lib/products";
+import { localePath } from "../../../i18n/utils";
+import ProductIcon from "../../kit/ProductIcon.astro";
+
+interface Props {
+  copy: AiCardsCopy;
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const names = NAV[locale].items;
+const h2 = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance";
+---
+
+<section class="px-6 lg:px-10 py-10 sm:py-14" aria-labelledby="ai-cards-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-[62ch]">
+      <p class="text-sm font-semibold text-accent">{copy.eyebrow}</p>
+      <h2 id="ai-cards-title" class:list={["mt-2", h2]}>{copy.title}</h2>
+      <p class="mt-4 leading-relaxed text-muted">{copy.body}</p>
+    </div>
+    <ul class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        copy.cards.map((c) => (
+          <li>
+            <a
+              href={localePath(productRoute(c.key), locale)}
+              class="flex h-full min-h-[44px] flex-col gap-3 rounded-card border border-border bg-surface p-6 hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <ProductIcon name={PRODUCTS.find((p) => p.key === c.key)!.icon} size={24} class="text-accent" />
+              <span class="font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{names[c.key].name}</span>
+              <span class="flex-1 leading-relaxed text-muted">{c.text}</span>
+              <span class="text-sm font-semibold text-accent">
+                {c.cta} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">→</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,4 +1,4 @@
-// Copy for /use-cases and /use-cases/<slug>. Kept out of ui.ts on purpose.
+// Copy for /solutions/ and /solutions/<slug>/ (the old /use-cases/ pages). Kept out of ui.ts on purpose.
 // One entry per slug, each with all four locales (uz, ru, en, ar).
 import type { Locale } from "../locales";
 
@@ -13,10 +13,6 @@ export const USE_CASE_SLUGS = [
   "government",
 ] as const;
 export type UseCaseSlug = (typeof USE_CASE_SLUGS)[number];
-
-export type FeatureKey =
-  | "diarization" | "summary" | "tasks" | "search" | "chat" | "languages"
-  | "bot" | "upload" | "desktop" | "mobile" | "webinar" | "telegram" | "guests" | "privacy";
 
 export interface UseCaseCopy {
   /** Card title on the index and in "other use cases". */
@@ -33,24 +29,6 @@ export interface UseCaseCopy {
   steps: { t: string; d: string }[];
   faq: { q: string; a: string }[];
 }
-
-export interface UseCaseMeta {
-  features: FeatureKey[];
-  shot: "mobile-recap" | "mobile-meetings" | "meetings-list" | "recap" | "transcript" | "tasks";
-  dark?: string;
-  mobile: boolean;
-}
-
-export const USE_CASE_META: Record<UseCaseSlug, UseCaseMeta> = {
-  "offline-meetings": { features: ["diarization", "summary", "tasks", "languages"], shot: "mobile-recap", mobile: true },
-  "round-table": { features: ["diarization", "summary", "tasks", "mobile"], shot: "mobile-meetings", mobile: true },
-  "online-meetings": { features: ["guests", "summary", "webinar", "chat"], shot: "meetings-list", dark: "meetings-list-dark", mobile: false },
-  "meeting-bot": { features: ["bot", "desktop", "summary", "search"], shot: "meetings-list", dark: "meetings-list-dark", mobile: false },
-  "sales-calls": { features: ["summary", "tasks", "search", "chat"], shot: "tasks", mobile: false },
-  "hr-interviews": { features: ["diarization", "search", "summary", "privacy"], shot: "transcript", mobile: false },
-  education: { features: ["upload", "search", "summary", "mobile"], shot: "mobile-recap", mobile: true },
-  government: { features: ["diarization", "languages", "summary", "telegram"], shot: "recap", dark: "recap-dark", mobile: false },
-};
 
 export interface UseCasesUi {
   indexTitle: string;
@@ -70,13 +48,12 @@ export interface UseCasesUi {
   ctaPricing: string;
   ctaFaq: string;
   shotAlt: Record<string, string>;
-  features: Record<FeatureKey, { t: string; d: string }>;
 }
 
 export const UI: Record<Locale, UseCasesUi> = {
   uz: {
     indexTitle: "Qo'llanish holatlari: yig'ilish, qo'ng'iroq, ma'ruza",
-    indexMeta: "Dicta uchrashuvlarni yozib oladi, o'zbek tilida matnga aylantiradi va protokol tayyorlaydi: oflayn yig'ilish, onlayn uchrashuv, Zoom bot, savdo, HR, ta'lim va davlat tashkilotlari.",
+    indexMeta: "Dicta uchrashuvlarni yozib oladi, o'zbek tilida matnga aylantiradi va protokol tayyorlaydi: yig'ilish, onlayn uchrashuv, Zoom bot, savdo, HR, ta'lim.",
     indexH1: "Dicta qaysi vaziyatlarda qo'l keladi",
     indexSub: "Majlis xulosasidan tortib talabaning ma'ruzasigacha: uchrashuvni yozib olish, ovozni matnga aylantirish va AI protokol bir joyda.",
     crumb: "Qo'llanish holatlari",
@@ -99,26 +76,10 @@ export const UI: Record<Locale, UseCasesUi> = {
       transcript: "Dicta'da o'zbekcha transkripsiya: so'zlovchilar va vaqt belgilari",
       tasks: "Dicta'da uchrashuvlardan olingan vazifalar, har birining mas'uli bilan",
     },
-    features: {
-      diarization: { t: "So'zlovchilarni ajratish", d: "Matnda kim nima degani ko'rinadi, qo'lda belgilash shart emas." },
-      summary: { t: "AI xulosa va protokol", d: "Mavzular, qabul qilingan qarorlar va mas'ul biriktirilgan vazifalar, bir necha daqiqada." },
-      tasks: { t: "Vazifalar", d: "Uchrashuvdagi kelishuvlar bitta ro'yxatga tushadi va Trello kabi vositalarga eksport qilinadi." },
-      search: { t: "Qidiruv va vaqt belgilari", d: "Istalgan so'zni toping va yozuvning aynan shu joyiga o'ting." },
-      chat: { t: "O'tgan uchrashuvlar bo'yicha AI chat", d: "Avvalgi uchrashuvlar haqida savol bering: kelishilgan narsa nima edi?" },
-      languages: { t: "O'zbek, rus, ingliz, arab", d: "Til almashib gaplashilsa ham matn to'g'ri chiqadi." },
-      bot: { t: "Zoom, Meet va Teams uchun bot", d: "Bot siz kirmagan qo'ng'iroqqa ham qo'shilib, uni yozib oladi." },
-      upload: { t: "Fayl yuklash", d: "Audio yoki video faylni yuklang, transkripsiya va xulosa oling." },
-      desktop: { t: "Kompyuter ilovasi", d: "macOS va Windows'da uchrashuvlarni avtomatik yozib oladi." },
-      mobile: { t: "iOS va Android ilovalari", d: "Telefon yonda bo'lsa, yozuv ham tayyor." },
-      webinar: { t: "Vebinarlar", d: "Taxminan 600 nafargacha ishtirokchi bilan." },
-      telegram: { t: "Telegram'ga xulosa", d: "Tayyor xulosa Telegram orqali yetkaziladi." },
-      guests: { t: "Mehmonlar havola orqali kiradi", d: "Hisob ham, o'rnatish ham kerak emas. Kod bilan ham kirish mumkin." },
-      privacy: { t: "Ma'lumotlar sizniki", d: "Ma'lumotlarni sotmaymiz. Yozuv va hisobni o'zingiz o'chira olasiz." },
-    },
   },
   ru: {
     indexTitle: "Сценарии использования: встречи, звонки, лекции",
-    indexMeta: "Dicta записывает встречи, расшифровывает речь на узбекском и русском и готовит протокол: офлайн-совещания, онлайн встречи, бот для Zoom, продажи, HR, учёба и госорганы.",
+    indexMeta: "Dicta записывает встречи, расшифровывает речь на узбекском и русском и готовит протокол: совещания, онлайн-встречи, бот для Zoom, продажи, HR, учёба.",
     indexH1: "Где Dicta экономит ваше время",
     indexSub: "От протокола совещания до лекции в вузе: запись встреч, расшифровка аудио в текст и ИИ-протокол в одном приложении.",
     crumb: "Сценарии",
@@ -141,26 +102,10 @@ export const UI: Record<Locale, UseCasesUi> = {
       transcript: "Расшифровка на узбекском в Dicta с именами спикеров и таймкодами",
       tasks: "Задачи из встреч в Dicta, у каждой есть ответственный",
     },
-    features: {
-      diarization: { t: "Разделение по спикерам", d: "В тексте видно, кто что сказал. Размечать вручную не нужно." },
-      summary: { t: "ИИ-итоги и протокол", d: "Темы, принятые решения и задачи с ответственными через пару минут после встречи." },
-      tasks: { t: "Задачи", d: "Договорённости собираются в один список и выгружаются, например, в Trello." },
-      search: { t: "Поиск и таймкоды", d: "Найдите любое слово и сразу перейдите к этому месту записи." },
-      chat: { t: "ИИ-чат по прошлым встречам", d: "Спросите, о чём договорились на прошлых встречах, и получите ответ." },
-      languages: { t: "Узбекский, русский, английский, арабский", d: "Расшифровка не ломается, если собеседники переключают язык." },
-      bot: { t: "Бот для Zoom, Meet и Teams", d: "Бот заходит на звонок вместо вас и записывает его." },
-      upload: { t: "Загрузка файлов", d: "Загрузите аудио или видео и получите расшифровку и итоги." },
-      desktop: { t: "Приложение для компьютера", d: "На macOS и Windows записывает встречи автоматически." },
-      mobile: { t: "Приложения для iOS и Android", d: "Телефон под рукой, значит запись уже готова." },
-      webinar: { t: "Вебинары", d: "До 600 участников." },
-      telegram: { t: "Итоги в Telegram", d: "Готовое резюме приходит прямо в Telegram." },
-      guests: { t: "Гости входят по ссылке", d: "Без аккаунта и установки. Можно войти и по коду встречи." },
-      privacy: { t: "Данные остаются вашими", d: "Мы не продаём данные. Записи и аккаунт можно удалить самостоятельно." },
-    },
   },
   en: {
     indexTitle: "Use cases: meetings, calls, lectures",
-    indexMeta: "Dicta records meetings, transcribes Uzbek, Russian and English speech, and writes the minutes: in-person meetings, online meetings, a Zoom notetaker bot, sales, HR, education and government.",
+    indexMeta: "Dicta records meetings, transcribes Uzbek, Russian and English speech and writes the minutes: in-person and online meetings, a Zoom bot, sales and HR.",
     indexH1: "Where Dicta saves you the notes",
     indexSub: "From board minutes to a university lecture: meeting recording, speech-to-text and AI meeting notes in one app.",
     crumb: "Use cases",
@@ -183,26 +128,10 @@ export const UI: Record<Locale, UseCasesUi> = {
       transcript: "A Dicta transcript in Uzbek with speaker names and timestamps",
       tasks: "Tasks created from meetings in Dicta, each with an owner",
     },
-    features: {
-      diarization: { t: "Speaker separation", d: "The transcript shows who said what, with no manual tagging." },
-      summary: { t: "AI summary and minutes", d: "Topics, decisions and action items with owners, minutes after the meeting ends." },
-      tasks: { t: "Tasks", d: "Agreements land in one list and can be exported to tools such as Trello." },
-      search: { t: "Search and timestamps", d: "Find any word and jump to that exact moment in the recording." },
-      chat: { t: "AI chat across meetings", d: "Ask what was agreed in past meetings and get an answer." },
-      languages: { t: "Uzbek, Russian, English, Arabic", d: "Transcripts hold up when people switch languages mid-sentence." },
-      bot: { t: "Bot for Zoom, Meet and Teams", d: "A bot joins the call in your place and records it." },
-      upload: { t: "File upload", d: "Upload an audio or video file and get a transcript and summary." },
-      desktop: { t: "Desktop app", d: "Records meetings automatically on macOS and Windows." },
-      mobile: { t: "iOS and Android apps", d: "If your phone is with you, the recorder is too." },
-      webinar: { t: "Webinars", d: "Up to about 600 participants." },
-      telegram: { t: "Recaps in Telegram", d: "The finished summary is delivered through Telegram." },
-      guests: { t: "Guests join by link", d: "No account and no install. A meeting code works too." },
-      privacy: { t: "Your data stays yours", d: "We do not sell your data. You can delete recordings and your account yourself." },
-    },
   },
   ar: {
     indexTitle: "حالات الاستخدام: الاجتماعات والمكالمات والمحاضرات",
-    indexMeta: "يسجّل Dicta الاجتماعات ويحوّل الكلام إلى نص بالأوزبكية والروسية والإنجليزية ويكتب المحضر: اجتماعات حضورية وعبر الإنترنت وبوت لـ Zoom والمبيعات والموارد البشرية والتعليم والجهات الحكومية.",
+    indexMeta: "يسجّل Dicta الاجتماعات ويحوّل الكلام إلى نص بالأوزبكية والروسية والإنجليزية ويكتب المحضر: اجتماعات حضورية وعبر الإنترنت وبوت Zoom والمبيعات والتعليم.",
     indexH1: "أين يوفّر لك Dicta عناء التدوين",
     indexSub: "من محضر الاجتماع إلى محاضرة الجامعة: تسجيل الاجتماعات وتحويل الصوت إلى نص وملاحظات اجتماع بالذكاء الاصطناعي في تطبيق واحد.",
     crumb: "حالات الاستخدام",
@@ -225,22 +154,6 @@ export const UI: Record<Locale, UseCasesUi> = {
       transcript: "نص اجتماع بالأوزبكية في Dicta مع أسماء المتحدثين والتوقيت",
       tasks: "مهام مستخرجة من الاجتماعات في Dicta ولكل مهمة مسؤول",
     },
-    features: {
-      diarization: { t: "فصل المتحدثين", d: "يظهر في النص من قال ماذا، دون وسم يدوي." },
-      summary: { t: "ملخص ومحضر بالذكاء الاصطناعي", d: "المواضيع والقرارات والمهام مع مسؤوليها بعد دقائق من انتهاء الاجتماع." },
-      tasks: { t: "المهام", d: "تتجمع الاتفاقات في قائمة واحدة ويمكن تصديرها إلى أدوات مثل Trello." },
-      search: { t: "بحث وعلامات زمنية", d: "ابحث عن أي كلمة وانتقل إلى اللحظة نفسها في التسجيل." },
-      chat: { t: "دردشة ذكية عبر الاجتماعات", d: "اسأل عمّا تم الاتفاق عليه في اجتماعات سابقة واحصل على إجابة." },
-      languages: { t: "الأوزبكية والروسية والإنجليزية والعربية", d: "يبقى النص دقيقًا حتى لو بدّل المتحدثون اللغة." },
-      bot: { t: "بوت لـ Zoom وMeet وTeams", d: "ينضم البوت إلى المكالمة بدلًا منك ويسجّلها." },
-      upload: { t: "رفع الملفات", d: "ارفع ملفًا صوتيًا أو مرئيًا لتحصل على نص وملخص." },
-      desktop: { t: "تطبيق سطح المكتب", d: "يسجّل الاجتماعات تلقائيًا على macOS وWindows." },
-      mobile: { t: "تطبيقا iOS وAndroid", d: "إن كان هاتفك معك فجهاز التسجيل معك." },
-      webinar: { t: "الندوات عبر الإنترنت", d: "حتى نحو 600 مشارك." },
-      telegram: { t: "الملخصات على Telegram", d: "يصلك الملخص الجاهز عبر Telegram." },
-      guests: { t: "الضيوف يدخلون برابط", d: "بلا حساب وبلا تثبيت. ويمكن الدخول برمز الاجتماع أيضًا." },
-      privacy: { t: "بياناتك تبقى لك", d: "لا نبيع بياناتك. يمكنك حذف التسجيلات وحسابك بنفسك." },
-    },
   },
 };
 
@@ -252,7 +165,7 @@ export const USE_CASES: Table = {
       name: "Oflayn yig'ilishlar",
       card: "Majlis va yig'ilishni telefonga yozing. Dicta so'zlovchilarni ajratib, xulosa tayyorlaydi.",
       title: "Oflayn yig'ilishni yozib olish va xulosa",
-      meta: "Majlis xulosasi va yig'ilish protokolini avtomatik tuzing: telefonda uchrashuvni yozib oling, Dicta o'zbek tilida matnga aylantiradi va so'zlovchilarni ajratadi.",
+      meta: "Majlis xulosasi va yig'ilish protokolini avtomatik tuzing: telefonda yozib oling, Dicta o'zbek tilida matnga aylantiradi va so'zlovchilarni ajratadi.",
       h1: "Oflayn yig'ilishni yozib oling, xulosani Dicta yozadi",
       sub: "Telefonni stolga qo'ying: yig'ilish protokoli, so'zlovchilar bo'yicha matn va qarorlar bilan vazifalar tayyor. Ovozni matnga aylantirish o'zbek tilida ham ishlaydi.",
       problemTitle: "Yig'ilishdan keyin xulosa yozish soatlab vaqt oladi",
@@ -304,7 +217,7 @@ export const USE_CASES: Table = {
       name: "In-person meetings",
       card: "Record a meeting on your phone. Dicta tells the voices apart and writes the minutes.",
       title: "Record in-person meetings and get the minutes",
-      meta: "Automatic meeting minutes for in-person meetings: record on your phone and Dicta transcribes Uzbek and Russian speech, separates the speakers and lists the decisions.",
+      meta: "Automatic minutes for in-person meetings: record on your phone and Dicta transcribes Uzbek and Russian, separates the speakers and lists the decisions.",
       h1: "Record the meeting on your phone, let Dicta write the minutes",
       sub: "Put your phone on the table and get meeting minutes by speaker, with decisions and action items. Speech-to-text works in Uzbek, Russian and English.",
       problemTitle: "Writing up minutes eats hours after every meeting",
@@ -358,7 +271,7 @@ export const USE_CASES: Table = {
       name: "Davra suhbati",
       card: "Katta xona, ko'p telefon. Har kim o'z telefonida yozadi, Dicta hammasini birlashtiradi.",
       title: "Davra suhbati: ko'p telefonda yig'ilishni yozib olish",
-      meta: "Katta yig'ilish va majlislar uchun: har bir ishtirokchi o'z telefonida yozadi, Dicta yozuvlarni birlashtirib, aniq transkripsiya va yig'ilish protokolini tayyorlaydi.",
+      meta: "Katta yig'ilishlar uchun: har kim o'z telefonida yozadi, Dicta yozuvlarni birlashtirib, aniq transkripsiya va yig'ilish protokolini tayyorlaydi.",
       h1: "Katta xona, ko'p telefon, bitta aniq protokol",
       sub: "Davra suhbati rejimida har bir ishtirokchi o'z telefonida yozadi, Dicta esa yozuvlarni birlashtirib, uchrashuvni yozib olish va protokolni bir butun qiladi.",
       problemTitle: "Bitta telefon katta xonani eplamaydi",
@@ -408,7 +321,7 @@ export const USE_CASES: Table = {
       name: "Round table",
       card: "One big room, many phones. Everyone records on their own and Dicta merges the tracks.",
       title: "Round table: record a big meeting on many phones",
-      meta: "For large in-room meetings: each participant records on their own phone and Dicta merges the tracks into one accurate transcript and set of meeting minutes.",
+      meta: "For large in-room meetings: everyone records on their own phone and Dicta merges the tracks into one accurate transcript and set of minutes.",
       h1: "A big room, many phones, one accurate record",
       sub: "In Round table mode each person records on their own phone, and Dicta merges the tracks into one meeting with a transcript and AI minutes.",
       problemTitle: "One phone cannot hear a whole room",
@@ -460,7 +373,7 @@ export const USE_CASES: Table = {
       name: "Onlayn uchrashuvlar",
       card: "Dicta'ning o'z xonasida o'tkazing: yozuv, transkripsiya va xulosa avtomatik.",
       title: "Onlayn uchrashuv o'zbek tilida: yozuv va AI xulosa",
-      meta: "Onlayn uchrashuv O'zbekistonda: Dicta xonasida video uchrashuv o'tkazing, uni yozib oling va o'zbek tilida transkripsiya va AI xulosa oling. Mehmonlar havola orqali kiradi.",
+      meta: "Onlayn uchrashuv O'zbekistonda: Dicta xonasida video uchrashuv o'tkazing, yozib oling va o'zbek tilida transkripsiya hamda AI xulosa oling.",
       h1: "Onlayn uchrashuv, o'zi yozib boradigan xona",
       sub: "Dicta'ning o'z uchrashuv xonasida qo'ng'iroq o'tkazing: uchrashuvni yozib olish, so'zlovchilar bo'yicha matn va xulosa qo'shimcha vositasiz tayyor bo'ladi.",
       problemTitle: "Qo'ng'iroq bir joyda, qaydlar boshqa joyda",
@@ -478,7 +391,7 @@ export const USE_CASES: Table = {
       faq: [
         { q: "Dicta onlayn uchrashuvlarni O'zbekistonda o'tkazish uchun mosmi?", a: "Ha. Dicta O'zbekistonda yaratilgan, uchrashuvlar brauzerda va ilovalarda o'tadi, matn o'zbek tilida chiqadi." },
         { q: "Mehmonlar hisob ochishi kerakmi?", a: "Yo'q. Mehmonlar havola orqali kiradi, hisob va o'rnatish kerak emas." },
-        { q: "Vebinar o'tkazsa bo'ladimi?", a: "Ha, taxminan 600 nafargacha ishtirokchi bilan." },
+        { q: "Vebinar o'tkazsa bo'ladimi?", a: "Ha, 500 nafargacha ishtirokchi bilan." },
         { q: "Zoom yoki Meet'da o'tayotgan uchrashuvni ham yozsa bo'ladimi?", a: "Ha, buning uchun Dicta boti bor. U alohida sahifada tasvirlangan: Zoom, Meet va Teams uchun bot." },
       ],
     },
@@ -486,7 +399,7 @@ export const USE_CASES: Table = {
       name: "Онлайн-встречи",
       card: "Проводите звонки в собственной комнате Dicta: запись, расшифровка и итоги автоматически.",
       title: "Онлайн встречи в Узбекистане: запись и ИИ-итоги",
-      meta: "Онлайн встречи в Узбекистане: проводите видеозвонки в комнате Dicta, записывайте их и получайте расшифровку на узбекском и русском с ИИ-итогами. Гости входят по ссылке.",
+      meta: "Онлайн-встречи в Узбекистане: проводите видеозвонки в комнате Dicta, записывайте их и получайте расшифровку на узбекском и русском с ИИ-итогами.",
       h1: "Онлайн-встреча, которая сама ведёт записи",
       sub: "Проводите звонки в собственной комнате Dicta: запись совещаний, расшифровка по спикерам и итоги готовы без сторонних сервисов.",
       problemTitle: "Звонок в одном месте, заметки в другом",
@@ -504,7 +417,7 @@ export const USE_CASES: Table = {
       faq: [
         { q: "Подходит ли Dicta для онлайн встреч в Узбекистане?", a: "Да. Dicta создана в Узбекистане, встречи проходят в браузере и приложениях, а текст на узбекском получается без лишних усилий." },
         { q: "Нужен ли гостям аккаунт?", a: "Нет. Гости входят по ссылке, аккаунт и установка не нужны." },
-        { q: "Можно ли провести вебинар?", a: "Да, до 600 участников." },
+        { q: "Можно ли провести вебинар?", a: "Да, до 500 участников." },
         { q: "А встречи в Zoom или Meet?", a: "Для них есть бот Dicta. Он описан на отдельной странице: бот для Zoom, Meet и Teams." },
       ],
     },
@@ -512,7 +425,7 @@ export const USE_CASES: Table = {
       name: "Online meetings",
       card: "Host calls in Dicta's own meeting room: recording, transcript and summary happen automatically.",
       title: "Online meetings in Uzbekistan with recording and AI notes",
-      meta: "Online meetings in Uzbekistan: host video calls in the Dicta room, record them and get an Uzbek, Russian or English transcript with AI meeting notes. Guests join by link.",
+      meta: "Online meetings in Uzbekistan: host video calls in the Dicta room, record them and get an Uzbek, Russian or English transcript with AI notes.",
       h1: "An online meeting that takes its own notes",
       sub: "Host calls in Dicta's own meeting room: meeting recording, a transcript by speaker and a summary come built in, with no extra tools.",
       problemTitle: "The call lives in one place, the notes in another",
@@ -530,7 +443,7 @@ export const USE_CASES: Table = {
       faq: [
         { q: "Is Dicta a good fit for online meetings in Uzbekistan?", a: "Yes. Dicta was built in Uzbekistan, meetings run in the browser and the apps, and transcripts in Uzbek work out of the box." },
         { q: "Do guests need an account?", a: "No. Guests join by link, with no account and no install." },
-        { q: "Can I run a webinar?", a: "Yes, with up to about 600 participants." },
+        { q: "Can I run a webinar?", a: "Yes, with up to 500 participants." },
         { q: "What about meetings on Zoom or Meet?", a: "Dicta has a bot for those. It has its own page: the notetaker bot for Zoom, Meet and Teams." },
       ],
     },
@@ -538,7 +451,7 @@ export const USE_CASES: Table = {
       name: "الاجتماعات عبر الإنترنت",
       card: "أجرِ مكالماتك في غرفة Dicta نفسها: التسجيل والنص والملخص تلقائيًا.",
       title: "اجتماعات عبر الإنترنت في أوزبكستان مع تسجيل وملاحظات ذكية",
-      meta: "اجتماعات عبر الإنترنت في أوزبكستان: أجرِ مكالمات الفيديو في غرفة Dicta وسجّلها واحصل على نص بالأوزبكية أو الروسية أو الإنجليزية مع ملاحظات اجتماع بالذكاء الاصطناعي. الضيوف يدخلون برابط.",
+      meta: "اجتماعات عبر الإنترنت في أوزبكستان: أجرِ مكالمات الفيديو في غرفة Dicta وسجّلها واحصل على نص بالأوزبكية أو الروسية أو الإنجليزية مع ملاحظات ذكية.",
       h1: "اجتماع عبر الإنترنت يدوّن ملاحظاته بنفسه",
       sub: "أجرِ مكالماتك في غرفة اجتماعات Dicta نفسها: تسجيل الاجتماع ونص حسب المتحدث وملخص جاهز دون أدوات إضافية.",
       problemTitle: "المكالمة في مكان والملاحظات في مكان آخر",
@@ -556,7 +469,7 @@ export const USE_CASES: Table = {
       faq: [
         { q: "هل يناسب Dicta الاجتماعات عبر الإنترنت في أوزبكستان؟", a: "نعم. بُني Dicta في أوزبكستان، وتعمل الاجتماعات في المتصفح والتطبيقات، والنص بالأوزبكية جاهز من البداية." },
         { q: "هل يحتاج الضيوف إلى حساب؟", a: "لا. يدخل الضيوف برابط بلا حساب وبلا تثبيت." },
-        { q: "هل يمكنني عقد ندوة عبر الإنترنت؟", a: "نعم، بما يصل إلى نحو 600 مشارك." },
+        { q: "هل يمكنني عقد ندوة عبر الإنترنت؟", a: "نعم، بما يصل إلى 500 مشارك." },
         { q: "ماذا عن اجتماعات Zoom أو Meet؟", a: "لها بوت من Dicta، وله صفحته الخاصة: بوت تدوين الملاحظات لـ Zoom وMeet وTeams." },
       ],
     },
@@ -592,7 +505,7 @@ export const USE_CASES: Table = {
       name: "Бот для Zoom, Meet, Teams",
       card: "Бот заходит на звонок вместо вас, записывает и присылает итоги.",
       title: "Бот для записи Zoom: ИИ-секретарь для Meet и Teams",
-      meta: "Бот для записи Zoom и ИИ-секретарь для встреч: Dicta заходит в звонки Zoom, Google Meet и Microsoft Teams, расшифровывает речь и готовит ИИ-протокол встречи.",
+      meta: "Бот для записи Zoom и ИИ-секретарь для встреч: Dicta заходит в звонки Zoom, Google Meet и Teams, расшифровывает речь и готовит ИИ-протокол встречи.",
       h1: "ИИ-секретарь для Zoom, Google Meet и Teams",
       sub: "Отправьте Dicta ссылку на звонок: бот зайдёт на встречу, запишет её, а после расшифрует и составит итоги. Запись совещаний без вашего участия.",
       problemTitle: "Нельзя быть на двух звонках сразу",
@@ -618,7 +531,7 @@ export const USE_CASES: Table = {
       name: "Zoom, Meet, Teams bot",
       card: "A bot joins the call for you, records it and sends the summary.",
       title: "Meeting bot for Zoom, Google Meet and Teams",
-      meta: "An AI notetaker for Zoom, Google Meet and Microsoft Teams: the Dicta bot joins the call, records it and produces a transcript and meeting minutes, with Uzbek support.",
+      meta: "An AI notetaker for Zoom, Meet and Teams: the Dicta bot joins the call, records it and produces a transcript and meeting minutes, with Uzbek support.",
       h1: "An AI notetaker for Zoom, Google Meet and Teams",
       sub: "Give Dicta the call link: the bot joins the meeting, records it, then delivers a transcript and AI meeting notes, including for Uzbek-language calls.",
       problemTitle: "You cannot be on two calls at once",
@@ -672,7 +585,7 @@ export const USE_CASES: Table = {
       name: "Savdo qo'ng'iroqlari",
       card: "Mijoz bilan gaplashuvlarni yozib oling: kelishuvlar va keyingi qadamlar yo'qolmaydi.",
       title: "Savdo qo'ng'iroqlarini yozib olish va AI xulosa",
-      meta: "Savdo bo'limi uchun: mijoz bilan uchrashuv va qo'ng'iroqlarni yozib oling, o'zbek tilida transkripsiya, kelishuvlar va keyingi qadamlar bilan AI xulosa oling.",
+      meta: "Savdo bo'limi uchun: mijoz uchrashuvlari va qo'ng'iroqlarini yozib oling, o'zbek tilida transkripsiya va keyingi qadamlar bilan AI xulosa oling.",
       h1: "Savdo qo'ng'iroqlari: har bir kelishuv yozuvda va vazifada",
       sub: "Mijoz bilan uchrashuvni yozib olish, ovozni matnga aylantirish va keyingi qadamlarni avtomatik chiqarish. CRMga qo'lda yozish uchun vaqt sarflamang.",
       problemTitle: "Qo'ng'iroqdan keyin yarim kelishuv esdan chiqadi",
@@ -697,7 +610,7 @@ export const USE_CASES: Table = {
       name: "Звонки продаж",
       card: "Записывайте разговоры с клиентами: договорённости и следующие шаги не теряются.",
       title: "Запись звонков продаж и ИИ-итоги разговора",
-      meta: "Для отдела продаж: записывайте встречи и звонки с клиентами, получайте расшифровку аудио в текст на узбекском и русском и ИИ-итоги с договорённостями и следующими шагами.",
+      meta: "Для отдела продаж: записывайте встречи и звонки с клиентами, получайте расшифровку на узбекском и русском и ИИ-итоги с договорённостями и шагами.",
       h1: "Звонки продаж: каждая договорённость в записи и в задаче",
       sub: "Запись встреч с клиентами, расшифровка и автоматические следующие шаги. Не тратьте время на ручное заполнение CRM после каждого разговора.",
       problemTitle: "После звонка половина договорённостей забывается",
@@ -715,7 +628,7 @@ export const USE_CASES: Table = {
       faq: [
         { q: "Можно ли записать очную встречу с клиентом?", a: "Да, телефоном в режиме офлайн-записи. Dicta разделит спикеров." },
         { q: "Можно ли задавать вопросы по прошлым звонкам?", a: "Да. ИИ-чат отвечает по прошлым встречам, например что именно обещал клиент." },
-        { q: "Нужно ли согласие клиента?", a: "Предупредить участников о записи — хорошая практика. Требования закона для вашей сферы проверьте отдельно." },
+        { q: "Нужно ли согласие клиента?", a: "Предупредить участников о записи: это хорошая практика. Требования закона для вашей сферы проверьте отдельно." },
       ],
     },
     en: {
@@ -774,7 +687,7 @@ export const USE_CASES: Table = {
       name: "HR suhbatlari",
       card: "Nomzod bilan suhbatni yozib oling va javoblarni matnda solishtiring.",
       title: "HR suhbatlarini yozib olish va transkripsiya",
-      meta: "HR va rekruterlar uchun: nomzod bilan suhbatni yozib oling, o'zbek va rus tilida transkripsiyaga va AI xulosaga aylantiring, nomzodlarni matn bo'yicha solishtiring.",
+      meta: "HR va rekruterlar uchun: nomzod bilan suhbatni yozib oling, o'zbek va rus tilida transkripsiya va AI xulosa oling, nomzodlarni matn bo'yicha solishtiring.",
       h1: "HR suhbati: yozuv, transkripsiya va xulosa, qo'lda qaydlarsiz",
       sub: "Nomzod bilan suhbatni yozib oling va o'zbek tilida transkripsiya oling. Suhbat paytida nomzodga e'tibor bering, qaydlarni Dicta yozadi.",
       problemTitle: "Suhbat paytida yozsangiz, nomzoddan ajraysiz",
@@ -792,7 +705,7 @@ export const USE_CASES: Table = {
       faq: [
         { q: "Suhbat o'zbek va rus tillarida bo'lsa-chi?", a: "Dicta o'zbek, rus va ingliz tillarini, til almashib gaplashilganda ham tanib oladi." },
         { q: "Nomzod bilan rozilik kerakmi?", a: "Nomzodni yozuv haqida oldindan xabardor qiling. Qonuniy talablarni o'zingiz tekshiring." },
-        { q: "Yozuvlarni o'chirish mumkinmi?", a: "Ha. Yozuv va hisobni o'zingiz o'chira olasiz." },
+        { q: "Yozuvlarni o'chirish mumkinmi?", a: "Ha. Yozuvlarni o'zingiz o'chirasiz. Hisobni ham o'chira olasiz, agar egasi bo'lgan ish maydoningizda boshqa a'zolar qolmagan bo'lsa." },
       ],
     },
     ru: {
@@ -817,14 +730,14 @@ export const USE_CASES: Table = {
       faq: [
         { q: "А если интервью идёт на узбекском и русском вперемешку?", a: "Dicta распознаёт узбекский, русский и английский, в том числе когда языки смешиваются." },
         { q: "Нужно ли согласие кандидата?", a: "Заранее предупредите кандидата о записи. Требования закона проверьте самостоятельно." },
-        { q: "Можно ли удалить записи?", a: "Да. Записи и аккаунт вы можете удалить сами." },
+        { q: "Можно ли удалить записи?", a: "Да. Записи вы удаляете сами. Аккаунт тоже, если у вас нет рабочего пространства, где остались другие участники." },
       ],
     },
     en: {
       name: "HR interviews",
       card: "Record interviews and compare candidates' answers in text.",
       title: "Record job interviews and transcribe them for HR",
-      meta: "For HR and recruiters: record candidate interviews, turn them into Uzbek, Russian or English transcripts with AI notes, and compare candidates from the text.",
+      meta: "For HR and recruiters: record candidate interviews, get Uzbek, Russian or English transcripts with AI notes, and compare candidates from the text.",
       h1: "HR interviews: recording, transcript and notes without manual typing",
       sub: "Record the interview and get a transcript in Uzbek, Russian or English. Keep your attention on the candidate while Dicta takes the notes.",
       problemTitle: "While you take notes, you stop listening to the candidate",
@@ -842,7 +755,7 @@ export const USE_CASES: Table = {
       faq: [
         { q: "What if the interview mixes Uzbek and Russian?", a: "Dicta recognises Uzbek, Russian and English, including conversations that switch languages." },
         { q: "Do I need the candidate's consent?", a: "Tell the candidate about the recording beforehand. Check the legal requirements yourself." },
-        { q: "Can I delete the recordings?", a: "Yes. You can delete recordings and your account yourself." },
+        { q: "Can I delete the recordings?", a: "Yes. You delete recordings yourself, and your account too, provided no workspace you own still has other members." },
       ],
     },
     ar: {
@@ -867,7 +780,7 @@ export const USE_CASES: Table = {
       faq: [
         { q: "ماذا لو اختلطت الأوزبكية والروسية في المقابلة؟", a: "يتعرف Dicta على الأوزبكية والروسية والإنجليزية، حتى حين تتبدل اللغة." },
         { q: "هل أحتاج إلى موافقة المرشح؟", a: "أبلغ المرشح بالتسجيل مسبقًا. وتحقق بنفسك من المتطلبات القانونية." },
-        { q: "هل يمكنني حذف التسجيلات؟", a: "نعم. يمكنك حذف التسجيلات وحسابك بنفسك." },
+        { q: "هل يمكنني حذف التسجيلات؟", a: "نعم. تحذف التسجيلات بنفسك، وحسابك أيضًا إذا لم تكن تملك مساحة عمل بقي فيها أعضاء آخرون." },
       ],
     },
   },
@@ -876,7 +789,7 @@ export const USE_CASES: Table = {
       name: "Ta'lim",
       card: "Talabalar ma'ruzani yozib oladi, o'qituvchilar dars va yig'ilishlarni hujjatlaydi.",
       title: "Ma'ruzani yozib olish va matnga aylantirish talabalar uchun",
-      meta: "Ma'ruzani yozib olish: talaba darsni telefonda yozadi, Dicta ovozni matnga aylantiradi, qisqa konspekt tuzadi. Audio matnga o'zbek, rus va ingliz tillarida.",
+      meta: "Ma'ruzani yozib olish: talaba darsni telefonda yozadi, Dicta ovozni matnga aylantiradi va qisqa konspekt tuzadi. O'zbek, rus va ingliz tillarida.",
       h1: "Ma'ruzani yozib oling, konspektni Dicta tuzadi",
       sub: "Talabalar uchun: ma'ruzani telefonda yozib olish, audio matnga aylantirish va imtihon oldidan tez ko'rib chiqish uchun qisqa xulosa.",
       problemTitle: "Yozib borsangiz, tushunmay qolasiz",
@@ -902,12 +815,12 @@ export const USE_CASES: Table = {
       name: "Образование",
       card: "Студенты записывают лекции, преподаватели ведут протоколы заседаний и занятий.",
       title: "Запись лекций и расшифровка в текст для студентов",
-      meta: "Запись лекций: студент записывает занятие на телефон, Dicta переводит аудио в текст и делает краткий конспект. Расшифровка на узбекском, русском и английском.",
+      meta: "Запись лекций: студент записывает занятие на телефон, Dicta переводит аудио в текст и делает краткий конспект. Узбекский, русский и английский.",
       h1: "Запишите лекцию, конспект составит Dicta",
       sub: "Для студентов: запись лекций на телефон, расшифровка аудио в текст и краткие итоги, чтобы быстро повторить перед экзаменом.",
       problemTitle: "Пока пишешь, перестаёшь понимать",
       problem: [
-        "Лектор говорит быстро, а вы не успеваете записывать. Увлечёшься записью — теряешь мысль, будешь слушать — конспект получается неполным.",
+        "Лектор говорит быстро, а вы не успеваете записывать. Увлечёшься записью, теряешь мысль; будешь слушать, и конспект получается неполным.",
         "Перед экзаменом остаются нечитаемые каракули и пропуски.",
       ],
       stepsTitle: "От лекции до конспекта",
@@ -982,7 +895,7 @@ export const USE_CASES: Table = {
       name: "Davlat tashkilotlari",
       card: "Majlis, kengash va yig'ilishlar uchun xulosa: so'zlovchilar, qarorlar, topshiriqlar.",
       title: "Majlis xulosasi va yig'ilish protokoli avtomatik",
-      meta: "Davlat tashkilotlari va idoralar uchun: majlis xulosasi va yig'ilish protokolini avtomatik tuzing, o'zbek va rus tilida transkripsiya, qarorlar va topshiriqlar mas'ullar bilan.",
+      meta: "Davlat tashkilotlari uchun: majlis xulosasi va yig'ilish protokolini avtomatik tuzing, o'zbek va rus tilida transkripsiya, qarorlar va topshiriqlar bilan.",
       h1: "Majlis xulosasi va yig'ilish protokoli, avtomatik",
       sub: "Kengash, majlis va ish yig'ilishlarini yozib oling: ovozni matnga aylantirish, so'zlovchilar bo'yicha transkripsiya va qarorlar bilan topshiriqlar ro'yxati o'zbek tilida ham tayyor.",
       problemTitle: "Xulosa yozish uchun alohida xodim kerak",

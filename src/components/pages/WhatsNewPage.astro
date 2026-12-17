@@ -1,0 +1,77 @@
+---
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/utils";
+import { whatsNewPage } from "../../i18n/pages/whats-new";
+import { docCopy } from "../../i18n/pages/doc";
+import { NAV } from "../../i18n/pages/nav";
+import { faqJsonLd } from "../../lib/faq";
+import { breadcrumbJsonLd } from "../../lib/jsonld";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../shell/Header.astro";
+import Footer from "../shell/Footer.astro";
+import DocHero from "../doc/DocHero.astro";
+import FaqBlock from "../kit/FaqBlock.astro";
+import FinalCta from "../kit/FinalCta.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = whatsNewPage[locale];
+const d = docCopy[locale];
+const crumbs = [
+  { name: d.home, path: "/" },
+  { name: NAV[locale].resourceItems.whatsNew.name, path: "/whats-new" },
+];
+const jsonLd = [breadcrumbJsonLd(crumbs, locale), faqJsonLd(c.faq.items)];
+---
+
+<Layout title={`${c.metaTitle} | Dicta`} description={c.metaDescription} locale={locale} path="/whats-new" jsonLd={jsonLd}>
+  <Header locale={locale} path="/whats-new" />
+  <div class="flex-1" data-doc>
+    <DocHero locale={locale} crumbs={crumbs} h1={c.h1} sub={c.sub} narrow />
+
+    <section class="px-6 lg:px-10 py-6 sm:py-8">
+      <ol class="mx-auto grid max-w-3xl gap-5">
+        {
+          c.releases.map((r) => (
+            <li>
+              <article class="rounded-card border border-border bg-surface p-6 sm:p-8" aria-labelledby={`r-${r.version.replace(/\./g, "-")}`}>
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+                  <span class="rounded-pill bg-accent-soft px-2.5 py-1 font-semibold text-accent">
+                    {c.versionLabel} <span dir="ltr">{r.version}</span>
+                  </span>
+                  <time datetime={r.iso}>{r.dateLabel}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{r.platforms}</span>
+                </p>
+                <h2 id={`r-${r.version.replace(/\./g, "-")}`} class="mt-4 font-display text-[clamp(1.4rem,2.6vw,1.8rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">
+                  {r.title}
+                </h2>
+                <ul class="mt-5 grid gap-3">
+                  {r.items.map((it) => (
+                    <li class="flex gap-2.5 leading-relaxed text-muted">
+                      <span aria-hidden="true" class="font-bold text-accent">✓</span>
+                      <span>{it}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="px-6 lg:px-10 py-8 sm:py-10">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.02em] leading-tight text-foreground text-balance">{c.whereTitle}</h2>
+        <p class="mt-4 max-w-[62ch] leading-relaxed text-muted">{c.whereBody}</p>
+      </div>
+    </section>
+
+    <FaqBlock title={c.faq.title} items={c.faq.items} />
+    <FinalCta title={c.cta.title} body={c.cta.body} cta={{ label: c.cta.label, href: localePath("/download", locale) }} />
+  </div>
+  <Footer locale={locale} path="/whats-new" />
+</Layout>

@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from "astro";
+import ComparePage from "../../../components/pages/ComparePage.astro";
+import { PREFIXED_LOCALES, type Locale } from "../../../i18n/locales";
+
+// The `.map` stays inline: Astro evaluates getStaticPaths in an isolated scope
+// where an imported function call resolves to undefined. An imported array is fine.
+export const getStaticPaths = (() =>
+  PREFIXED_LOCALES.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const { lang } = Astro.params;
+---
+
+<ComparePage locale={lang as Locale} />
