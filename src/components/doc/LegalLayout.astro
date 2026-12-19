@@ -34,7 +34,7 @@ const crumbs = [
 ];
 ---
 
-<Layout title={title} description={clip(description)} locale={locale} path={path} jsonLd={[breadcrumbJsonLd(crumbs, locale)]} noindex={noindex}>
+<Layout title={title} description={clip(description)} locale={locale} path={path} jsonLd={[breadcrumbJsonLd(crumbs, locale)]} noindex={noindex} chat={false}>
   <Header locale={locale} path={path} />
   <div class="flex-1" data-doc>
     <DocHero locale={locale} crumbs={crumbs} h1={title} narrow>

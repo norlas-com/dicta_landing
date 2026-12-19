@@ -39,6 +39,8 @@ interface Props {
   /** The page's LCP image, fetched from <head> instead of when the parser
    *  reaches it deep into the body. */
   preloadImage?: PreloadImage;
+  /** false: no chat widget (legal documents). */
+  chat?: boolean;
 }
 
 const {
@@ -52,6 +54,7 @@ const {
   alternates,
   ogType = "website",
   preloadImage,
+  chat = true,
 } = Astro.props;
 
 const title = titleWithBrand(rawTitle);
@@ -328,7 +331,7 @@ const siteJsonLd =
       ))
     }
   </head>
-  <body class="font-sans" data-fp={hardNoindex ? "0" : "1"}>
+  <body class="font-sans" data-fp={hardNoindex ? "0" : "1"} data-chat={chat && !hardNoindex ? "1" : "0"}>
     {/* The Meta Pixel's no-JS fallback. In <body>, not <head>: with scripting
         off, an <img> in <head> ends the head, and every tag after it (hreflang,
         og:*, JSON-LD) would land in <body> for crawlers that do not run JS. */}
@@ -400,6 +403,18 @@ const siteJsonLd =
         },
         { capture: true },
       );
+    </script>
+
+    <script>
+      // Landing chat widget (lib/chat/widget.ts): a separate lazy chunk,
+      // fetched only after load + idle so it never competes with LCP/INP.
+      if (document.body.dataset.chat === "1") {
+        const go = () => import("../lib/chat/widget").then((m) => m.boot()).catch(() => {});
+        const idle = () =>
+          "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 4000 }) : setTimeout(go, 2000);
+        if (document.readyState === "complete") idle();
+        else addEventListener("load", idle, { once: true });
+      }
     </script>
 
     {/* Amplitude (EU): Analytics + autocapture + Session Replay from the
